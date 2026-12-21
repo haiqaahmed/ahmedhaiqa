@@ -1,105 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Haiqa Ahmed</title>
-<meta name="claude:search" content="A personal portfolio website with large cut-paper letters spelling Haiqa that visitors can drag and throw. Below are three projects that open to show more, an about section and contact links. Pink, blue, green, yellow and dark red. Placeholder text is highlighted.">
-<meta name="description" content="The portfolio of Haiqa Ahmed.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Haiqa Ahmed</title>
+  <meta name="claude:search" content="A blank starter web page with no content yet.">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<!--
-  HOW TO EDIT
-  Anything inside <span class="todo">…</span> is placeholder text and shows up
-  highlighted in yellow. Replace the whole span with your own words.
--->
-<a class="skip" href="#work">Skip to work</a>
 
-<header class="stage" id="top">
-  <nav aria-label="Main">
-    <a href="#work">Work</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-  </nav>
-
-  <h1 class="sr">Haiqa Ahmed</h1>
-  <div class="letters" role="group" aria-label="Movable letters spelling Haiqa. Use the arrow keys to move the focused letter.">
-    <button class="letter" style="--c:#c8203f;--w:200;--r:-3deg" aria-label="H"><svg viewBox="0 0 200 264"><path d="M14 8 70 4 72 100 128 96 126 6 186 12 182 252 124 256 128 150 74 154 78 254 10 250Z"/></svg></button>
-    <button class="letter" style="--c:#17694a;--w:200;--r:2deg" aria-label="A"><svg viewBox="0 0 200 264"><path fill-rule="evenodd" d="M76 6 128 10 194 250 136 256 124 206 72 208 62 256 6 250ZM98 84 81 160 115 157Z"/></svg></button>
-    <button class="letter" style="--c:#f2b01e;--w:92;--r:-2deg" aria-label="I"><svg viewBox="0 0 92 264"><path d="M16 10 74 4 80 252 12 257Z"/></svg></button>
-    <button class="letter" style="--c:#2546c9;--w:204;--r:3deg" aria-label="Q"><svg viewBox="0 0 204 264"><path fill-rule="evenodd" d="M100 6C160 2 196 56 194 124C192 158 185 184 172 204L200 236 162 263 136 236C124 242 111 245 98 244C38 244 6 190 8 122C10 54 44 8 100 6ZM101 62C74 62 62 92 63 126C64 162 78 188 100 188C126 188 139 160 138 122C137 88 126 62 101 62Z"/></svg></button>
-    <button class="letter" style="--c:#4a0f24;--w:200;--r:-4deg" aria-label="A"><svg viewBox="0 0 200 264"><path fill-rule="evenodd" d="M70 12 124 4 192 254 134 252 126 202 74 202 58 258 8 252ZM102 78 80 154 118 156Z"/></svg></button>
-  </div>
-
-  <div class="intro">
-    <p>I’m Haiqa Ahmed. <span class="todo">Say what you do and who you do it for, in one sentence.</span></p>
-    <button class="tidy" hidden>Put the letters back</button>
-  </div>
-</header>
-
-<main>
-  <section id="work" aria-labelledby="work-h">
-    <h2 id="work-h">Work</h2>
-    <div class="projects">
-
-      <article class="project lead">
-        <!-- To use a real picture, replace the <svg> with: <img src="images/your-file.jpg" alt="Describe it"> -->
-        <svg class="art" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Placeholder artwork"><path fill="#2546c9" d="M0 0H1200V600H0Z"/><path fill="#f6b8cf" d="M150 640 190 210 470 150 540 640Z"/><path fill="#f2b01e" d="M690 90C830 60 930 150 925 280C920 420 810 490 690 470C570 450 505 370 520 260C532 170 590 110 690 90Z"/><path fill="#c8203f" d="M800 640 860 330 1130 300 1210 640Z"/></svg>
-        <div class="text">
-          <h3><span class="todo">First project name</span></h3>
-          <p><span class="todo">What it is, what you did on it, and what changed because of it.</span></p>
-          <details><summary>Read about this project</summary>
-            <p><span class="todo">The problem: what wasn’t working, and for whom.</span></p>
-            <p><span class="todo">Your part: the decisions you made and why.</span></p>
-            <p><span class="todo">The result: a number, a quote or something you learned.</span></p>
-          </details>
-        </div>
-      </article>
-
-      <article class="project">
-        <svg class="art" viewBox="0 0 700 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Placeholder artwork"><path fill="#17694a" d="M0 0H700V560H0Z"/><path fill="#f2b01e" d="M90 90 330 60 350 300 110 320Z"/><path fill="#f6b8cf" d="M300 600 420 190 640 600Z"/></svg>
-        <div class="text">
-          <h3><span class="todo">Second project name</span></h3>
-          <p><span class="todo">One or two sentences about it.</span></p>
-          <details><summary>Read about this project</summary>
-            <p><span class="todo">The longer story: the problem, your part and the result.</span></p>
-          </details>
-        </div>
-      </article>
-
-      <article class="project">
-        <svg class="art" viewBox="0 0 560 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Placeholder artwork"><path fill="#f2b01e" d="M0 0H560V560H0Z"/><path fill="#c8203f" fill-rule="evenodd" d="M280 80C400 76 474 170 470 284C466 400 390 476 278 474C160 472 88 390 92 276C96 160 170 84 280 80ZM282 190C226 190 196 230 198 282C200 336 232 368 282 366C334 364 364 328 362 276C360 226 330 190 282 190Z"/></svg>
-        <div class="text">
-          <h3><span class="todo">Third project name</span></h3>
-          <p><span class="todo">One or two sentences about it.</span></p>
-          <details><summary>Read about this project</summary>
-            <p><span class="todo">The longer story: the problem, your part and the result.</span></p>
-          </details>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section id="about" class="about" aria-labelledby="about-h">
-    <h2 id="about-h">About</h2>
-    <div class="prose">
-      <p><span class="todo">Where you’re based, what you’re studying or working on, and how you got into it.</span></p>
-      <p><span class="todo">Something you care about outside work that people would remember you for.</span></p>
-    </div>
-  </section>
-</main>
-
-<footer id="contact">
-  <h2>Contact</h2>
-  <p class="mail"><span class="todo">your@email.com</span></p>
-  <ul>
-    <li><a href="https://github.com/haiqaahmed">GitHub</a></li>
-    <li><span class="todo">LinkedIn link</span></li>
-    <li><span class="todo">Résumé link</span></li>
-  </ul>
-</footer>
-<script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>

@@ -1,19 +1,10 @@
-# Haiqa Ahmed
+# ahmedhaiqa
 
-A personal portfolio site in plain HTML, CSS and JavaScript. There is nothing to install or build: open `index.html` in a browser to see it.
+A blank website in plain HTML, CSS and JavaScript.
 
-## Edit the text
+## Run it on your computer
 
-Placeholder text is highlighted in yellow on the page. In `index.html`, find each `<span class="todo">…</span>` and replace the whole span with your own words.
+In this folder, run one of these, then open http://localhost:8000
 
-## Add pictures
-
-Put your images in an `images` folder, then replace a project's `<svg class="art">…</svg>` with:
-
-```html
-<img src="images/your-file.jpg" alt="Describe the picture">
-```
-
-## Put it online with GitHub Pages
-
-In the repository, go to **Settings → Pages**, choose **Deploy from a branch**, pick `main` and `/ (root)`, and save. The site will be at https://haiqaahmed.github.io/ahmedhaiqa/.
+    python3 -m http.server 8000
+    npx serve -l 8000
