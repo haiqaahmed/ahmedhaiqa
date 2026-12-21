@@ -18,7 +18,7 @@ body {
   top: 32px;
   left: 40px;
 }
-.logo img { display: block; width: 88px; height: auto; }
+.logo img { display: block; width: 56px; height: auto; }
 .logo:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
 .side-nav {
@@ -57,7 +57,7 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
 /* On phones the menu becomes a row along the top. */
 @media (max-width: 760px) {
   .logo { position: static; display: block; width: fit-content; margin: 20px 0 0 32px; }
-  .logo img { width: 72px; }
+  .logo img { width: 48px; }
   .side-nav {
     position: static;
     width: auto;
