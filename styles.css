@@ -1,6 +1,59 @@
+:root {
+  --nav-width: 240px;
+  --quiet: #737373;
+  --accent: #2546c9;
+}
+
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
   background: #fff;
+  color: #1c1c1c;
+  font: 500 1rem/1.5 "Manrope", system-ui, sans-serif;
+}
+
+.side-nav {
+  position: fixed;
+  top: 34vh;
+  left: 0;
+  width: var(--nav-width);
+  padding-left: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.side-nav a {
+  position: relative;
+  padding: 5px 0;
+  color: var(--quiet);
+  text-decoration: none;
+}
+.side-nav a:hover { color: #1c1c1c; }
+.side-nav a[aria-current] { color: var(--accent); }
+.side-nav a[aria-current]::before {
+  content: "";
+  position: absolute;
+  left: -15px;
+  top: calc(50% - 3px);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.side-nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+main { min-height: 100vh; margin-left: var(--nav-width); }
+
+/* On phones the menu becomes a row along the top. */
+@media (max-width: 760px) {
+  .side-nav {
+    position: static;
+    width: auto;
+    flex-direction: row;
+    gap: 32px;
+    padding: 20px 20px 20px 32px;
+  }
+  .side-nav a { padding: 10px 0; }
+  main { margin-left: 0; }
 }
