@@ -39,15 +39,25 @@ function tablaTap(ctx, pitch, at) {
   finger.start(at);
 }
 
-let tablaAudio;
+// Safari can go silent when one AudioContext is reused, so every click gets a new one.
+let tablaAudio = null;
+
+function closeTabla(ctx) {
+  if (ctx && ctx.state !== 'closed') ctx.close().catch(() => {});
+}
+
+async function playTabla(pitch) {
+  closeTabla(tablaAudio);
+  const ctx = new AudioContext();
+  tablaAudio = ctx;
+  setTimeout(() => closeTabla(ctx), 1500);
+  await ctx.resume();
+  if (ctx.state === 'running') tablaTap(ctx, pitch, ctx.currentTime + 0.02);
+}
+
 document.querySelectorAll('.side-nav a').forEach((link) => {
-  link.addEventListener('click', async () => {
-    try {
-      tablaAudio ??= new AudioContext();
-      if (tablaAudio.state !== 'running') await tablaAudio.resume();
-      tablaTap(tablaAudio, TABLA_NOTES[link.hash] ?? 220, tablaAudio.currentTime + 0.005);
-    } catch {
-      // No sound available: the menu still works.
-    }
+  link.addEventListener('click', () => {
+    // If sound isn't available, the menu still works.
+    playTabla(TABLA_NOTES[link.hash] ?? 220).catch(() => {});
   });
 });
