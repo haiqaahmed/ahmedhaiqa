@@ -54,6 +54,15 @@ body {
 
 main { min-height: 100vh; margin-left: var(--nav-width); }
 
+.name { margin: 0; padding-top: 104px; }
+.name svg {
+  display: block;
+  width: clamp(300px, 29vw, 540px);
+  aspect-ratio: 1.75; /* a smaller number makes the letters taller */
+  fill: var(--accent);
+}
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
 /* On phones the menu becomes a row along the top. */
 @media (max-width: 760px) {
   .logo { position: static; display: block; width: fit-content; margin: 20px 0 0 32px; }
@@ -67,4 +76,6 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
   }
   .side-nav a { padding: 10px 0; }
   main { margin-left: 0; }
+  .name { padding: 20px 32px 0; }
+  .name svg { width: 100%; }
 }
