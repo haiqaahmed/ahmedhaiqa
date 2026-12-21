@@ -1,7 +1,7 @@
 :root {
   --nav-width: 240px;
   --quiet: #737373;
-  --accent: #2546c9;
+  --accent: #e91d78;
 }
 
 * { box-sizing: border-box; }
@@ -29,7 +29,8 @@ body {
   color: var(--quiet);
   text-decoration: none;
 }
-.side-nav a:hover { color: #1c1c1c; }
+.side-nav a:hover,
+.side-nav a:active { color: var(--accent); }
 .side-nav a[aria-current] { color: var(--accent); }
 .side-nav a[aria-current]::before {
   content: "";
