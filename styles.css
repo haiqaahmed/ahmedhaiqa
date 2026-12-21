@@ -13,9 +13,17 @@ body {
   font: 500 1rem/1.5 "Manrope", system-ui, sans-serif;
 }
 
+.logo {
+  position: fixed;
+  top: 32px;
+  left: 40px;
+}
+.logo img { display: block; width: 88px; height: auto; }
+.logo:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
 .side-nav {
   position: fixed;
-  top: 34vh;
+  top: max(34vh, 160px);
   left: 0;
   width: var(--nav-width);
   padding-left: 40px;
@@ -48,12 +56,14 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
 
 /* On phones the menu becomes a row along the top. */
 @media (max-width: 760px) {
+  .logo { position: static; display: block; width: fit-content; margin: 20px 0 0 32px; }
+  .logo img { width: 72px; }
   .side-nav {
     position: static;
     width: auto;
     flex-direction: row;
     gap: 32px;
-    padding: 20px 20px 20px 32px;
+    padding: 12px 20px 20px 32px;
   }
   .side-nav a { padding: 10px 0; }
   main { margin-left: 0; }
