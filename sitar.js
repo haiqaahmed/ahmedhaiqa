@@ -1,5 +1,4 @@
-// Eight rising sitar notes, one for each colour.
-// The name plays the next note with each colour change; each coloured word has its own note.
+// Eight rising sitar notes, one for each coloured word in the intro.
 const SITAR_VOLUME = 0.6; // 0 is silent, 1 is loud
 
 const sitarNotes = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => {

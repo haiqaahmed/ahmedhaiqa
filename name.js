@@ -14,7 +14,6 @@
   function next() {
     index = (index + 1) % colours.length;
     colours.forEach((img, i) => img.classList.toggle('show', i === index));
-    if (hovering) playSitar(index); // one sitar note per colour, only while hovering
   }
 
   function update() {
