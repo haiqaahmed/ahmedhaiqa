@@ -6,7 +6,7 @@
 }
 
 :root {
-  --nav-width: 240px;
+  --nav-width: 200px;
   --name-width: clamp(300px, 29vw, 540px); /* HAIQA; the points under it are 1.45 times as wide */
   --quiet: #737373;
   --accent: #e91d78;
@@ -111,19 +111,19 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
 #work:not([hidden]) {
   display: grid;
   grid-template-columns: calc(var(--name-width) * 1.45 + 18px) minmax(0, 1fr);
-  gap: clamp(40px, 5vw, 88px);
-  padding-right: 40px;
+  gap: clamp(32px, 3vw, 56px);
+  padding-right: 24px;
 }
 .about { min-width: 0; }
 .intro { padding-right: 0; }
 .projects { display: grid; gap: 24px; align-content: start; padding: 104px 0 80px; }
-.projects img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; }
+.projects img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
 
 /* On narrower screens the projects move below the intro. */
 @media (max-width: 1000px) {
   #work:not([hidden]) { display: block; }
   .intro { padding-bottom: 40px; }
-  .projects { max-width: 640px; padding-top: 0; }
+  .projects { max-width: 720px; padding-top: 0; }
 }
 
 /* On phones the menu becomes a row along the top. */
