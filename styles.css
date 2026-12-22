@@ -94,6 +94,7 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
 .intro .tagline { margin-top: 12px; font-weight: 700; }
 .intro ul { max-width: calc(var(--name-width) * 1.45); margin: 16px 0 0; padding: 0; list-style: none; font-size: 1rem; }
 .intro li { text-wrap: pretty; }
+.intro mark { padding: 1px 5px; color: #1c1c1c; }
 .intro li + li { margin-top: 9px; }
 
 /* On phones the menu becomes a row along the top. */
