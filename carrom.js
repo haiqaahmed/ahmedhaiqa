@@ -211,6 +211,25 @@
     }
   }
 
+  /* ---- a little carrom story after each pocketed coin ---- */
+  const egg = document.querySelector('.egg');
+  const facts = [...egg.querySelectorAll('.fact')];
+  let told = 0;
+  async function tellFact() {
+    const old = facts.find((f) => f.classList.contains('on'));
+    if (old && !calm.matches) {
+      await old.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: 'none' }).finished;
+    }
+    old?.classList.remove('on');
+    const fact = facts[told % facts.length]; // all four, in order, before any repeats
+    told += 1;
+    egg.classList.remove('draw');
+    void egg.offsetWidth; // lets the arrow draw itself again
+    fact.classList.add('on');
+    egg.classList.add('on', 'draw');
+    status.textContent += ` ${fact.textContent}`; // for screen readers
+  }
+
   async function shoot(next) {
     clearAim();
     const g = start(next);
@@ -218,6 +237,7 @@
     if (calm.matches) {
       put(striker, CENTRE.x, CENTRE.y);
       reveal(p);
+      tellFact();
       return;
     }
     moving = true;
@@ -228,6 +248,7 @@
     p.piece.style.opacity = 0;
     reveal(p);
     await wait(350);
+    tellFact();
     // Bring the striker home and set out a fresh coin.
     const from = { x: g.s.x, y: g.s.y };
     const turn = (from.x - CENTRE.x) * 0.25;

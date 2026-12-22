@@ -5,6 +5,9 @@
   font-display: swap;
 }
 
+@font-face { font-family: "Kalam"; src: url("fonts/kalam.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Kalam"; src: url("fonts/kalam-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
 :root {
   --nav-width: 200px;
   --name-width: clamp(300px, 29vw, 540px); /* HAIQA; the points under it are 1.45 times as wide */
@@ -179,12 +182,12 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
 .play { container-type: inline-size; }
 .stage {
   --card: clamp(180px, 21cqi, 250px);
-  --board: max(300px, min(100cqi - 2 * var(--card) - 32px, 100svh - 138px));
+  --board: max(300px, min(100cqi - 2 * var(--card) - 32px, 100svh - 232px));
+  --half: calc((var(--board) * 1199 / 1213 - 12px) / 2);
   display: grid;
-  grid-template: minmax(0, 1fr) minmax(0, 1fr) / var(--card) var(--board) var(--card);
+  grid-template: var(--half) var(--half) auto / var(--card) var(--board) var(--card);
   gap: 12px 16px;
   justify-content: center;
-  height: calc(var(--board) * 1199 / 1213);
 }
 .carrom { position: relative; z-index: 1; grid-area: 1 / 2 / 3 / 3; width: var(--board); align-self: start; user-select: none; -webkit-user-select: none; }
 .carrom > img { display: block; width: 100%; height: auto; }
@@ -244,10 +247,29 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
 .case h1 { margin: 0 0 16px; font-size: 2.25rem; line-height: 1.15; }
 .case p { margin: 0 0 16px; }
 
+/* Handwritten notes that appear after a pocketed coin. All four share one spot, so its
+   height is always that of the longest and nothing moves when they change. */
+.egg { grid-area: 3 / 1 / 4 / 4; justify-self: center; display: flex; align-items: center; gap: 10px; color: #4a4a4a; font-family: "Kalam", "Bradley Hand", cursive; font-size: 1rem; line-height: 1.4; rotate: -1deg; }
+.egg svg { flex: none; width: 54px; height: 68px; overflow: visible; visibility: hidden; }
+.egg.on svg { visibility: visible; }
+.egg .ink { fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+.egg .henna { fill: var(--accent); }
+.facts { display: grid; max-width: 27rem; }
+.fact { grid-area: 1 / 1; align-self: center; margin: 0; visibility: hidden; text-wrap: pretty; }
+.fact.on { visibility: visible; }
+.fact strong { display: block; color: var(--accent); font-size: 1.1875rem; line-height: 1.3; }
+.egg.draw .ink { animation: egg-ink .7s ease-in-out both; }
+.egg.draw .tip { animation: egg-ink .25s .65s ease-out both; }
+.egg.draw .henna { animation: egg-in .4s .8s ease-out both; }
+.fact.on { animation: egg-in .55s ease-out; }
+@keyframes egg-ink { from { stroke-dashoffset: 1; opacity: 0; } 5% { opacity: 1; } to { stroke-dashoffset: 0; } }
+@keyframes egg-in { from { opacity: 0; transform: translateX(-14px); } }
+
 /* Not enough room beside the board: cards slide out underneath it. */
 @media (max-width: 1000px) {
-  .stage { --board: min(100cqi, 100svh - 138px); grid-template: none / minmax(0, 1fr) minmax(0, 1fr); gap: 16px; height: auto; }
+  .stage { --board: min(100cqi, 100svh - 138px); grid-template: none / minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
   .carrom { grid-area: auto / 1 / auto / 3; order: -999; justify-self: center; }
+  .egg { grid-area: auto / 1 / auto / 3; order: -998; }
   .stage .unlocked { grid-area: auto; align-self: start; max-height: none; --from: 0, -70%; }
 }
 @media (max-width: 600px) {
@@ -259,6 +281,7 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
 @media (prefers-reduced-motion: reduce) {
   .pieces .arrow { animation: none; }
   .pieces .glow-ring { display: none; }
+  .egg.draw .ink, .egg.draw .tip, .egg.draw .henna, .fact.on { animation: none; }
   .pieces .glow { animation: none; }
   .pieces .ring.won, .unlocked.slide, .unlocked.again { animation: none; }
 }
