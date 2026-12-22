@@ -85,7 +85,7 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
 .intro p { margin: 0; }
 .intro .tagline { margin-top: 12px; font-weight: 700; }
 .intro ul { margin: 16px 0 0; padding: 0 0 0 13px; list-style: none; font-size: 1rem; }
-.intro li { position: relative; max-width: 54rem; padding-left: 16px; }
+.intro li { position: relative; max-width: 34rem; padding-left: 16px; text-wrap: pretty; }
 .intro li + li { margin-top: 9px; }
 .intro li::before { content: "\203A"; content: "\203A" / ""; position: absolute; left: 0; }
 
