@@ -4,17 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Haiqa Ahmed</title>
-  <meta name="claude:search" content="A portfolio with a big pink HAIQA title that turns into colour-changing Urdu calligraphy on hover, a short intro, and three project pictures. Project names pop up small animated cards. The Playground is an ornate Persian-style carrom board game: pull back the striker and coins roll into corner pockets that slide out project cards, and each shot adds a colourful sticker with a carrom fact that can be peeled off and stuck elsewhere. A small text menu on the left (Work, Playground, Notes, Lore) plays soft tabla taps.">
+  <meta name="claude:search" content="A portfolio with a big pink HAIQA title that turns into colour-changing Urdu calligraphy on hover, a short intro, and three project pictures. Project names pop up small animated cards. A small text menu on the left (Work, Notes, Lore) plays soft tabla taps.">
   <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="stickers.css">
 </head>
 <body>
   <a class="logo" href="#work"><img src="images/logo.png" alt="Haiqa Ahmed, home" width="40" height="43"></a>
 
   <nav class="side-nav" aria-label="Main">
     <a href="#work" aria-current="page">Work</a>
-    <a href="#playground">Playground</a>
     <a href="#notes">Notes</a>
     <a href="#lore">Lore</a>
   </nav>
@@ -58,73 +56,8 @@
         <img src="images/project-waterportal.svg" alt="Canada's WaterPortal (placeholder)" width="800" height="600">
       </div>
     </section>
-    <section id="playground" aria-label="Playground" hidden>
-      <p class="how">Pull the striker back and let go. Every shot reveals a project, or just click a pocket.</p>
-      <div class="play">
-        <div class="stage">
-          <div class="carrom">
-            <img src="images/carrom/board.webp" alt="" width="1213" height="1199">
-            <svg class="pieces" viewBox="0 0 1213 1199" aria-hidden="true"></svg>
-            <button type="button" class="pocket top-left" aria-label="Shoot into the top left pocket"></button>
-            <button type="button" class="pocket top-right" aria-label="Shoot into the top right pocket"></button>
-            <button type="button" class="pocket bottom-left" aria-label="Shoot into the bottom left pocket"></button>
-            <button type="button" class="pocket bottom-right" aria-label="Shoot into the bottom right pocket"></button>
-            <button type="button" class="striker" aria-label="Striker. Use the arrow keys to aim at a pocket, then press Enter to shoot."></button>
-          </div>
-          <!-- The carrom fact stickers land here, one after each pocketed coin. -->
-          <div class="sticker-spot"></div>
-          <!-- One project shows at a time. Each pocketed coin brings out the next, in this order. -->
-          <article class="unlocked" id="card-screenpond" hidden>
-            <img src="images/project-screenpond.svg" alt="" width="800" height="600">
-            <div>
-              <h2>Screenpond</h2>
-              <p>Reimagining how designers discover inspiration.</p>
-              <a href="#screenpond" aria-label="View the Screenpond case study">View case study</a>
-            </div>
-          </article>
-          <article class="unlocked" id="card-sasc-waterloo" hidden>
-            <img src="images/project-sasc-waterloo.svg" alt="" width="800" height="600">
-            <div>
-              <h2>SASC Waterloo</h2>
-              <p>A resource-finding experience connecting survivors to support faster.</p>
-              <a href="#sasc-waterloo" aria-label="View the SASC Waterloo case study">View case study</a>
-            </div>
-          </article>
-          <article class="unlocked" id="card-waterportal" hidden>
-            <img src="images/project-waterportal.svg" alt="" width="800" height="600">
-            <div>
-              <h2>Canada's WaterPortal</h2>
-              <p>A flagship redesign making water education more accessible to Canadians.</p>
-              <a href="#waterportal" aria-label="View the Canada's WaterPortal case study">View case study</a>
-            </div>
-          </article>
-        </div>
-      </div>
-      <p class="sr-only" role="status" id="carrom-status"></p>
-      <div class="sticker-page"></div>
-    </section>
     <section id="notes" aria-label="Notes" hidden></section>
     <section id="lore" aria-label="Lore" hidden></section>
-
-    <!-- Case studies, opened from the carrom board. Replace the "coming soon" line with the real story. -->
-    <section id="screenpond" class="case" aria-label="Screenpond" data-nav="playground" hidden>
-      <h1>Screenpond</h1>
-      <p>Reimagining how designers discover inspiration.</p>
-      <p>Case study coming soon.</p>
-      <a href="#playground">Back to the carrom board</a>
-    </section>
-    <section id="sasc-waterloo" class="case" aria-label="SASC Waterloo" data-nav="playground" hidden>
-      <h1>SASC Waterloo</h1>
-      <p>A resource-finding experience connecting survivors to support faster.</p>
-      <p>Case study coming soon.</p>
-      <a href="#playground">Back to the carrom board</a>
-    </section>
-    <section id="waterportal" class="case" aria-label="Canada's WaterPortal" data-nav="playground" hidden>
-      <h1>Canada's WaterPortal</h1>
-      <p>A flagship redesign making water education more accessible to Canadians.</p>
-      <p>Case study coming soon.</p>
-      <a href="#playground">Back to the carrom board</a>
-    </section>
   </main>
 
   <!-- Pops up over the word with the matching data-preview.
@@ -168,7 +101,5 @@
   <script src="name.js"></script>
   <script src="tabla.js"></script>
   <script src="preview.js"></script>
-  <script src="stickers.js"></script>
-  <script src="carrom.js"></script>
 </body>
 </html>
