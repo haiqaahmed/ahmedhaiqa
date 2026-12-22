@@ -178,7 +178,7 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
 
 /* Playground: a carrom board whose pockets unlock projects */
 #playground { padding: 44px 24px 32px 0; }
-.how { width: fit-content; margin: 0 auto 14px; padding: 5px 14px; border-radius: 18px; font-size: .8125rem; background: #f48db1; color: #1c1c1c; text-align: center; text-wrap: balance; }
+.how { width: fit-content; margin: 0 auto 14px; padding: 5px 14px; border-radius: 6px; font-size: .8125rem; background: #f2f2f2; color: #4a4a4a; text-align: center; text-wrap: balance; }
 .play { container-type: inline-size; }
 .stage {
   --card: clamp(180px, 25cqi, 260px);
