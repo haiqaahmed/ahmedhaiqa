@@ -175,7 +175,7 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
 
 /* Playground: a carrom board whose pockets unlock projects */
 #playground { padding: 44px 24px 32px 0; }
-.how { width: fit-content; margin: 0 auto 18px; padding: 9px 22px; border-radius: 24px; background: #f48db1; color: #1c1c1c; text-align: center; text-wrap: balance; }
+.how { width: fit-content; margin: 0 auto 14px; padding: 5px 14px; border-radius: 18px; font-size: .8125rem; background: #f48db1; color: #1c1c1c; text-align: center; text-wrap: balance; }
 .play { container-type: inline-size; }
 .stage {
   --card: clamp(180px, 21cqi, 250px);
@@ -213,10 +213,13 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
 .pieces .ring { fill: none; stroke: #f2a900; stroke-width: 9; opacity: 0; transform-box: fill-box; transform-origin: center; transition: opacity .2s; }
 .pieces .ring.on { opacity: 1; }
 .pieces .ring.won { animation: pocket-won .9s ease-out; }
-.pieces .chevron { fill: none; stroke: #f2a900; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; opacity: 0; animation: chevron-go 2.8s ease-in-out infinite; }
-.pieces .chevron.late { animation-delay: .35s; }
-.pieces .aimed .chevron { animation-duration: 1.2s; }
-@keyframes chevron-go { 0% { transform: translate(262px, 249px); opacity: 0; } 25% { opacity: .95; } 50% { opacity: .95; } 70%, 100% { transform: translate(176px, 163px); opacity: 0; } }
+/* Pink arrows, drawn over the ones printed on the board, nudging towards each pocket */
+.pieces .printed { fill: none; stroke: #fdeed6; stroke-width: 28; stroke-linecap: round; stroke-linejoin: round; }
+.pieces .arrow { animation: arrow-nudge 1.6s ease-in-out infinite; }
+.pieces .arrow path { fill: none; stroke: var(--accent); stroke-width: 13; stroke-linecap: round; stroke-linejoin: round; }
+.pieces .arrow .edge { stroke: #fdeed6; stroke-width: 25; }
+.pieces .aimed .arrow { animation-duration: .8s; }
+@keyframes arrow-nudge { 0%, 100% { transform: translate(5px, 5px); } 50% { transform: translate(-9px, -9px); } }
 @keyframes pocket-won { 0% { opacity: 1; transform: scale(1); stroke-width: 16; } 100% { opacity: 0; transform: scale(2.1); stroke-width: 3; } }
 
 .unlocked { display: flex; flex-direction: column; max-height: 100%; min-width: 0; border: 2px solid #451b0e; background: #fdeed6; overflow: hidden; }
@@ -254,8 +257,8 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
   .case { padding: 28px 32px 64px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pieces .chevron { animation: none; opacity: .9; transform: translate(205px, 192px); }
-  .pieces .chevron.late, .pieces .glow-ring { display: none; }
+  .pieces .arrow { animation: none; }
+  .pieces .glow-ring { display: none; }
   .pieces .glow { animation: none; }
   .pieces .ring.won, .unlocked.slide, .unlocked.again { animation: none; }
 }
