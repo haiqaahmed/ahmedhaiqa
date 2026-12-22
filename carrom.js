@@ -57,7 +57,13 @@
     p.piece = makePiece(`coin-${p.coin}`, COIN);
     put(p.piece, p.spot.x, p.spot.y);
   });
+  const shine = make('radialGradient', { id: 'striker-glow' });
+  [[0, 1], [0.5, 1], [0.72, 0.6], [1, 0]].forEach(([offset, opacity]) => make('stop', { offset, 'stop-color': '#e91d78', 'stop-opacity': opacity }, shine));
   const striker = makePiece('striker', STRIKER);
+  striker.prepend(
+    make('circle', { class: 'glow', r: STRIKER + 58, fill: 'url(#striker-glow)' }, striker),
+    make('circle', { class: 'glow-ring', r: STRIKER + 6 }, striker),
+  );
   striker.querySelector('image').before(make('circle', { class: 'rim', r: STRIKER + 5 }, striker)); // stands out from the medallion
   put(striker, CENTRE.x, CENTRE.y);
 
@@ -212,6 +218,7 @@
       return;
     }
     moving = true;
+    svg.classList.add('busy');
     await roll(g);
     const { x, y } = g.c;
     await tween(200, (t) => put(p.piece, x + (p.x - x) * t, y + (p.y - y) * t, 1 - t * 0.55));
@@ -228,6 +235,7 @@
     p.piece.style.opacity = 1;
     await tween(260, (t) => put(p.piece, p.spot.x, p.spot.y, t < 0.7 ? (t / 0.7) * 1.12 : 1.12 - ((t - 0.7) / 0.3) * 0.12));
     moving = false;
+    svg.classList.remove('busy');
   }
 
   /* ---- mouse and touch ---- */

@@ -174,12 +174,12 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 /* Playground: a carrom board whose pockets unlock projects */
-#playground { padding: 52px 24px 32px 0; }
-.how { margin: 0 0 16px; text-align: center; text-wrap: balance; }
+#playground { padding: 44px 24px 32px 0; }
+.how { width: fit-content; margin: 0 auto 18px; padding: 9px 22px; border-radius: 24px; background: #f48db1; color: #1c1c1c; text-align: center; text-wrap: balance; }
 .play { container-type: inline-size; }
 .stage {
   --card: clamp(180px, 21cqi, 250px);
-  --board: max(300px, min(100cqi - 2 * var(--card) - 32px, 100svh - 128px));
+  --board: max(300px, min(100cqi - 2 * var(--card) - 32px, 100svh - 138px));
   display: grid;
   grid-template: minmax(0, 1fr) minmax(0, 1fr) / var(--card) var(--board) var(--card);
   gap: 12px 16px;
@@ -198,6 +198,13 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
 .carrom .striker { left: 50%; top: 49.9%; min-width: 56px; cursor: grab; touch-action: none; }
 .carrom .striker.held { cursor: grabbing; }
 
+/* The pulsing pink glow that says "this is the piece to pull" */
+.pieces .glow, .pieces .glow-ring { transform-box: fill-box; transform-origin: center; transition: opacity .25s; }
+.pieces .glow { animation: striker-glow 1.8s ease-in-out infinite; }
+.pieces .glow-ring { fill: none; stroke: var(--accent); stroke-width: 7; animation: striker-ring 1.8s ease-out infinite; }
+.pieces.busy .glow, .pieces.busy .glow-ring { animation: none; opacity: 0; }
+@keyframes striker-glow { 0%, 100% { opacity: .6; transform: scale(.88); } 45% { opacity: 1; transform: scale(1.1); } }
+@keyframes striker-ring { 0% { opacity: .9; transform: scale(1); } 80%, 100% { opacity: 0; transform: scale(1.65); } }
 .pieces .rim { fill: #fdeed6; }
 .pieces .piece-shadow { fill: #00182f; opacity: .2; }
 .pieces .trail { fill: none; stroke-linecap: round; stroke-dasharray: 0 21; }
@@ -236,7 +243,7 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
 
 /* Not enough room beside the board: cards slide out underneath it. */
 @media (max-width: 1000px) {
-  .stage { --board: min(100cqi, 100svh - 128px); grid-template: none / minmax(0, 1fr) minmax(0, 1fr); gap: 16px; height: auto; }
+  .stage { --board: min(100cqi, 100svh - 138px); grid-template: none / minmax(0, 1fr) minmax(0, 1fr); gap: 16px; height: auto; }
   .carrom { grid-area: auto / 1 / auto / 3; order: -999; justify-self: center; }
   .stage .unlocked { grid-area: auto; align-self: start; max-height: none; --from: 0, -70%; }
 }
@@ -248,7 +255,8 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
 }
 @media (prefers-reduced-motion: reduce) {
   .pieces .chevron { animation: none; opacity: .9; transform: translate(205px, 192px); }
-  .pieces .chevron.late { display: none; }
+  .pieces .chevron.late, .pieces .glow-ring { display: none; }
+  .pieces .glow { animation: none; }
   .pieces .ring.won, .unlocked.slide, .unlocked.again { animation: none; }
 }
 
