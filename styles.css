@@ -81,6 +81,14 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
 .name .playing svg { opacity: 0; }
 .name img.show { opacity: 1; }
 
+.intro { padding: 28px 40px 80px 0; font-size: 1.1875rem; }
+.intro p { margin: 0; }
+.intro .tagline { margin-top: 12px; font-weight: 700; }
+.intro ul { margin: 16px 0 0; padding: 0 0 0 13px; list-style: none; font-size: 1rem; }
+.intro li { position: relative; max-width: 54rem; padding-left: 16px; }
+.intro li + li { margin-top: 9px; }
+.intro li::before { content: "\203A"; content: "\203A" / ""; position: absolute; left: 0; }
+
 /* On phones the menu becomes a row along the top. */
 @media (max-width: 760px) {
   .logo { position: static; display: block; width: fit-content; margin: 20px 0 0 32px; }
@@ -96,4 +104,6 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
   main { margin-left: 0; }
   .name { padding: 20px 32px 0; }
   .name button { width: 100%; }
+  .intro { padding: 28px 32px 64px; }
+  .intro ul { padding-left: 0; }
 }
