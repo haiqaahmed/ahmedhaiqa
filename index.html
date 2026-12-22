@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Haiqa Ahmed</title>
-  <meta name="claude:search" content="A portfolio page with the name HAIQA in tall pink capitals that turns into colour-changing Urdu calligraphy on hover or click, a short introduction and list of highlights under it, three project pictures stacked on the right, a red and blue Mughal-style calligraphy emblem at the top left and a small text menu below it: Work, Playground, Notes, Lore. The open page is marked in pink with a dot, and each click plays a soft tabla tap.">
+  <meta name="claude:search" content="A portfolio page with the name HAIQA in tall pink capitals that turns into colour-changing Urdu calligraphy on hover or click, a short introduction and list of highlights under it, three project pictures stacked on the right, a small animated card that pops up over the word Screenpond, a red and blue Mughal-style calligraphy emblem at the top left and a small text menu below it: Work, Playground, Notes, Lore. The open page is marked in pink with a dot, and each click plays a soft tabla tap.">
   <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -41,7 +41,7 @@
         <p>UX Design @ Laurier</p>
         <p class="tagline">building to design, designing to build.</p>
         <ul>
-          <li>co-founded <span style="color: #68A83B">Screenpond</span>, reimagining how designers discover <mark style="background: #00B8DF">inspiration</mark>.</li>
+          <li>co-founded <span style="color: #68A83B" data-preview="screenpond">Screenpond</span>, reimagining how designers discover <mark style="background: #00B8DF">inspiration</mark>.</li>
           <li>rethinking how alerts and notifications reach <span style="color: #E91D78">4M+</span> users @ <span style="color: #C51632">Scotiabank</span>.</li>
           <li><mark style="background: #FFD32A">shipped</mark> a resource-finding experience for <span style="color: #702B70">SASC Waterloo</span>, connecting survivors to support faster.</li>
           <li>built the flagship redesign for <span style="color: #008D88">Canada's WaterPortal</span>, making water education more <mark style="background: #F48DB1">accessible</mark> to Canadians.</li>
@@ -62,9 +62,22 @@
     <section id="lore" aria-label="Lore" hidden></section>
   </main>
 
+  <!-- Pops up over the word with the matching data-preview.
+       Placeholder: swap the <svg> for an <img> or a muted, looping <video>. -->
+  <div class="preview" id="preview-screenpond" style="--colour: #68A83B" aria-hidden="true">
+    <svg viewBox="0 0 240 135">
+      <rect class="line" pathLength="1" x="80" y="22" width="80" height="52" rx="6"/>
+      <ellipse class="line r1" pathLength="1" cx="120" cy="49" rx="7" ry="2.6"/>
+      <ellipse class="line r2" pathLength="1" cx="120" cy="49" rx="17" ry="6.4"/>
+      <ellipse class="line r3" pathLength="1" cx="120" cy="49" rx="28" ry="10.6"/>
+      <text class="label" x="120" y="103">Screenpond</text>
+    </svg>
+  </div>
+
   <script src="script.js"></script>
   <script src="sitar.js"></script>
   <script src="name.js"></script>
   <script src="tabla.js"></script>
+  <script src="preview.js"></script>
 </body>
 </html>

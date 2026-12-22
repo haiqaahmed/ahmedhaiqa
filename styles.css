@@ -107,6 +107,51 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
 .intro mark { padding: 1px 5px; color: #1c1c1c; }
 .intro li + li { margin-top: 9px; }
 
+/* Cards that pop up over words with data-preview */
+[data-preview] { cursor: pointer; transition: background .2s, box-shadow .2s, color .2s; }
+[data-preview].is-open {
+  background: var(--colour);
+  box-shadow: -2px 0 0 1px var(--colour);
+  color: #fff !important; /* the word's own colour is set in the HTML */
+}
+.preview {
+  position: fixed;
+  z-index: 10;
+  top: 0;
+  left: 0;
+  width: 240px;
+  height: 135px;
+  border: 2px solid #fff;
+  background: var(--colour);
+  box-shadow: 0 8px 24px rgb(0 0 0 / .22);
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  scale: .65;
+  transform-origin: 50% 100%;
+  transition: opacity .18s, scale .28s cubic-bezier(.2, .9, .3, 1.15), visibility 0s .18s;
+}
+.preview.below { transform-origin: 50% 0; }
+.preview.is-open { visibility: visible; opacity: 1; scale: 1; transition-delay: 0s; }
+.preview > * { display: block; width: 100%; height: 100%; object-fit: cover; }
+.preview .line { fill: none; stroke: #fff; stroke-width: 2; stroke-dasharray: 1; }
+.preview .label { fill: #fff; font: 600 19px "Geist", system-ui, sans-serif; text-anchor: middle; }
+.preview.is-open .line { animation: preview-line 3.8s ease-in-out infinite both; }
+.preview.is-open .r1 { animation-name: preview-r1; }
+.preview.is-open .r2 { animation-name: preview-r2; }
+.preview.is-open .r3 { animation-name: preview-r3; }
+.preview.is-open .label { animation: preview-label 3.8s ease-out infinite both; }
+@keyframes preview-line { 0%, 4% { stroke-dashoffset: 1; opacity: 1; } 26%, 92% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes preview-r1 { 0%, 20% { stroke-dashoffset: 1; opacity: 1; } 32%, 92% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes preview-r2 { 0%, 25% { stroke-dashoffset: 1; opacity: 1; } 39%, 92% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes preview-r3 { 0%, 30% { stroke-dashoffset: 1; opacity: 1; } 46%, 92% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes preview-label { 0%, 40% { opacity: 0; transform: translateY(8px); } 52%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .preview { scale: 1; transition: none; }
+  .preview.is-open .line, .preview.is-open .label { animation: none; }
+  .preview .line { stroke-dasharray: none; }
+}
+
 /* Name and intro on the left, projects stacked on the right. */
 #work:not([hidden]) {
   display: grid;
