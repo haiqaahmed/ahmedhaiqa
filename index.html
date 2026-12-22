@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Haiqa Ahmed</title>
-  <meta name="claude:search" content="A portfolio page with the name HAIQA in tall pink capitals that turns into colour-changing Urdu calligraphy on hover or click, a short introduction and list of highlights under it, three project pictures stacked on the right, a small animated card that pops up over the word Screenpond, a red and blue Mughal-style calligraphy emblem at the top left and a small text menu below it: Work, Playground, Notes, Lore. The open page is marked in pink with a dot, and each click plays a soft tabla tap.">
+  <meta name="claude:search" content="A portfolio page with the name HAIQA in tall pink capitals that turns into colour-changing Urdu calligraphy on hover or click, a short introduction and list of highlights under it, three project pictures stacked on the right, small animated cards that pop up over the project names, a red and blue Mughal-style calligraphy emblem at the top left and a small text menu below it: Work, Playground, Notes, Lore. The open page is marked in pink with a dot, and each click plays a soft tabla tap.">
   <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -42,9 +42,9 @@
         <p class="tagline">building to design, designing to build.</p>
         <ul>
           <li>co-founded <span style="color: #68A83B" data-preview="screenpond">Screenpond</span>, reimagining how designers discover <mark style="background: #00B8DF">inspiration</mark>.</li>
-          <li>rethinking how alerts and notifications reach <span style="color: #E91D78">4M+</span> users @ <span style="color: #C51632">Scotiabank</span>.</li>
-          <li><mark style="background: #FFD32A">shipped</mark> a resource-finding experience for <span style="color: #702B70">SASC Waterloo</span>, connecting survivors to support faster.</li>
-          <li>built the flagship redesign for <span style="color: #008D88">Canada's WaterPortal</span>, making water education more <mark style="background: #F48DB1">accessible</mark> to Canadians.</li>
+          <li>rethinking how alerts and notifications reach <span style="color: #E91D78">4M+</span> users @ <span style="color: #C51632" data-preview="scotiabank">Scotiabank</span>.</li>
+          <li><mark style="background: #FFD32A">shipped</mark> a resource-finding experience for <span style="color: #702B70" data-preview="sasc-waterloo">SASC Waterloo</span>, connecting survivors to support faster.</li>
+          <li>built the flagship redesign for <span style="color: #008D88" data-preview="waterportal">Canada's WaterPortal</span>, making water education more <mark style="background: #F48DB1">accessible</mark> to Canadians.</li>
           <li>seeking summer 2027 internship opportunities.</li>
         </ul>
       </div>
@@ -63,7 +63,7 @@
   </main>
 
   <!-- Pops up over the word with the matching data-preview.
-       Placeholder: swap the <svg> for an <img> or a muted, looping <video>. -->
+       Placeholders: swap an <svg> for an <img> or a muted, looping <video>. -->
   <div class="preview" id="preview-screenpond" style="--colour: #68A83B" aria-hidden="true">
     <svg viewBox="0 0 240 135">
       <rect class="line" pathLength="1" x="80" y="22" width="80" height="52" rx="6"/>
@@ -71,6 +71,30 @@
       <ellipse class="line r2" pathLength="1" cx="120" cy="49" rx="17" ry="6.4"/>
       <ellipse class="line r3" pathLength="1" cx="120" cy="49" rx="28" ry="10.6"/>
       <text class="label" x="120" y="103">Screenpond</text>
+    </svg>
+  </div>
+  <div class="preview" id="preview-scotiabank" style="--colour: #C51632" aria-hidden="true">
+    <svg viewBox="0 0 240 135"> <!-- bell -->
+      <path class="line" pathLength="1" d="M102 62C108 57 107 50 107 44C107 34 112 27 120 27C128 27 133 34 133 44C133 50 132 57 138 62Z"/>
+      <path class="line r1" pathLength="1" d="M114 68C115 74 125 74 126 68"/>
+      <path class="line r2" pathLength="1" d="M97 35C93 40 93 47 97 52"/>
+      <path class="line r3" pathLength="1" d="M143 35C147 40 147 47 143 52"/>
+      <text class="label" x="120" y="105">Scotiabank</text>
+    </svg>
+  </div>
+  <div class="preview" id="preview-sasc-waterloo" style="--colour: #702B70" aria-hidden="true">
+    <svg viewBox="0 0 240 135"> <!-- map pin with a heart -->
+      <path class="line" pathLength="1" d="M120 77C108 63 100 54 100 42C100 31 109 22 120 22C131 22 140 31 140 42C140 54 132 63 120 77Z"/>
+      <path class="line r1" pathLength="1" d="M120 53C113 48 110 44 110 40C110 34 117 33 120 38C123 33 130 34 130 40C130 44 127 48 120 53Z"/>
+      <text class="label" x="120" y="105">SASC Waterloo</text>
+    </svg>
+  </div>
+  <div class="preview" id="preview-waterportal" style="--colour: #008D88" aria-hidden="true">
+    <svg viewBox="0 0 240 135"> <!-- water drop -->
+      <path class="line" pathLength="1" d="M120 19C110 34 101 44 101 55C101 66 110 75 120 75C130 75 139 66 139 55C139 44 130 34 120 19Z"/>
+      <path class="line r1" pathLength="1" d="M102 55C108 50 114 50 120 55C126 60 132 60 138 55"/>
+      <path class="line r2" pathLength="1" d="M105 65C110 61 115 61 120 65C125 69 130 69 135 65"/>
+      <text class="label" x="120" y="105">Canada's WaterPortal</text>
     </svg>
   </div>
 
