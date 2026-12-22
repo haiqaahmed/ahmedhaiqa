@@ -1,5 +1,5 @@
 // The carrom board in Playground. Pull the striker back and let go: it knocks a coin
-// into a pocket, and that pocket's project card slides out. Every shot finds a pocket.
+// into a pocket, and the next project's card slides out there. Every shot finds a pocket.
 // All distances are in board units (the board artwork is 1213 x 1199).
 (() => {
   const board = document.querySelector('.carrom');
@@ -23,11 +23,11 @@
     { x: 1123, y: 89, coin: 'navy' },
     { x: 89, y: 1108, coin: 'navy' },
     { x: 1123, y: 1108, coin: 'ivory' },
-  ].map((p, i) => {
+  ].map((p) => {
     const sx = Math.sign(p.x - CENTRE.x);
     const sy = Math.sign(p.y - CENTRE.y);
-    const card = document.getElementById(`card-${pocketButtons[i].dataset.project}`);
-    return { ...p, sx, sy, card, name: card.querySelector('h2').textContent, spot: { x: CENTRE.x + sx * COIN_SPOT, y: CENTRE.y + sy * COIN_SPOT } };
+    const corner = `${sy < 0 ? 'top' : 'bottom'}-${sx < 0 ? 'left' : 'right'}`;
+    return { ...p, sx, sy, corner, spot: { x: CENTRE.x + sx * COIN_SPOT, y: CENTRE.y + sy * COIN_SPOT } };
   });
 
   /* ---- drawing ---- */
@@ -190,41 +190,36 @@
     requestAnimationFrame(frame);
   });
 
-  let newest = 0;
+  // Every pocketed coin brings out the next project, beside the pocket it fell into.
+  const cards = [...document.querySelectorAll('.unlocked')];
+  let shown = -1;
   function reveal(p) {
-    const again = !p.card.hidden;
-    p.card.hidden = false;
-    p.card.classList.remove('slide', 'again');
+    const old = cards[shown];
+    shown = (shown + 1) % cards.length;
+    const card = cards[shown];
+    if (old) {
+      old.classList.add('leaving');
+      old.inert = true;
+      setTimeout(() => { old.hidden = true; }, calm.matches ? 0 : 350);
+    }
+    card.className = `unlocked ${p.corner}`;
+    card.inert = false;
+    card.hidden = false;
     p.ring.classList.remove('won');
-    void p.card.offsetWidth; // lets the animations play again
+    void card.offsetWidth; // lets the animations play again
     p.ring.getBoundingClientRect();
-    p.card.classList.add(again ? 'again' : 'slide');
+    card.classList.add('slide');
     p.ring.classList.add('won');
-    newest -= 1;
-    p.card.style.order = newest; // under the board, the newest card comes first
-    status.textContent = `${p.name} ${again ? 'is already open' : 'unlocked'}. Its card has a link to the case study.`;
+    status.textContent = `${card.querySelector('h2').textContent} unlocked. Its card has a link to the case study.`;
     if (matchMedia('(max-width: 1000px)').matches) {
-      p.card.scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' });
+      card.scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' });
     }
   }
 
-  /* ---- a little carrom story after each pocketed coin ---- */
-  const egg = document.querySelector('.egg');
-  const facts = [...egg.querySelectorAll('.fact')];
-  let told = 0;
-  async function tellFact() {
-    const old = facts.find((f) => f.classList.contains('on'));
-    if (old && !calm.matches) {
-      await old.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: 'none' }).finished;
-    }
-    old?.classList.remove('on');
-    const fact = facts[told % facts.length]; // all four, in order, before any repeats
-    told += 1;
-    egg.classList.remove('draw');
-    void egg.offsetWidth; // lets the arrow draw itself again
-    fact.classList.add('on');
-    egg.classList.add('on', 'draw');
-    status.textContent += ` ${fact.textContent}`; // for screen readers
+  /* ---- a carrom fact sticker after each pocketed coin (see the stickers folder) ---- */
+  function tellFact() {
+    const words = window.stickFact?.();
+    if (words) status.textContent += ` New sticker: ${words}`; // for screen readers
   }
 
   async function shoot(next) {
@@ -297,7 +292,7 @@
   const key = { x: -1, y: -1 };
   const keyAim = () => {
     showAim(plan(key.x, key.y, 60));
-    status.textContent = `Aiming at ${pockets[shot.index].name}.`;
+    status.textContent = `Aiming at the ${pockets[shot.index].corner.replace('-', ' ')} pocket.`;
   };
   strikerButton.addEventListener('keydown', (e) => {
     const move = { ArrowLeft: ['x', -1], ArrowRight: ['x', 1], ArrowUp: ['y', -1], ArrowDown: ['y', 1] }[e.key];
@@ -326,8 +321,7 @@
   pocketButtons.forEach((button, i) => {
     const p = pockets[i];
     button.addEventListener('click', () => {
-      if (moving) reveal(p);
-      else shoot(plan(p.sx, p.sy, 0));
+      if (!moving) shoot(plan(p.sx, p.sy, 0));
     });
     const light = (on) => () => { if (!shot) p.ring.classList.toggle('on', on); };
     button.addEventListener('pointerenter', light(true));

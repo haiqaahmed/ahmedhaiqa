@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Haiqa Ahmed</title>
-  <meta name="claude:search" content="A portfolio with a big pink HAIQA title that turns into colour-changing Urdu calligraphy on hover, a short intro, and three project pictures. Project names pop up small animated cards. The Playground is an ornate Persian-style carrom board game: pull back the striker and coins roll into corner pockets that slide out project cards. A small text menu on the left (Work, Playground, Notes, Lore) plays soft tabla taps.">
+  <meta name="claude:search" content="A portfolio with a big pink HAIQA title that turns into colour-changing Urdu calligraphy on hover, a short intro, and three project pictures. Project names pop up small animated cards. The Playground is an ornate Persian-style carrom board game: pull back the striker and coins roll into corner pockets that slide out project cards, and each shot adds a colourful sticker with a carrom fact that can be peeled off and stuck elsewhere. A small text menu on the left (Work, Playground, Notes, Lore) plays soft tabla taps.">
   <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="stickers.css">
 </head>
 <body>
   <a class="logo" href="#work"><img src="images/logo.png" alt="Haiqa Ahmed, home" width="40" height="43"></a>
@@ -58,33 +59,22 @@
       </div>
     </section>
     <section id="playground" aria-label="Playground" hidden>
-      <p class="how">Pull the striker back and let go. Every pocket hides a project, or just click one.</p>
+      <p class="how">Pull the striker back and let go. Every shot reveals a project, or just click a pocket.</p>
       <div class="play">
         <div class="stage">
           <div class="carrom">
             <img src="images/carrom/board.webp" alt="" width="1213" height="1199">
             <svg class="pieces" viewBox="0 0 1213 1199" aria-hidden="true"></svg>
-            <button type="button" class="pocket top-left" data-project="screenpond" aria-label="Open the top left pocket: Screenpond"></button>
-            <button type="button" class="pocket top-right" data-project="scotiabank" aria-label="Open the top right pocket: Scotiabank"></button>
-            <button type="button" class="pocket bottom-left" data-project="sasc-waterloo" aria-label="Open the bottom left pocket: SASC Waterloo"></button>
-            <button type="button" class="pocket bottom-right" data-project="waterportal" aria-label="Open the bottom right pocket: Canada's WaterPortal"></button>
+            <button type="button" class="pocket top-left" aria-label="Shoot into the top left pocket"></button>
+            <button type="button" class="pocket top-right" aria-label="Shoot into the top right pocket"></button>
+            <button type="button" class="pocket bottom-left" aria-label="Shoot into the bottom left pocket"></button>
+            <button type="button" class="pocket bottom-right" aria-label="Shoot into the bottom right pocket"></button>
             <button type="button" class="striker" aria-label="Striker. Use the arrow keys to aim at a pocket, then press Enter to shoot."></button>
           </div>
-          <!-- One of these appears after each pocketed coin, in this order. -->
-          <div class="egg">
-            <svg viewBox="0 0 64 80" aria-hidden="true">
-              <path class="ink" pathLength="1" d="M46 66C30 72 12 62 14 47C16 35 31 34 32 44C33 53 21 54 20 46C18 32 30 18 45 9"/>
-              <path class="ink tip" pathLength="1" d="M31 8C36 9 41 9 46 8C45 13 45 18 47 23"/>
-              <g class="henna"><path d="M52 60C58 58 60 63 56 66C52 69 48 65 52 60Z"/><circle cx="51" cy="73" r="1.8"/><circle cx="59" cy="73" r="1.5"/><circle cx="62" cy="66" r="1.3"/><circle cx="8" cy="42" r="1.6"/><circle cx="6" cy="49" r="1.3"/><circle cx="8" cy="56" r="1.1"/></g>
-            </svg>
-            <div class="facts">
-              <p class="fact"><strong>A little piece of home.</strong> Carrom has brought generations of Pakistani families together around a single board.</p>
-              <p class="fact"><strong>Long live the queen!</strong> Pocketing the red queen is only half the challenge. You still have to cover it with another coin.</p>
-              <p class="fact"><strong>The secret ingredient? Powder.</strong> Players sprinkle carrom powder over the board to help the pieces glide smoothly. Luckily, this one doesn't need any!</p>
-              <p class="fact"><strong>From living rooms to world championships.</strong> Pakistan established its national carrom federation chapter in 2004.</p>
-            </div>
-          </div>
-          <article class="unlocked top-left" id="card-screenpond" hidden>
+          <!-- The carrom fact stickers land here, one after each pocketed coin. -->
+          <div class="sticker-spot"></div>
+          <!-- One project shows at a time. Each pocketed coin brings out the next, in this order. -->
+          <article class="unlocked" id="card-screenpond" hidden>
             <img src="images/project-screenpond.svg" alt="" width="800" height="600">
             <div>
               <h2>Screenpond</h2>
@@ -92,15 +82,7 @@
               <a href="#screenpond" aria-label="View the Screenpond case study">View case study</a>
             </div>
           </article>
-          <article class="unlocked top-right" id="card-scotiabank" hidden>
-            <img src="images/project-scotiabank.svg" alt="" width="800" height="600">
-            <div>
-              <h2>Scotiabank</h2>
-              <p>Rethinking how alerts and notifications reach 4M+ users.</p>
-              <a href="#scotiabank" aria-label="View the Scotiabank case study">View case study</a>
-            </div>
-          </article>
-          <article class="unlocked bottom-left" id="card-sasc-waterloo" hidden>
+          <article class="unlocked" id="card-sasc-waterloo" hidden>
             <img src="images/project-sasc-waterloo.svg" alt="" width="800" height="600">
             <div>
               <h2>SASC Waterloo</h2>
@@ -108,7 +90,7 @@
               <a href="#sasc-waterloo" aria-label="View the SASC Waterloo case study">View case study</a>
             </div>
           </article>
-          <article class="unlocked bottom-right" id="card-waterportal" hidden>
+          <article class="unlocked" id="card-waterportal" hidden>
             <img src="images/project-waterportal.svg" alt="" width="800" height="600">
             <div>
               <h2>Canada's WaterPortal</h2>
@@ -119,6 +101,7 @@
         </div>
       </div>
       <p class="sr-only" role="status" id="carrom-status"></p>
+      <div class="sticker-page"></div>
     </section>
     <section id="notes" aria-label="Notes" hidden></section>
     <section id="lore" aria-label="Lore" hidden></section>
@@ -127,12 +110,6 @@
     <section id="screenpond" class="case" aria-label="Screenpond" data-nav="playground" hidden>
       <h1>Screenpond</h1>
       <p>Reimagining how designers discover inspiration.</p>
-      <p>Case study coming soon.</p>
-      <a href="#playground">Back to the carrom board</a>
-    </section>
-    <section id="scotiabank" class="case" aria-label="Scotiabank" data-nav="playground" hidden>
-      <h1>Scotiabank</h1>
-      <p>Rethinking how alerts and notifications reach 4M+ users.</p>
       <p>Case study coming soon.</p>
       <a href="#playground">Back to the carrom board</a>
     </section>
@@ -191,6 +168,7 @@
   <script src="name.js"></script>
   <script src="tabla.js"></script>
   <script src="preview.js"></script>
+  <script src="stickers.js"></script>
   <script src="carrom.js"></script>
 </body>
 </html>

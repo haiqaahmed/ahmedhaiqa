@@ -5,8 +5,6 @@
   font-display: swap;
 }
 
-@font-face { font-family: "Kalam"; src: url("fonts/kalam.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Kalam"; src: url("fonts/kalam-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 
 :root {
   --nav-width: 200px;
@@ -177,7 +175,7 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 /* Playground: a carrom board whose pockets unlock projects */
-#playground { padding: 44px 24px 32px 0; }
+#playground { position: relative; box-sizing: border-box; min-height: 100vh; padding: 44px 24px 32px 0; }
 .how { width: fit-content; margin: 0 auto 14px; padding: 5px 14px; border-radius: 6px; font-size: .8125rem; background: #f2f2f2; color: #4a4a4a; text-align: center; text-wrap: balance; }
 .play { container-type: inline-size; }
 .stage {
@@ -225,10 +223,10 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
 
 .unlocked { display: flex; flex-direction: column; max-height: 100%; min-width: 0; border: 2px solid #451b0e; background: #fdeed6; overflow: hidden; }
 .unlocked[hidden] { display: none; }
-.unlocked.top-left { grid-area: 1 / 1; align-self: start; --from: 108%, 6%; }
-.unlocked.top-right { grid-area: 1 / 3; align-self: start; --from: -108%, 6%; }
-.unlocked.bottom-left { grid-area: 2 / 1; align-self: end; --from: 108%, -6%; }
-.unlocked.bottom-right { grid-area: 2 / 3; align-self: end; --from: -108%, -6%; }
+.unlocked.top-left { grid-area: 1 / 1 / 3 / 2; align-self: start; --from: 108%, 6%; }
+.unlocked.top-right { grid-area: 1 / 3 / 3 / 4; align-self: start; --from: -108%, 6%; }
+.unlocked.bottom-left { grid-area: 1 / 1 / 3 / 2; align-self: end; --from: 108%, -6%; }
+.unlocked.bottom-right { grid-area: 1 / 3 / 3 / 4; align-self: end; --from: -108%, -6%; }
 .unlocked > img { display: block; flex: 0 1 auto; width: 100%; height: auto; min-height: 0; aspect-ratio: 16 / 9; object-fit: cover; }
 .unlocked > div { flex: none; padding: 10px 12px 12px; font-size: .875rem; line-height: 1.35; }
 .unlocked h2 { margin: 0; font-size: 1rem; line-height: 1.25; }
@@ -237,52 +235,36 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
 .unlocked a:hover, .case a:hover { color: var(--accent); }
 .unlocked a:focus-visible, .case a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .unlocked.slide { animation: card-out .7s cubic-bezier(.2, .85, .3, 1); }
-.unlocked.again { animation: card-again .45s ease-out; }
+.unlocked.leaving { opacity: 0; transition: opacity .3s ease-out; }
 @keyframes card-out { from { transform: translate(var(--from)) scale(.45); } }
-@keyframes card-again { 40% { transform: scale(1.04); } }
 
 .case { max-width: 40rem; padding: 104px 24px 80px 0; }
 .case h1 { margin: 0 0 16px; font-size: 2.25rem; line-height: 1.15; }
 .case p { margin: 0 0 16px; }
 
-/* Handwritten notes that appear after a pocketed coin. All four share one spot, so its
-   height is always that of the longest and nothing moves when they change. */
-.egg { grid-area: 3 / 1 / 4 / 4; justify-self: center; display: flex; align-items: center; gap: 10px; color: #4a4a4a; font-family: "Kalam", "Bradley Hand", cursive; font-size: 1rem; line-height: 1.4; rotate: -1deg; }
-.egg svg { flex: none; width: 54px; height: 68px; overflow: visible; visibility: hidden; }
-.egg.on svg { visibility: visible; }
-.egg .ink { fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
-.egg .henna { fill: var(--accent); }
-.facts { display: grid; max-width: 27rem; }
-.fact { grid-area: 1 / 1; align-self: center; margin: 0; visibility: hidden; text-wrap: pretty; }
-.fact.on { visibility: visible; }
-.fact strong { display: block; color: var(--accent); font-size: 1.1875rem; line-height: 1.3; }
-.egg.draw .ink { animation: egg-ink .7s ease-in-out both; }
-.egg.draw .tip { animation: egg-ink .25s .65s ease-out both; }
-.egg.draw .henna { animation: egg-in .4s .8s ease-out both; }
-.fact.on { animation: egg-in .55s ease-out; }
-@keyframes egg-ink { from { stroke-dashoffset: 1; opacity: 0; } 5% { opacity: 1; } to { stroke-dashoffset: 0; } }
-@keyframes egg-in { from { opacity: 0; transform: translateX(-14px); } }
+/* Peelable stickers: they land in .sticker-spot and can be moved anywhere on .sticker-page */
+.sticker-spot { grid-area: 3 / 1 / 4 / 4; height: 224px; }
+.sticker-page { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
 
 /* Not enough room beside the board: cards slide out underneath it. */
 @media (max-width: 1000px) {
-  .stage { --board: min(100cqi, 420px); grid-template: none / minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
-  .carrom { grid-area: auto / 1 / auto / 3; order: -999; justify-self: center; }
-  .egg { grid-area: auto / 1 / auto / 3; order: -998; }
-  .stage .unlocked { grid-area: auto; align-self: start; max-height: none; --from: 0, -70%; }
+  .stage { --board: min(100cqi, 420px); grid-template: none / minmax(0, 1fr); gap: 16px; }
+  .carrom { grid-area: 1 / 1; justify-self: center; }
+  .sticker-spot { grid-area: 2 / 1; height: 286px; }
+  .stage .unlocked { grid-area: 3 / 1; align-self: start; justify-self: center; width: 100%; max-width: 420px; box-sizing: border-box; max-height: none; --from: 0, -70%; }
 }
 @media (max-width: 600px) {
   #playground { padding: 12px 20px 64px; }
   .stage { --board: 88cqi; }
-  .stage .unlocked { grid-column: 1 / 3; }
+  .sticker-page { overflow: clip; }
   .case { padding: 28px 32px 64px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pieces .chevron { animation: none; opacity: .7; transform: translate(205px, 192px); }
   .pieces .chevron.late { display: none; }
   .pieces .glow-ring { display: none; }
-  .egg.draw .ink, .egg.draw .tip, .egg.draw .henna, .fact.on { animation: none; }
   .pieces .glow { animation: none; }
-  .pieces .ring.won, .unlocked.slide, .unlocked.again { animation: none; }
+  .pieces .ring.won, .unlocked.slide { animation: none; }
 }
 
 /* On phones the menu becomes a row along the top. */
