@@ -8,6 +8,7 @@
 
 body {
   margin: 0;
+  overflow-x: clip;
   background: #fff;
   color: #1c1c1c;
   font: 500 1rem/1.5 "Manrope", system-ui, sans-serif;
@@ -55,13 +56,41 @@ body {
 main { min-height: 100vh; margin-left: var(--nav-width); }
 
 .name { margin: 0; padding-top: 104px; }
-.name svg {
+.name button {
+  position: relative;
   display: block;
   width: clamp(300px, 29vw, 540px);
   aspect-ratio: 1.75; /* a smaller number makes the letters taller */
-  fill: var(--accent);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.name button:focus-visible { outline: 2px solid var(--accent); outline-offset: 8px; }
+.name svg { display: block; width: 100%; height: 100%; fill: var(--accent); }
+.name img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  pointer-events: none;
+}
+.name .playing svg { opacity: 0; }
+.name img.under { opacity: 1; }
+.name img.pop { opacity: 1; z-index: 1; animation: pop-out .42s cubic-bezier(.2, .8, .3, 1); }
+.name .back svg { animation: pop-out .35s cubic-bezier(.2, .8, .3, 1); }
+
+@keyframes pop-out {
+  0% { transform: scale(.55); }
+  60% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .name img.pop, .name .back svg { animation: none; }
+}
 
 /* On phones the menu becomes a row along the top. */
 @media (max-width: 760px) {
@@ -77,5 +106,5 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
   .side-nav a { padding: 10px 0; }
   main { margin-left: 0; }
   .name { padding: 20px 32px 0; }
-  .name svg { width: 100%; }
+  .name button { width: 100%; }
 }
