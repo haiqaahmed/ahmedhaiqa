@@ -213,7 +213,7 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
 .pieces .trail { fill: none; stroke-linecap: round; stroke-dasharray: 0 21; }
 .pieces .trail.edge { stroke: #fdeed6; stroke-width: 15; }
 .pieces .trail.dot { stroke: var(--accent); stroke-width: 10; }
-.pieces .ring { fill: none; stroke: #f2a900; stroke-width: 9; opacity: 0; transform-box: fill-box; transform-origin: center; transition: opacity .2s; }
+.pieces .ring { fill: none; stroke: var(--accent); stroke-width: 9; opacity: 0; transform-box: fill-box; transform-origin: center; transition: opacity .2s; }
 .pieces .ring.on { opacity: 1; }
 .pieces .ring.won { animation: pocket-won .9s ease-out; }
 /* Translucent pink arrows that glide along the board's own arrows towards each pocket */
