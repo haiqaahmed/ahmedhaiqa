@@ -1,5 +1,5 @@
 // Hovering over HAIQA, or clicking it, swaps it for the Urdu calligraphy.
-// Each colour pops out on top of the one before.
+// The colours then change one after another.
 (() => {
   const button = document.querySelector('.name button');
   const colours = [...button.querySelectorAll('img')];
@@ -12,18 +12,14 @@
   let index = -1;
 
   function next() {
-    const last = colours[index];
     index = (index + 1) % colours.length;
-    colours.forEach((img) => img.classList.remove('under', 'pop'));
-    last?.classList.add('under');
-    colours[index].classList.add('pop');
+    colours.forEach((img, i) => img.classList.toggle('show', i === index));
   }
 
   function update() {
     const play = hovering || pinned;
     button.setAttribute('aria-pressed', String(pinned));
     if (play && !timer) {
-      button.classList.remove('back');
       button.classList.add('playing');
       next();
       timer = setInterval(next, calm.matches ? 1800 : SPEED);
@@ -31,9 +27,8 @@
       clearInterval(timer);
       timer = 0;
       index = -1;
-      colours.forEach((img) => img.classList.remove('under', 'pop'));
+      colours.forEach((img) => img.classList.remove('show'));
       button.classList.remove('playing');
-      button.classList.add('back');
     }
   }
 
