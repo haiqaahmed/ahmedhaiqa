@@ -1,3 +1,10 @@
+@font-face {
+  font-family: "Geist";
+  src: url("fonts/geist.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 :root {
   --nav-width: 240px;
   --name-width: clamp(300px, 29vw, 540px); /* HAIQA and the points under it */
@@ -12,7 +19,7 @@ body {
   overflow-x: clip;
   background: #fff;
   color: #1c1c1c;
-  font: 500 1rem/1.5 "Manrope", system-ui, sans-serif;
+  font: 500 1rem/1.5 "Geist", system-ui, sans-serif;
 }
 
 .logo {
