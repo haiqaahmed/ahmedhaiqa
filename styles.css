@@ -92,16 +92,17 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
 .intro { padding: 28px 40px 80px 0; font-size: 1.1875rem; }
 .intro p { margin: 0; }
 .intro .tagline { margin-top: 12px; font-weight: 700; }
-.intro ul { max-width: calc(var(--name-width) * 1.45 + 30px); margin: 16px 0 0; padding: 0; list-style: none; font-size: 1rem; }
-.intro li { position: relative; padding-left: 30px; text-wrap: pretty; }
+.intro ul { max-width: calc(var(--name-width) * 1.45 + 18px); margin: 16px 0 0; padding: 0; list-style: none; font-size: 1rem; }
+.intro li { position: relative; padding-left: 18px; text-wrap: pretty; }
 .intro li::before {
   content: "";
   position: absolute;
-  top: 2px;
+  top: 10px;
   left: 0;
-  width: 20px;
-  height: 20px;
-  background: url("images/motif.svg") center / contain no-repeat;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
 }
 .intro mark { padding: 1px 5px; color: #1c1c1c; }
 .intro li + li { margin-top: 9px; }
