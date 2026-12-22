@@ -181,8 +181,8 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
 .how { width: fit-content; margin: 0 auto 14px; padding: 5px 14px; border-radius: 18px; font-size: .8125rem; background: #f48db1; color: #1c1c1c; text-align: center; text-wrap: balance; }
 .play { container-type: inline-size; }
 .stage {
-  --card: clamp(180px, 21cqi, 250px);
-  --board: max(300px, min(100cqi - 2 * var(--card) - 32px, 100svh - 232px));
+  --card: clamp(180px, 25cqi, 260px);
+  --board: max(300px, min(44cqi, 480px, 100svh - 232px)); /* the board's size */
   --half: calc((var(--board) * 1199 / 1213 - 12px) / 2);
   display: grid;
   grid-template: var(--half) var(--half) auto / var(--card) var(--board) var(--card);
@@ -216,13 +216,11 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
 .pieces .ring { fill: none; stroke: #f2a900; stroke-width: 9; opacity: 0; transform-box: fill-box; transform-origin: center; transition: opacity .2s; }
 .pieces .ring.on { opacity: 1; }
 .pieces .ring.won { animation: pocket-won .9s ease-out; }
-/* Pink arrows, drawn over the ones printed on the board, nudging towards each pocket */
-.pieces .printed { fill: none; stroke: #fdeed6; stroke-width: 28; stroke-linecap: round; stroke-linejoin: round; }
-.pieces .arrow { animation: arrow-nudge 1.6s ease-in-out infinite; }
-.pieces .arrow path { fill: none; stroke: var(--accent); stroke-width: 13; stroke-linecap: round; stroke-linejoin: round; }
-.pieces .arrow .edge { stroke: #fdeed6; stroke-width: 25; }
-.pieces .aimed .arrow { animation-duration: .8s; }
-@keyframes arrow-nudge { 0%, 100% { transform: translate(5px, 5px); } 50% { transform: translate(-9px, -9px); } }
+/* Translucent pink arrows that glide along the board's own arrows towards each pocket */
+.pieces .chevron { fill: none; stroke: var(--accent); stroke-width: 15; stroke-linecap: round; stroke-linejoin: round; opacity: 0; animation: chevron-go 2.8s ease-in-out infinite; }
+.pieces .chevron.late { animation-delay: .35s; }
+.pieces .aimed .chevron { animation-duration: 1.2s; }
+@keyframes chevron-go { 0% { transform: translate(262px, 249px); opacity: 0; } 25%, 50% { opacity: .7; } 70%, 100% { transform: translate(172px, 159px); opacity: 0; } }
 @keyframes pocket-won { 0% { opacity: 1; transform: scale(1); stroke-width: 16; } 100% { opacity: 0; transform: scale(2.1); stroke-width: 3; } }
 
 .unlocked { display: flex; flex-direction: column; max-height: 100%; min-width: 0; border: 2px solid #451b0e; background: #fdeed6; overflow: hidden; }
@@ -267,19 +265,20 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
 
 /* Not enough room beside the board: cards slide out underneath it. */
 @media (max-width: 1000px) {
-  .stage { --board: min(100cqi, 100svh - 138px); grid-template: none / minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+  .stage { --board: min(100cqi, 420px); grid-template: none / minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
   .carrom { grid-area: auto / 1 / auto / 3; order: -999; justify-self: center; }
   .egg { grid-area: auto / 1 / auto / 3; order: -998; }
   .stage .unlocked { grid-area: auto; align-self: start; max-height: none; --from: 0, -70%; }
 }
 @media (max-width: 600px) {
   #playground { padding: 12px 20px 64px; }
-  .stage { --board: 100cqi; }
+  .stage { --board: 88cqi; }
   .stage .unlocked { grid-column: 1 / 3; }
   .case { padding: 28px 32px 64px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pieces .arrow { animation: none; }
+  .pieces .chevron { animation: none; opacity: .7; transform: translate(205px, 192px); }
+  .pieces .chevron.late { display: none; }
   .pieces .glow-ring { display: none; }
   .egg.draw .ink, .egg.draw .tip, .egg.draw .henna, .fact.on { animation: none; }
   .pieces .glow { animation: none; }

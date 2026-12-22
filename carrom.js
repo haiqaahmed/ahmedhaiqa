@@ -47,11 +47,8 @@
 
   pockets.forEach((p) => {
     p.arrow = make('g', { transform: `translate(${p.sx > 0 ? 1212 : 0} ${p.sy > 0 ? 1197 : 0}) scale(${-p.sx} ${-p.sy})` });
-    make('path', { class: 'printed', d: 'M232 219 L164 152 M206 158 L161 149 L170 194' }, p.arrow); // hides the arrow printed on the board
-    const arrow = make('g', { class: 'arrow' }, p.arrow);
-    const shape = 'M258 245 L164 152 M206 154 L161 149 L166 194';
-    make('path', { class: 'edge', d: shape }, arrow);
-    make('path', { d: shape }, arrow);
+    make('path', { class: 'chevron', d: 'M30 -8 L-8 -8 L-8 30' }, p.arrow);
+    make('path', { class: 'chevron late', d: 'M30 -8 L-8 -8 L-8 30' }, p.arrow);
     p.ring = make('circle', { class: 'ring', cx: p.x, cy: p.y, r: 50 });
   });
   const trailEdge = make('path', { class: 'trail edge' });
