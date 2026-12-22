@@ -7,7 +7,7 @@
 
 :root {
   --nav-width: 240px;
-  --name-width: clamp(300px, 29vw, 540px); /* HAIQA and the points under it */
+  --name-width: clamp(300px, 29vw, 540px); /* HAIQA; the points under it are 1.15 times as wide */
   --quiet: #737373;
   --accent: #e91d78;
 }
@@ -92,7 +92,7 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
 .intro { padding: 28px 40px 80px 0; font-size: 1.1875rem; }
 .intro p { margin: 0; }
 .intro .tagline { margin-top: 12px; font-weight: 700; }
-.intro ul { max-width: var(--name-width); margin: 16px 0 0; padding: 0 0 0 13px; list-style: none; font-size: 1rem; }
+.intro ul { max-width: calc(var(--name-width) * 1.15); margin: 16px 0 0; padding: 0 0 0 13px; list-style: none; font-size: 1rem; }
 .intro li { position: relative; padding-left: 16px; text-wrap: pretty; }
 .intro li + li { margin-top: 9px; }
 .intro li::before { content: "\203A"; content: "\203A" / ""; position: absolute; left: 0; }
