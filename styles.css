@@ -162,10 +162,10 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
 .intro { padding-right: 0; padding-bottom: 20px; }
 .projects {
   display: grid;
-  grid-template-columns: min(100%, 360px);
+  grid-template-columns: min(100%, 422px);
   justify-content: end;
   align-content: start;
-  gap: 36px;
+  gap: 28px;
   grid-area: 2 / 2;
   margin-top: -39px; /* back up over the last bullet: its line plus the space under it */
   padding: 0 0 48px;
@@ -177,24 +177,25 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
   place-items: center;
   aspect-ratio: 4 / 3;
   padding: 4.5%;
-  border-radius: 14px;
+  border-radius: 10px;
   background:
-    radial-gradient(circle 100px at 8px 8px, rgb(255 255 255 / .5), transparent),
-    radial-gradient(circle 100px at calc(100% - 8px) calc(100% - 8px), rgb(255 255 255 / .45), transparent),
-    #e2dfda;
+    radial-gradient(circle 32px at 8px 8px, rgb(255 255 255 / .55), transparent),
+    radial-gradient(circle 32px at calc(100% - 8px) 8px, rgb(255 255 255 / .4), transparent),
+    radial-gradient(circle 32px at calc(100% - 8px) calc(100% - 8px), rgb(255 255 255 / .55), transparent),
+    #e0ddd8;
   box-shadow: inset 0 0 5px rgb(255 255 255 / .5);
 }
-.panel img { display: block; box-sizing: border-box; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 4px solid #b3afad; border-radius: 7px; }
-.project-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 10px 4px 0; }
+.panel img { display: block; box-sizing: border-box; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 3px solid #b3afad; border-radius: 6px; }
+.project-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 16px 4px 0; }
 .project h2 { margin: 0; font: 400 1.0625rem/1.35 "Libre Baskerville", Baskerville, Georgia, serif; letter-spacing: -.01em; }
-.project p { margin: 4px 4px 0; color: var(--quiet); font-size: .875rem; font-weight: 450; line-height: 1.45; }
+.project p { margin: 7px 4px 0; color: var(--quiet); font-size: .9375rem; font-weight: 450; line-height: 1.45; }
 .tag { flex: none; padding: 2px 8px; border-radius: 5px; background: #f1f0ee; color: #6b6b6b; font-size: .75rem; line-height: 1.4; }
 
 /* On narrower screens the projects move below the intro. */
 @media (max-width: 760px) {
   #work:not([hidden]) { display: block; }
   .intro { padding-bottom: 40px; }
-  .projects { grid-template-columns: minmax(0, 360px); justify-content: start; margin-top: 0; }
+  .projects { grid-template-columns: minmax(0, 422px); justify-content: start; margin-top: 0; }
 }
 
 /* Lore: a stop-motion photo wall. The page scrolls down, the wall moves sideways (lore.js). */
