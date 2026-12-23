@@ -5,6 +5,9 @@
   font-display: swap;
 }
 
+/* Project cards: titles in Libre Baskerville, small text in Inter Tight */
+@font-face { font-family: "Libre Baskerville"; src: url("fonts/libre-baskerville.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Inter Tight"; src: url("fonts/inter-tight.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 
 :root {
   --nav-width: 200px;
@@ -163,46 +166,39 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
 }
 .about { min-width: 0; }
 .intro { padding-right: 0; padding-bottom: 20px; }
-/* As wide as the space allows; the height is a third of the window so all three fit at once */
 .projects {
-  --shot: max(98px, (100vh - var(--page-top) - 52px) / 3);
   display: grid;
-  grid-template-columns: min(100%, var(--shot) * 2.5);
+  grid-template-columns: min(100%, 620px);
   justify-content: end;
   align-content: start;
-  gap: 16px;
-  padding: var(--page-top) 0 20px;
+  gap: 40px;
+  padding: var(--page-top) 0 48px;
 }
 /* Card: a framed screenshot on a soft panel, with the title, tags and a line of text below */
-.project { display: flex; flex-direction: column; height: var(--shot); min-width: 0; }
+.project { min-width: 0; font-family: "Inter Tight", system-ui, sans-serif; letter-spacing: .01em; }
 .panel {
-  flex: 1;
-  min-height: 0;
   display: grid;
   place-items: center;
-  padding: 11px;
-  border-radius: 12px;
+  aspect-ratio: 4 / 3;
+  padding: 4.5%;
+  border-radius: 14px;
   background:
-    radial-gradient(circle 70px at 8px 8px, rgb(255 255 255 / .5), transparent),
-    radial-gradient(circle 70px at calc(100% - 8px) calc(100% - 8px), rgb(255 255 255 / .45), transparent),
+    radial-gradient(circle 150px at 8px 8px, rgb(255 255 255 / .5), transparent),
+    radial-gradient(circle 150px at calc(100% - 8px) calc(100% - 8px), rgb(255 255 255 / .45), transparent),
     #e2dfda;
   box-shadow: inset 0 0 5px rgb(255 255 255 / .5);
 }
-.panel img { display: block; box-sizing: border-box; height: 100%; min-height: 0; width: auto; max-width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 4px solid #b3afad; border-radius: 6px; }
-.project-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 7px 4px 0; }
-.project h2 { margin: 0; font-size: 1rem; font-weight: 500; line-height: 1.35; }
-.project p { margin: 1px 4px 0; color: var(--quiet); font-size: .875rem; line-height: 1.35; }
-.tag { flex: none; padding: 2px 8px; border-radius: 5px; background: #f1f0ee; color: #6b6b6b; font-size: .75rem; line-height: 1.4; }
+.panel img { display: block; box-sizing: border-box; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 6px solid #b3afad; border-radius: 10px; }
+.project-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 14px 4px 0; }
+.project h2 { margin: 0; font: 400 1.25rem/1.35 "Libre Baskerville", Baskerville, Georgia, serif; letter-spacing: -.01em; }
+.project p { margin: 4px 4px 0; color: var(--quiet); font-size: .9375rem; font-weight: 450; line-height: 1.45; }
+.tag { flex: none; padding: 2px 8px; border-radius: 5px; background: #f1f0ee; color: #6b6b6b; font-size: .8125rem; line-height: 1.4; }
 
 /* On narrower screens the projects move below the intro. */
 @media (max-width: 760px) {
   #work:not([hidden]) { display: block; }
   .intro { padding-bottom: 40px; }
   .projects { grid-template-columns: minmax(0, 420px); justify-content: start; padding-top: 0; }
-  .projects { gap: 32px; }
-  .project { height: auto; }
-  .panel { aspect-ratio: 4 / 3; padding: 4.5%; }
-  .panel img { width: 100%; height: auto; }
 }
 
 /* Lore: a stop-motion photo wall. The page scrolls down, the wall moves sideways (lore.js). */
