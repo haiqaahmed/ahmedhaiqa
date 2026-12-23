@@ -17,3 +17,7 @@ In this folder, run one of these, then open http://localhost:8000
        { kind: 'wide', x: 8, y: 0.52, tilt: 2, image: 'images/lore/beach.jpg', alt: 'Friends at the beach' },
 
 Lines without an `image` show a coloured placeholder.
+
+## Add stickers to the footer rug
+
+Put the picture in `images/stickers` and add a line to the list in `banner.js`. The notes at the top of that file explain each part.

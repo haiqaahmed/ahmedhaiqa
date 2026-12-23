@@ -1,0 +1,12 @@
+{
+  "name": "rug-stickers",
+  "private": true,
+  "description": "Builds ../stickers.js. Only needed after editing the files in this folder: npm install && npm run build",
+  "scripts": {
+    "build": "esbuild stickers.jsx --bundle --minify --target=safari15 --jsx=automatic --alias:react=preact/compat --alias:react/jsx-runtime=preact/jsx-runtime --legal-comments=eof --outfile=../stickers.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "preact": "^10.26.0"
+  }
+}

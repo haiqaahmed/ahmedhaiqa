@@ -21,18 +21,24 @@ body {
   letter-spacing: .01em;
 }
 
+/* The logo and menu stay put while you scroll, then move up with the page when the footer arrives. */
+.page { display: grid; grid-template-columns: minmax(0, 1fr); }
+.page > * { grid-area: 1 / 1; }
 .logo {
-  position: fixed;
+  position: sticky;
+  z-index: 1;
   top: 32px;
-  left: 40px;
+  place-self: start;
+  margin-left: 40px;
 }
 .logo img { display: block; width: 40px; height: auto; }
 .logo:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
 .side-nav {
-  position: fixed;
+  position: sticky;
+  z-index: 1;
   top: max(34vh, 160px);
-  left: 0;
+  place-self: start;
   width: var(--nav-width);
   padding-left: 40px;
   display: flex;
@@ -166,7 +172,7 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
   justify-content: end;
   align-content: start;
   gap: 28px;
-  padding: var(--page-top) 0 48px;
+  padding: var(--page-top) 0 96px;
 }
 /* Card: a framed screenshot on a soft panel, with the title, tags and a line of text below */
 .project { min-width: 0; }
@@ -206,6 +212,19 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
 .project p { margin: 7px 4px 0; color: var(--quiet); font-size: .9375rem; font-weight: 450; line-height: 1.45; }
 .tag { flex: none; padding: 2px 8px; border-radius: 5px; background: #f1f0ee; color: #6b6b6b; font-size: .75rem; line-height: 1.4; }
 
+/* The footer rug, edge to edge */
+.rug {
+  position: relative;
+  z-index: 1;
+  height: max(300px, 100vw / 3.32);
+  background: #c4607a url("images/rug-banner.webp") center / cover no-repeat;
+  overflow: hidden;
+}
+.rug-stickers { position: absolute; inset: 0; }
+.sticker-peel { position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform; }
+.sticker-peel-canvas { display: block; width: 100%; height: 100%; pointer-events: none; }
+.sticker-peel-hit { position: absolute; left: 50%; top: 50%; pointer-events: auto; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+
 /* On narrower screens the projects move below the intro. */
 @media (max-width: 760px) {
   #work:not([hidden]) { display: block; }
@@ -225,6 +244,7 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
 
 /* On phones the menu becomes a row along the top. */
 @media (max-width: 760px) {
+  .page { display: block; }
   .logo { position: static; display: block; width: fit-content; margin: 20px 0 0 32px; }
   .logo img { width: 36px; }
   .side-nav {
