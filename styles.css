@@ -171,19 +171,33 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
 /* Card: a framed screenshot on a soft panel, with the title, tags and a line of text below */
 .project { min-width: 0; }
 .panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: grid;
   place-items: center;
   aspect-ratio: 4 / 3;
   padding: 4.5%;
   border-radius: 10px;
+  background: #e0ddd8;
+}
+.panel::before, .panel::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; }
+/* The rug that fades in on hover */
+.panel::before { background: center / cover no-repeat; opacity: 0; transition: opacity .35s ease; }
+.project:nth-child(1) .panel::before { background-image: url("images/rug-screenpond.webp"); }
+.project:nth-child(2) .panel::before { background-image: url("images/rug-scotiabank.webp"); }
+.project:nth-child(3) .panel::before { background-image: url("images/rug-sasc-waterloo.webp"); }
+.project:hover .panel::before { opacity: 1; }
+/* Soft light in the corners, over the rug */
+.panel::after {
   background:
     radial-gradient(circle 32px at 8px 8px, rgb(255 255 255 / .55), transparent),
     radial-gradient(circle 32px at calc(100% - 8px) 8px, rgb(255 255 255 / .4), transparent),
-    radial-gradient(circle 32px at calc(100% - 8px) calc(100% - 8px), rgb(255 255 255 / .55), transparent),
-    #e0ddd8;
+    radial-gradient(circle 32px at calc(100% - 8px) calc(100% - 8px), rgb(255 255 255 / .55), transparent);
   box-shadow: inset 0 0 5px rgb(255 255 255 / .5);
 }
-.panel img { display: block; box-sizing: border-box; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 3px solid #b3afad; border-radius: 6px; }
+.panel img { display: block; box-sizing: border-box; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 3px solid #b3afad; border-radius: 6px; transition: border-color .35s ease; }
+.project:hover .panel img { border-color: rgb(30 30 30 / .5); }
 .project-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 16px 4px 0; }
 .project h2 { margin: 0; font: 400 1.0625rem/1.35 "Libre Baskerville", Baskerville, Georgia, serif; letter-spacing: -.01em; }
 .project p { margin: 7px 4px 0; color: var(--quiet); font-size: .9375rem; font-weight: 450; line-height: 1.45; }
