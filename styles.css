@@ -8,7 +8,8 @@
 
 :root {
   --nav-width: 200px;
-  --name-width: clamp(300px, 29vw, 540px); /* HAIQA; the points under it are 1.45 times as wide */
+  --page-top: clamp(48px, 13vh, 104px); /* space above HAIQA and the projects */
+  --name-width: clamp(280px, min(29vw, 53vh), 540px); /* HAIQA; the points under it are 1.45 times as wide */
   --quiet: #737373;
   --accent: #e91d78;
 }
@@ -64,7 +65,7 @@ body {
 
 main { min-height: 100vh; margin-left: var(--nav-width); }
 
-.name { margin: 0; padding-top: 104px; }
+.name { margin: 0; padding-top: var(--page-top); }
 .name button {
   position: relative;
   display: block;
@@ -156,18 +157,18 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
 /* Name and intro on the left, projects stacked on the right. */
 #work:not([hidden]) {
   display: grid;
-  grid-template-columns: calc(var(--name-width) * 1.45 + 18px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, calc(var(--name-width) * 1.45 + 18px)) minmax(22vw, 1fr);
   gap: clamp(32px, 3vw, 56px);
   padding-right: 24px;
 }
 .about { min-width: 0; }
-.intro { padding-right: 0; }
+.intro { padding-right: 0; padding-bottom: 20px; }
 /* Sized so all three images fit in the window at once */
-.projects { display: grid; grid-template-columns: min(100%, 25vw, max(220px, (100vh - 176px) * 4 / 9)); justify-content: end; gap: 20px; align-content: start; padding: 104px 0 80px; }
+.projects { display: grid; grid-template-columns: min(100%, 25vw, max(130px, (100vh - var(--page-top) - 56px) * 4 / 9)); justify-content: end; gap: 16px; align-content: start; padding: var(--page-top) 0 20px; }
 .projects img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
 
 /* On narrower screens the projects move below the intro. */
-@media (max-width: 1000px) {
+@media (max-width: 760px) {
   #work:not([hidden]) { display: block; }
   .intro { padding-bottom: 40px; }
   .projects { grid-template-columns: minmax(0, 420px); justify-content: start; padding-top: 0; }
