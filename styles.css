@@ -183,6 +183,40 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
   .projects img { max-height: none; }
 }
 
+/* Lore: a stop-motion photo wall. The page scrolls down, the wall moves sideways (lore.js). */
+@font-face { font-family: "Kalam"; src: url("fonts/kalam-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+#lore { height: var(--length, 600vh); }
+.wall { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #22313a; }
+/* A faint lattice, so you can see the wall sliding the opposite way to the photos */
+.wall-back {
+  position: absolute;
+  inset: 0 -160px;
+  opacity: .09;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' fill='none' stroke='%23fff' stroke-width='2.5'%3E%3Cpath d='M80 28 95 65 132 80 95 95 80 132 65 95 28 80 65 65Z'/%3E%3Cpath d='M80 0V28M80 132V160M0 80H28M132 80H160M0 0 65 65M160 0 95 65M0 160 65 95M160 160 95 95'/%3E%3Ccircle cx='80' cy='80' r='9'/%3E%3C/svg%3E") 0 0 / 160px 160px;
+}
+.wall-track { position: absolute; top: 0; left: 50%; height: 100%; }
+.scrap { position: absolute; box-sizing: border-box; display: grid; margin: 0; box-shadow: 0 .4em .9em rgb(0 0 0 / .42), 0 1px 2px rgb(0 0 0 / .35); }
+.scrap img, .scrap .blank { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+.scrap .blank { display: grid; place-items: center; font: 500 1.05em/1.2 "Geist", system-ui, sans-serif; }
+.scrap.polaroid { padding: 1.1em 1.1em 4.2em; background: #fbfaf6; }
+.scrap.strip { gap: .4em; grid-template-rows: repeat(3, minmax(0, 1fr)); padding: .45em; background: #fbfaf6; }
+.scrap.note, .scrap.ticket { place-items: center; padding: .8em; text-align: center; white-space: pre-line; color: #26241f; font: 700 2.1em/1.25 "Kalam", "Bradley Hand", cursive; }
+.scrap.ticket { font: 600 1em/1.6 "Geist", system-ui, sans-serif; background: #f6d9dc; border-block: .5em dashed #22313a; }
+/* Papers stuck underneath the photos */
+.scrap.paper { background: #f3efe4; }
+.scrap.lined { background: linear-gradient(90deg, transparent 2.6em, #e8a3a3 2.6em 2.68em, transparent 2.68em), repeating-linear-gradient(#f7f5ee 0 1.55em, #b9cfdd 1.55em 1.63em); }
+.scrap.kraft { background: #c49a6c; }
+.scrap.grid { background: repeating-linear-gradient(#c5d5dc 0 .06em, transparent .06em 1.2em), repeating-linear-gradient(90deg, #c5d5dc 0 .06em, transparent .06em 1.2em), #f7f8f6; }
+.scrap.stripe { background: repeating-linear-gradient(115deg, #e9d7ba 0 1.5em, #d9b98c 1.5em 1.7em); }
+.scrap.map { background: radial-gradient(circle at 20% 110%, transparent 0 4em, #8fb0a4 4em 4.12em, transparent 4.12em 6em, #8fb0a4 6em 6.12em, transparent 6.12em 8.4em, #8fb0a4 8.4em 8.52em, transparent 8.52em 11em, #8fb0a4 11em 11.12em, transparent 11.12em 14em, #8fb0a4 14em 14.12em, transparent 14.12em), #dfe8de; }
+/* A clear magnet */
+.scrap.magnet::after { content: ""; position: absolute; top: -1.4em; left: calc(50% - 1.6em); width: 3.2em; height: 3.2em; border-radius: 50%; background: radial-gradient(circle at 38% 32%, rgb(255 255 255 / .85) 0 7%, rgb(255 255 255 / .16) 18% 46%, rgb(20 26 30 / .28) 52%, rgb(255 255 255 / .5) 60% 66%, rgb(20 26 30 / .32) 72%); box-shadow: 0 .2em .5em rgb(0 0 0 / .4); }
+/* Reduced motion: everything is already on the wall, and you slide along it yourself */
+#lore.still { height: auto; }
+#lore.still .wall { position: relative; overflow-x: auto; }
+#lore.still .wall-back { display: none; }
+.wall:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+
 /* On phones the menu becomes a row along the top. */
 @media (max-width: 760px) {
   .logo { position: static; display: block; width: fit-content; margin: 20px 0 0 32px; }

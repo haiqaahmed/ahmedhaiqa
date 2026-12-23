@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Haiqa Ahmed</title>
-  <meta name="claude:search" content="A portfolio with a big pink HAIQA title that turns into colour-changing Urdu calligraphy on hover, a short intro, and three project pictures. Project names pop up small animated cards. A small text menu on the left (Work, Lore, Notes) plays soft tabla taps.">
+  <meta name="claude:search" content="A portfolio with a big pink HAIQA title that turns into colour-changing Urdu calligraphy on hover, a short intro, and three project pictures. Project names pop up small animated cards. Lore is a stop-motion photo wall: scrolling down pans sideways as photos, notes and tickets slap down in an overlapping collage. A small text menu on the left (Work, Lore, Notes) plays soft tabla taps.">
   <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -57,7 +57,13 @@
       </div>
     </section>
     <section id="notes" aria-label="Notes" hidden></section>
-    <section id="lore" aria-label="Lore" hidden></section>
+    <section id="lore" aria-label="Lore" hidden>
+      <!-- lore.js fills this wall. Add your photos in the list at the top of that file. -->
+      <div class="wall">
+        <div class="wall-back"></div>
+        <div class="wall-track"></div>
+      </div>
+    </section>
   </main>
 
   <!-- Pops up over the word with the matching data-preview.
@@ -99,6 +105,7 @@
   <script src="script.js"></script>
   <script src="sitar.js"></script>
   <script src="name.js"></script>
+  <script src="lore.js"></script>
   <script src="tabla.js"></script>
   <script src="preview.js"></script>
 </body>
