@@ -27,7 +27,6 @@ const LORE_FPS = 12; // lower is choppier
 (() => {
   const section = document.getElementById('lore');
   const wall = section.querySelector('.wall');
-  const back = section.querySelector('.wall-back');
   const track = section.querySelector('.wall-track');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -66,7 +65,6 @@ const LORE_FPS = 12; // lower is choppier
     const move = still ? 0 : Math.min(frame * STRIDE, END) * unit;
     const shake = still || !frame ? 0 : 1;
     track.style.transform = `translate(${(-move + wobble(frame, 1) * 1.5 * shake).toFixed(1)}px, ${(wobble(frame, 2) * 2 * shake).toFixed(1)}px)`;
-    back.style.transform = `translateX(${((move * 0.3) % 160).toFixed(1)}px)`; // the other way
     scraps.forEach((s, i) => {
       const age = still ? 99 : frame - s.frame;
       s.el.style.visibility = age < 0 ? 'hidden' : 'visible';

@@ -186,8 +186,6 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
 /* Lore: a stop-motion photo wall. The page scrolls down, the wall moves sideways (lore.js). */
 #lore { height: var(--length, 600vh); }
 .wall { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #fff; }
-/* Small faint dots, so you can see the wall sliding the opposite way to the photos */
-.wall-back { position: absolute; inset: 0 -160px; background: radial-gradient(circle, #dcdcdc 1.5px, transparent 2px) 0 0 / 40px 40px; }
 .wall-track { position: absolute; top: 0; left: 50%; height: 100%; }
 .scrap { position: absolute; display: grid; place-items: center; object-fit: cover; font-size: 1.05em; box-shadow: 0 .4em 1.1em rgb(0 0 0 / .22), 0 1px 2px rgb(0 0 0 / .2); }
 /* Photos fade out softly before they reach the menu */
@@ -195,7 +193,6 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
 /* Reduced motion: everything is already on the wall, and you slide along it yourself */
 #lore.still { height: auto; }
 #lore.still .wall { position: relative; overflow-x: auto; }
-#lore.still .wall-back { display: none; }
 .wall:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
 
 /* On phones the menu becomes a row along the top. */
