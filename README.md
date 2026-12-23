@@ -14,6 +14,6 @@ In this folder, run one of these, then open http://localhost:8000
 1. Put your photos in `images/lore`.
 2. In `lore.js`, find the matching line in the list at the top and add the file and a short description, for example:
 
-       { kind: 'wide', x: 8, y: 0.57, tilt: 2, image: 'images/lore/beach.jpg', alt: 'Friends at the beach', magnet: true },
+       { kind: 'wide', x: 8, y: 0.52, tilt: 2, image: 'images/lore/beach.jpg', alt: 'Friends at the beach' },
 
-Lines without an `image` show a coloured placeholder. Notes and tickets use `text` instead.
+Lines without an `image` show a coloured placeholder.

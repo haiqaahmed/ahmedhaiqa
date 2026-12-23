@@ -2,31 +2,25 @@
 //
 // TO ADD YOUR PHOTOS: put them in images/lore, then set image: 'images/lore/name.jpg'
 // and describe the picture in alt. Without an image, a coloured placeholder shows.
-//   kind   wide, tall, square, polaroid, strip (three pictures: images: [...]), note or ticket
+//   kind   wide, tall or square
 //   x      where it lands along the wall   (100 = the height of the window)
 //   y      how far down, from 0 (top) to 1 (bottom)
 //   tilt   degrees
 const LORE = [
   // Already on the wall when the page opens
-  { kind: 'tall', x: -44, y: 0.6, tilt: -5, colour: '#702B70', alt: 'Photo 1' },
-  { kind: 'ticket', x: 40, y: 0.66, tilt: 7, text: 'ticket\nstub' },
-  { kind: 'wide', x: 8, y: 0.57, tilt: 2, colour: '#F47721', alt: 'Photo 2', magnet: true },
-  { kind: 'note', x: -17, y: 0.25, tilt: -6, colour: '#c9ea4f', text: 'keep\nscrolling' },
+  { kind: 'tall', x: -46, y: 0.55, tilt: -5, colour: '#702B70', alt: 'Photo 1' },
+  { kind: 'tall', x: 50, y: 0.47, tilt: 5, colour: '#008D88', alt: 'Photo 2' },
+  { kind: 'wide', x: 4, y: 0.52, tilt: 2, colour: '#F47721', alt: 'Photo 3' },
   // These land one by one
-  { kind: 'tall', x: 35, y: 0.48, tilt: 5, colour: '#008D88', alt: 'Photo 3' },
-  { kind: 'polaroid', x: 57, y: 0.38, tilt: -6, colour: '#F48DB1', alt: 'Photo 4' },
-  { kind: 'wide', x: 82, y: 0.58, tilt: -3, colour: '#C51632', alt: 'Photo 5', magnet: true },
-  { kind: 'note', x: 105, y: 0.28, tilt: 6, colour: '#9fd8ee', text: 'your\nnote here' },
-  { kind: 'tall', x: 126, y: 0.53, tilt: -2, colour: '#FFD32A', alt: 'Photo 6' },
-  { kind: 'strip', x: 150, y: 0.52, tilt: 8, colour: '#8a8a8a', alt: 'Photo strip' },
-  { kind: 'wide', x: 172, y: 0.45, tilt: 4, colour: '#68A83B', alt: 'Photo 7', magnet: true },
-  { kind: 'polaroid', x: 198, y: 0.62, tilt: -7, colour: '#00B8DF', alt: 'Photo 8' },
-  { kind: 'ticket', x: 217, y: 0.42, tilt: -9, text: 'ticket\nstub' },
-  { kind: 'wide', x: 239, y: 0.55, tilt: 2, colour: '#702B70', alt: 'Photo 9' },
-  { kind: 'square', x: 266, y: 0.44, tilt: -5, colour: '#F47721', alt: 'Photo 10', magnet: true },
-  { kind: 'note', x: 287, y: 0.72, tilt: 5, colour: '#c9ea4f', text: 'your\nnote here' },
-  { kind: 'tall', x: 308, y: 0.5, tilt: 3, colour: '#E91D78', alt: 'Photo 11' },
-  { kind: 'wide', x: 337, y: 0.56, tilt: -3, colour: '#008D88', alt: 'Photo 12', magnet: true },
+  { kind: 'square', x: 44, y: 0.58, tilt: -4, colour: '#F48DB1', alt: 'Photo 4' },
+  { kind: 'wide', x: 74, y: 0.44, tilt: 3, colour: '#C51632', alt: 'Photo 5' },
+  { kind: 'tall', x: 106, y: 0.56, tilt: -3, colour: '#FFD32A', alt: 'Photo 6' },
+  { kind: 'wide', x: 136, y: 0.47, tilt: 4, colour: '#68A83B', alt: 'Photo 7' },
+  { kind: 'square', x: 166, y: 0.57, tilt: -6, colour: '#00B8DF', alt: 'Photo 8' },
+  { kind: 'wide', x: 194, y: 0.45, tilt: -2, colour: '#702B70', alt: 'Photo 9' },
+  { kind: 'tall', x: 226, y: 0.54, tilt: 5, colour: '#F47721', alt: 'Photo 10' },
+  { kind: 'wide', x: 256, y: 0.46, tilt: -4, colour: '#E91D78', alt: 'Photo 11' },
+  { kind: 'square', x: 288, y: 0.56, tilt: 3, colour: '#008D88', alt: 'Photo 12' },
 ];
 const LORE_FPS = 12; // lower is choppier
 
@@ -37,53 +31,28 @@ const LORE_FPS = 12; // lower is choppier
   const track = section.querySelector('.wall-track');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
-  const SIZES = { wide: [84, 59], tall: [57, 75], square: [62, 62], polaroid: [45, 55], strip: [22, 72], note: [33, 33], ticket: [24, 52] };
-  const START = 4; // how many are up when the page opens
+  const SIZES = { wide: [88, 62], tall: [60, 80], square: [66, 66] };
+  const START = 3; // how many are up when the page opens
   const STRIDE = 3; // how far the wall moves in one frame
-  const SCROLL = 36; // pixels of scrolling for each frame
+  const SCROLL = 40; // pixels of scrolling for each frame
   const END = LORE[LORE.length - 1].x;
   const FRAMES = Math.ceil(END / STRIDE);
 
-  /* ---- papers already stuck underneath, all along the wall ---- */
-  const PAPERS = ['lined', 'kraft', 'grid', 'plain', 'stripe', 'map'];
-  const papers = [];
-  for (let n = 0, x = -78; x < END + 85; n += 1, x += 21) {
-    const el = document.createElement('div');
-    el.className = `scrap paper ${PAPERS[(n * 5) % PAPERS.length]}`;
-    el.setAttribute('aria-hidden', 'true');
-    track.append(el);
-    papers.push({ el, x, y: n % 2 ? 0.87 : 0.13, w: 40 + ((n * 7) % 5) * 5, h: 44 + ((n * 3) % 4) * 5, tilt: ((n * 37) % 23) - 11 });
-  }
-
   /* ---- build the pieces ---- */
-  const picture = (src, item) => {
-    if (src) {
-      const img = new Image();
-      img.src = src;
-      img.alt = item.alt || '';
-      return img;
-    }
-    const blank = document.createElement('div');
-    blank.className = 'blank';
-    blank.style.background = item.colour;
-    blank.style.color = ['#FFD32A', '#F48DB1', '#00B8DF', '#F47721', '#68A83B'].includes(item.colour) ? '#1c1c1c' : '#fff';
-    if (item.kind !== 'strip') blank.textContent = item.alt;
-    return blank;
-  };
   const scraps = LORE.map((item, i) => {
-    const el = document.createElement('figure');
-    el.className = `scrap ${item.kind}${item.magnet ? ' magnet' : ''}`;
-    if (item.text) {
-      el.textContent = item.text;
-      if (item.colour) el.style.background = item.colour;
-    } else if (item.kind === 'strip') {
-      [0, 1, 2].forEach((n) => el.append(picture(item.images?.[n], item)));
+    const el = document.createElement(item.image ? 'img' : 'div');
+    el.className = 'scrap';
+    if (item.image) {
+      el.src = item.image;
+      el.alt = item.alt || '';
     } else {
-      el.append(picture(item.image, item));
+      el.textContent = item.alt;
+      el.style.background = item.colour;
+      el.style.color = ['#702B70', '#008D88', '#C51632', '#E91D78'].includes(item.colour) ? '#fff' : '#1c1c1c';
     }
     track.append(el);
-    // It lands just right of centre, a moment before the wall catches up with it.
-    return { ...item, el, frame: i < START ? -99 : Math.round((item.x - 10) / STRIDE) };
+    // It lands on the right-hand side, then travels across as you keep scrolling.
+    return { ...item, el, frame: i < START ? -99 : Math.round((item.x - 28) / STRIDE) };
   });
 
   /* ---- one frame of the film ---- */
@@ -137,12 +106,11 @@ const LORE_FPS = 12; // lower is choppier
     track.style.left = calm.matches ? `${78 * unit}px` : '';
     track.style.width = calm.matches ? `${(END + 60) * unit}px` : '';
     wall.tabIndex = calm.matches ? 0 : -1;
-    papers.forEach((s) => {
-      Object.assign(s.el.style, { width: `${s.w * unit}px`, height: `${s.h * unit}px`, left: `${s.x * unit}px`, top: `${s.y * 100}%`, transform: `translate(-50%, -50%) rotate(${s.tilt}deg)` });
-    });
+    // On tall screens the photos spread further up and down.
+    const spread = 1 + Math.max(0, h / (100 * unit) - 1) * 2;
     scraps.forEach((s) => {
       const [sw, sh] = SIZES[s.kind];
-      Object.assign(s.el.style, { width: `${sw * unit}px`, height: `${sh * unit}px`, left: `${s.x * unit}px`, top: `${s.y * 100}%` });
+      Object.assign(s.el.style, { width: `${sw * unit}px`, height: `${sh * unit}px`, left: `${s.x * unit}px`, top: `${50 + (s.y - 0.5) * spread * 100}%` });
     });
     draw();
     wake();
