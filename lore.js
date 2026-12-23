@@ -65,14 +65,16 @@ const LORE_FPS = 12; // lower is choppier
     const move = still ? 0 : Math.min(frame * STRIDE, END) * unit;
     const shake = still || !frame ? 0 : 1;
     track.style.transform = `translate(${(-move + wobble(frame, 1) * 1.5 * shake).toFixed(1)}px, ${(wobble(frame, 2) * 2 * shake).toFixed(1)}px)`;
+    const top = scraps.reduce((n, s, i) => (still || frame >= s.frame ? i : n), 0);
     scraps.forEach((s, i) => {
       const age = still ? 99 : frame - s.frame;
       s.el.style.visibility = age < 0 ? 'hidden' : 'visible';
       if (age < 0) return;
-      // Slapped down over three frames, then nudged a little for the next few.
-      const [scale, turn, lift] = [[1.2, 8, -7], [1.07, -3, -2]][age] || [1, 0, 0];
+      // Slapped down over three frames from in front of the wall, then nudged a little for the next few.
+      const [lift, turn] = [[34, 8], [10, -3]][age] || [0, 0];
       const nudge = age > 1 && age < 9 && !still ? wobble(frame, i + 3) * 0.7 : 0;
-      s.el.style.transform = `translate(-50%, -50%) translateY(${lift * unit}px) rotate(${(s.tilt + turn + nudge).toFixed(2)}deg) scale(${scale})`;
+      // Older photos sink further back, so they slide past at different speeds.
+      s.el.style.transform = `translate(-50%, -50%) translateZ(${((Math.max(i - top, -6) * 5 + lift) * unit).toFixed(1)}px) rotate(${(s.tilt + turn + nudge).toFixed(2)}deg)`;
     });
   }
 
@@ -100,6 +102,7 @@ const LORE_FPS = 12; // lower is choppier
     unit = Math.min(h, w * 1.2) / 100;
     section.classList.toggle('still', calm.matches);
     section.style.setProperty('--length', `${h + FRAMES * SCROLL}px`);
+    wall.style.setProperty('--depth', `${190 * unit}px`);
     track.style.fontSize = `${unit * 2.1}px`;
     track.style.left = calm.matches ? `${78 * unit}px` : '';
     track.style.width = calm.matches ? `${(END + 60) * unit}px` : '';

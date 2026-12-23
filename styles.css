@@ -186,12 +186,17 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
 /* Lore: a stop-motion photo wall. The page scrolls down, the wall moves sideways (lore.js). */
 #lore { height: var(--length, 600vh); }
 .wall { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #fff; }
-.wall-track { position: absolute; top: 0; left: 50%; height: 100%; }
+/* The angle: the right side comes towards you, the left side goes into the distance */
+.wall { perspective: var(--depth, 1300px); }
+.wall-tilt { position: absolute; inset: 0; transform: rotateX(9deg) rotateY(-27deg) rotateZ(2deg) scale(.9); transform-style: preserve-3d; }
+.wall-track { position: absolute; top: 0; left: 50%; height: 100%; transform-style: preserve-3d; }
 .scrap { position: absolute; display: grid; place-items: center; object-fit: cover; font-size: 1.05em; box-shadow: 0 .4em 1.1em rgb(0 0 0 / .22), 0 1px 2px rgb(0 0 0 / .2); }
 /* Photos fade out softly before they reach the menu */
 .wall::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 48px; background: linear-gradient(90deg, #fff, transparent); pointer-events: none; }
 /* Reduced motion: everything is already on the wall, and you slide along it yourself */
 #lore.still { height: auto; }
+#lore.still .wall { perspective: none; }
+#lore.still .wall-tilt { transform: none; }
 #lore.still .wall { position: relative; overflow-x: auto; }
 .wall:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
 
