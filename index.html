@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Haiqa Ahmed</title>
-  <meta name="claude:search" content="A portfolio with a big pink HAIQA title that turns into colour-changing Urdu calligraphy on hover, a short intro, and three project pictures. Project names pop up small animated cards. Lore is a stop-motion photo wall: scrolling down pans sideways as photos slap down over each other. A small text menu on the left (Work, Lore, Notes) plays soft tabla taps.">
+  <meta name="claude:search" content="A portfolio with a big pink HAIQA title that turns into colour-changing Urdu calligraphy on hover, a short intro, and three project cards. Project names pop up small animated cards. Lore is a stop-motion photo wall: scrolling down pans sideways as photos slap down over each other. A small text menu on the left (Work, Lore, Notes) plays soft tabla taps.">
   <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -51,9 +51,21 @@
 
       <!-- Placeholders: put your picture in the images folder and change src and alt. -->
       <div class="projects">
-        <img src="images/project-screenpond.svg" alt="Screenpond (placeholder)" width="800" height="600">
-        <img src="images/project-scotiabank.svg" alt="Scotiabank (placeholder)" width="800" height="600">
-        <img src="images/project-sasc-waterloo.svg" alt="SASC Waterloo (placeholder)" width="800" height="600">
+        <article class="project">
+          <div class="panel"><img src="images/project-screenpond.svg" alt="Screenpond (placeholder)" width="1600" height="900"></div>
+          <div class="project-head"><h2>Screenpond</h2><span class="tag">Co-founder</span></div>
+          <p>Reimagining how designers discover inspiration.</p>
+        </article>
+        <article class="project">
+          <div class="panel"><img src="images/project-scotiabank.svg" alt="Scotiabank (placeholder)" width="1600" height="900"></div>
+          <div class="project-head"><h2>Scotiabank</h2><span class="tag">4M+ users</span></div>
+          <p>Rethinking how alerts and notifications reach users.</p>
+        </article>
+        <article class="project">
+          <div class="panel"><img src="images/project-sasc-waterloo.svg" alt="SASC Waterloo (placeholder)" width="1600" height="900"></div>
+          <div class="project-head"><h2>SASC Waterloo</h2><span class="tag">Shipped</span></div>
+          <p>Connecting survivors to support faster.</p>
+        </article>
       </div>
     </section>
     <section id="notes" aria-label="Notes" hidden></section>
