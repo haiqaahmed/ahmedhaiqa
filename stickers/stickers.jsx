@@ -16,8 +16,9 @@ const Stickers = () => {
   }, []);
   const [w, h] = size;
   if (!w) return null; // the Work section is hidden
+  const fit = Math.min(1, Math.max(0.62, w / h / 2.2)); // smaller on phones, so they don't pile up
   return items.map(({ image, alt = '', x = 0.5, y = 0.5, size: tall = 0.4, ratio = 1, rotate = 0, finish = 'matte' }, i) => {
-    const width = tall * h * ratio;
+    const width = tall * fit * h * ratio;
     return canPeel ? (
       <StickerPeel
         key={i}
