@@ -162,14 +162,15 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
 }
 .about { min-width: 0; }
 .intro { padding-right: 0; }
-.projects { display: grid; gap: 24px; align-content: start; padding: 104px 0 80px; }
+/* Sized so all three images fit in the window at once */
+.projects { display: grid; grid-template-columns: min(100%, 25vw, max(220px, (100vh - 176px) * 4 / 9)); justify-content: end; gap: 20px; align-content: start; padding: 104px 0 80px; }
 .projects img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
 
 /* On narrower screens the projects move below the intro. */
 @media (max-width: 1000px) {
   #work:not([hidden]) { display: block; }
   .intro { padding-bottom: 40px; }
-  .projects { max-width: 720px; padding-top: 0; }
+  .projects { grid-template-columns: minmax(0, 420px); justify-content: start; padding-top: 0; }
 }
 
 /* On phones the menu becomes a row along the top. */
