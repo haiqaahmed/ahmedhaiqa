@@ -18,7 +18,7 @@ window.STICKERS = [
   { image: 'images/stickers/slanty.webp', info: 'A crunchy Pakistani snack by Kolson.', alt: 'A bag of Kolson Slanty', ratio: 0.841, size: 0.43, x: 0.49, y: 0.28, phone: [0.64, 0.325], rotate: 6 },
   { image: 'images/stickers/wizard.webp', info: 'helped me build this website', alt: 'Claude as a winking pixel wizard with a wand', ratio: 1.156, size: 0.32, x: 0.55, y: 0.77, phone: [0.47, 0.715], rotate: -5 },
   { image: 'images/stickers/coffee.webp', info: 'Let the grounds settle before you sip.', alt: 'Turkish coffee in a patterned cup and saucer', ratio: 1.013, size: 0.35, x: 0.607, y: 0.29, phone: [0.43, 0.505], rotate: -20 },
-  { image: 'images/stickers/roohafza.webp', info: 'Rose syrup for cold milk or water.', alt: 'A bottle of Rooh Afza', ratio: 0.298, size: 0.68, x: 0.682, y: 0.57, phone: [0.87, 0.5], rotate: 8 },
+  { image: 'images/stickers/roohafza.webp', info: 'milk>water', alt: 'A bottle of Rooh Afza', ratio: 0.298, size: 0.68, x: 0.682, y: 0.57, phone: [0.87, 0.5], rotate: 8 },
   { image: 'images/stickers/screenpond.webp', info: 'mother, sister, and CEO!!', alt: 'The Screenpond logo', ratio: 0.822, size: 0.32, x: 0.768, y: 0.24, phone: [0.72, 0.735], rotate: -8 },
   { image: 'images/stickers/evil-eye.webp', info: 'nod to turkey 2025', alt: 'A blue evil eye plate', ratio: 1.022, size: 0.35, x: 0.787, y: 0.72, phone: [0.66, 0.525], rotate: 0 },
   { image: 'images/stickers/shezan.webp', info: 'A Pakistani lunchbox classic.', alt: 'A box of Shezan mango juice', ratio: 0.928, size: 0.39, x: 0.91, y: 0.7, phone: [0.66, 0.895], rotate: 5 },
