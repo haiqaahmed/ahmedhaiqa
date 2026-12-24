@@ -213,7 +213,7 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
 .tag { flex: none; padding: 2px 8px; border-radius: 5px; background: #f1f0ee; color: #6b6b6b; font-size: .75rem; line-height: 1.4; }
 
 /* The footer: a rug lying on the page with space around it */
-.footer { padding: 40px; overflow: clip; }
+.footer { padding: 40px 40px 32px; overflow: clip; }
 .rug { position: relative; aspect-ratio: 3.185; }
 .rug::before {
   content: "";
@@ -223,6 +223,14 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
   filter: drop-shadow(0 1px 1px rgb(60 20 30 / .35)) drop-shadow(0 8px 14px rgb(60 20 30 / .22));
 }
 .rug-stickers { position: absolute; z-index: 1; inset: 0; }
+/* Name and icons under the rug, from its left edge to its right edge */
+.footer-line { display: flex; align-items: center; gap: 22px; margin-top: 28px; padding: 0 2px; }
+.footer-line p { margin: 0 auto 0 0; }
+.social { display: block; color: inherit; }
+.social svg { display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.social:hover { color: var(--accent); }
+.social:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+
 /* The text box that follows a sticker */
 .sticker-note {
   position: absolute;
@@ -269,6 +277,7 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
   .footer { padding: 24px 16px; }
   .rug { max-width: 440px; margin: 0 auto; aspect-ratio: .661; } /* upright on phones */
   .rug::before { background-image: url("images/rug-tall.webp"); }
+  .footer-line { max-width: 440px; margin: 24px auto 0; }
   .logo { position: static; display: block; width: fit-content; margin: 20px 0 0 32px; }
   .logo img { width: 36px; }
   .side-nav {
