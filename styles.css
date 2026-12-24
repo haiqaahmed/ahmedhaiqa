@@ -172,7 +172,7 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
   justify-content: end;
   align-content: start;
   gap: 28px;
-  padding: var(--page-top) 0 96px;
+  padding: var(--page-top) 0 56px;
 }
 /* Card: a framed screenshot on a soft panel, with the title, tags and a line of text below */
 .project { min-width: 0; }
@@ -212,15 +212,40 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
 .project p { margin: 7px 4px 0; color: var(--quiet); font-size: .9375rem; font-weight: 450; line-height: 1.45; }
 .tag { flex: none; padding: 2px 8px; border-radius: 5px; background: #f1f0ee; color: #6b6b6b; font-size: .75rem; line-height: 1.4; }
 
-/* The footer rug, edge to edge */
-.rug {
-  position: relative;
-  z-index: 1;
-  height: max(300px, 100vw / 3.32);
-  background: #c4607a url("images/rug-banner.webp") center / cover no-repeat;
-  overflow: hidden;
+/* The footer: a rug lying on the page with space around it */
+.footer { padding: 40px; overflow: clip; }
+.rug { position: relative; aspect-ratio: 3.185; }
+.rug::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("images/rug-wide.webp") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 1px 1px rgb(60 20 30 / .35)) drop-shadow(0 8px 14px rgb(60 20 30 / .22));
 }
-.rug-stickers { position: absolute; inset: 0; }
+.rug-stickers { position: absolute; z-index: 1; inset: 0; }
+/* The text box that follows a sticker */
+.sticker-note {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: 200px;
+  text-wrap: balance;
+  padding: 7px 11px 8px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(60 20 30 / .2), 0 6px 18px rgb(60 20 30 / .22);
+  font-size: .8125rem;
+  line-height: 1.35;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .15s;
+}
+.sticker-note.is-open { opacity: 1; }
+.sticker-note strong, .sticker-note span { display: block; }
+.sticker-note strong { font-weight: 600; }
+.sticker-note span { color: var(--quiet); }
 .sticker-peel { position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform; }
 .sticker-peel-canvas { display: block; width: 100%; height: 100%; pointer-events: none; }
 .sticker-peel-hit { position: absolute; left: 50%; top: 50%; pointer-events: auto; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
@@ -245,6 +270,9 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
 /* On phones the menu becomes a row along the top. */
 @media (max-width: 760px) {
   .page { display: block; }
+  .footer { padding: 24px 16px; }
+  .rug { max-width: 440px; margin: 0 auto; aspect-ratio: .661; } /* upright on phones */
+  .rug::before { background-image: url("images/rug-tall.webp"); }
   .logo { position: static; display: block; width: fit-content; margin: 20px 0 0 32px; }
   .logo img { width: 36px; }
   .side-nav {

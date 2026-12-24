@@ -363,6 +363,7 @@ const StickerPeel = ({
   initialPosition = 'center',
   onDragStart,
   onDragEnd,
+  onFrame,
   dpr,
   className = '',
   style,
@@ -393,6 +394,7 @@ const StickerPeel = ({
     initialPosition,
     onDragStart,
     onDragEnd,
+    onFrame,
     dpr
   };
   const settingsRef = useRef(settings);
@@ -873,6 +875,8 @@ const StickerPeel = ({
       state.light.z += (lightTarget.z - state.light.z) * follow;
       canvas.style.opacity = String(clamp(state.intro / 0.12, 0, 1));
       draw();
+      // changed: tells the page where the sticker is, for the text box that follows it
+      s.onFrame?.({ x: state.x, y: state.y, reach: reach().y, hover: state.hover, held: !!state.press });
       const moving =
         (state.intro < 1 && sticker.ready) ||
         press ||
