@@ -15,6 +15,9 @@ window.STICKERS = [
   { image: 'images/stickers/price.webp', alt: 'A price sticker: Rs 1.50', ratio: 1.378, size: 0.17, x: 0.415, y: 0.76, rotate: -3 },
   { image: 'images/stickers/slanty.webp', alt: 'A bag of Kolson Slanty', ratio: 0.841, size: 0.45, x: 0.52, y: 0.36, rotate: 6 },
   { image: 'images/stickers/roohafza.webp', alt: 'A bottle of Rooh Afza', ratio: 0.298, size: 0.72, x: 0.67, y: 0.52, rotate: 9 },
-  { image: 'images/stickers/shezan.webp', alt: 'A box of Shezan mango juice', ratio: 0.928, size: 0.42, x: 0.83, y: 0.6, rotate: 5 },
+  { image: 'images/stickers/shezan.webp', alt: 'A box of Shezan mango juice', ratio: 0.928, size: 0.42, x: 0.835, y: 0.66, rotate: 5 },
   { image: 'images/stickers/hibiscus.webp', alt: 'A pink hibiscus flower', ratio: 1.025, size: 0.36, x: 0.915, y: 0.27, rotate: 8 },
+  { image: 'images/stickers/wizard.webp', alt: 'A winking pixel wizard with a wand', ratio: 1.156, size: 0.33, x: 0.545, y: 0.77, rotate: -5 },
+  { image: 'images/stickers/screenpond.webp', alt: 'The Screenpond logo', ratio: 0.822, size: 0.34, x: 0.772, y: 0.25, rotate: -8 },
+  { image: 'images/stickers/figma.webp', alt: 'The Figma logo', ratio: 0.695, size: 0.29, x: 0.424, y: 0.29, rotate: 7 },
 ];
