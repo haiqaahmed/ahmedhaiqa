@@ -16,4 +16,5 @@ window.STICKERS = [
   { image: 'images/stickers/slanty.webp', alt: 'A bag of Kolson Slanty', ratio: 0.841, size: 0.45, x: 0.52, y: 0.36, rotate: 6 },
   { image: 'images/stickers/roohafza.webp', alt: 'A bottle of Rooh Afza', ratio: 0.298, size: 0.72, x: 0.67, y: 0.52, rotate: 9 },
   { image: 'images/stickers/shezan.webp', alt: 'A box of Shezan mango juice', ratio: 0.928, size: 0.42, x: 0.83, y: 0.6, rotate: 5 },
+  { image: 'images/stickers/hibiscus.webp', alt: 'A pink hibiscus flower', ratio: 1.025, size: 0.36, x: 0.915, y: 0.27, rotate: 8 },
 ];
