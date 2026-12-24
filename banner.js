@@ -20,4 +20,5 @@ window.STICKERS = [
   { image: 'images/stickers/wizard.webp', alt: 'A winking pixel wizard with a wand', ratio: 1.156, size: 0.33, x: 0.545, y: 0.77, rotate: -5 },
   { image: 'images/stickers/screenpond.webp', alt: 'The Screenpond logo', ratio: 0.822, size: 0.34, x: 0.772, y: 0.25, rotate: -8 },
   { image: 'images/stickers/figma.webp', alt: 'The Figma logo', ratio: 0.695, size: 0.29, x: 0.424, y: 0.29, rotate: 7 },
+  { image: 'images/stickers/pyramids.webp', alt: 'A poster for Pyramids by Frank Ocean', ratio: 0.684, size: 0.44, x: 0.217, y: 0.29, rotate: 4 },
 ];
