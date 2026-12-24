@@ -21,3 +21,7 @@ Lines without an `image` show a coloured placeholder.
 ## Add stickers to the footer rug
 
 Put the picture in `images/stickers` and add a line to the list in `banner.js`. The notes at the top of that file explain each part.
+
+## The SASC Waterloo case study
+
+The page is `work/sasc-waterloo`. Its source is in `case-study`; after editing it, run `npm install && npm run build` there.

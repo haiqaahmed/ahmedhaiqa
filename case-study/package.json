@@ -1,0 +1,12 @@
+{
+  "name": "sasc-case-study",
+  "private": true,
+  "description": "Builds ../work/sasc-waterloo/case.js and case.css. Only needed after editing the files in this folder: npm install && npm run build",
+  "scripts": {
+    "build": "esbuild main.jsx --bundle --minify --target=safari15 --jsx=automatic --alias:react=preact/compat --alias:react-dom/client=preact/compat/client --alias:react/jsx-runtime=preact/jsx-runtime --external:*.woff2 --legal-comments=eof --outfile=../work/sasc-waterloo/case.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "preact": "^10.26.0"
+  }
+}

@@ -1,0 +1,9 @@
+/* Fits the case study to the rest of the site: Libre Baskerville for the writing, Manrope inside the product mock-ups */
+@font-face { font-family: "Libre Baskerville"; src: url("../../fonts/libre-baskerville.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("../../fonts/manrope.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+:root { --font-ui: "Libre Baskerville", Baskerville, Georgia, serif; }
+.sasc-demo, .sasc-qcard, .sasc-send-shell { --font-ui: "Manrope", system-ui, sans-serif; font-family: var(--font-ui); }
+html { scrollbar-gutter: stable; }
+body { margin: 0; background: #fff; font-family: var(--font-ui); -webkit-font-smoothing: antialiased; }
+.sasc-study .sasc-hero-title, .sasc-study .sasc-section-title { font-weight: 400; letter-spacing: -.01em; }
+.sasc-study button { font-family: inherit; }

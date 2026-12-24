@@ -1,0 +1,141 @@
+.sasc-imgcmp {
+  min-width: 0;
+}
+
+.sasc-imgcmp-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.sasc-imgcmp-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px;
+  border: 1px solid #e6e6e6;
+  border-radius: 999px;
+  background: #f4f4f4;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.sasc-imgcmp-chip--before {
+  color: #c45b63;
+  background: #f7ecee;
+  border-color: #efd5d8;
+}
+
+.sasc-imgcmp-chip--after {
+  color: #3f8f6b;
+  background: #eaf6f0;
+  border-color: #cfe8db;
+}
+
+.sasc-imgcmp-frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #e6e6e6;
+  border-radius: 12px;
+  background: #111116;
+  user-select: none;
+  touch-action: none;
+  cursor: ew-resize;
+}
+
+.sasc-imgcmp-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  vertical-align: top;
+  pointer-events: none;
+}
+
+.sasc-imgcmp-img--after {
+  width: 100%;
+}
+
+.sasc-imgcmp-before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.sasc-imgcmp-img--before {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+}
+
+.sasc-imgcmp-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  width: 0;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.sasc-imgcmp-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18);
+  transform: translateX(-50%);
+}
+
+.sasc-imgcmp-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin: 0;
+  padding: 0;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  background: rgba(20, 20, 24, 0.88);
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  cursor: ew-resize;
+  font-family: inherit;
+}
+
+.sasc-imgcmp-knob:focus-visible {
+  outline: 2px solid #d08b90;
+  outline-offset: 3px;
+}
+
+.sasc-imgcmp-knob-arrows {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.sasc-imgcmp-hint {
+  margin: 12px 0 0;
+  color: #9a9a9a;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+@media (max-width: 980px) {
+  .sasc-imgcmp-knob {
+    width: 38px;
+    height: 38px;
+  }
+}
