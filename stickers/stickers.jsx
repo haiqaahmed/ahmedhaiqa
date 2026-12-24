@@ -11,7 +11,6 @@ const canPeel = !!document.createElement('canvas').getContext('webgl2');
 const note = document.createElement('div');
 note.className = 'sticker-note';
 note.setAttribute('aria-hidden', 'true');
-note.append(document.createElement('strong'), document.createElement('span'));
 let shown = null; // the sticker it belongs to
 const last = new Map();
 
@@ -29,9 +28,8 @@ const follow = (i, { x, y, reach, hover, held }) => {
   if (shown !== i) {
     if (!held && shown !== null && last.get(shown)?.held) return; // another one is in your hand
     shown = i;
-    note.children[0].textContent = items[i].name || '';
-    note.children[1].textContent = items[i].info || '';
-    note.classList.toggle('is-open', !!(items[i].name || items[i].info));
+    note.textContent = items[i].info || '';
+    note.classList.toggle('is-open', !!items[i].info);
   }
   const half = note.offsetWidth / 2;
   const left = Math.min(Math.max(x, half), rug.clientWidth - half);

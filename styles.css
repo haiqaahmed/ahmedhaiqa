@@ -230,8 +230,7 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
   top: 0;
   left: 0;
   width: max-content;
-  max-width: 200px;
-  text-wrap: balance;
+  max-width: min(320px, 100%);
   padding: 7px 11px 8px;
   border-radius: 8px;
   background: #fff;
@@ -243,9 +242,6 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
   transition: opacity .15s;
 }
 .sticker-note.is-open { opacity: 1; }
-.sticker-note strong, .sticker-note span { display: block; }
-.sticker-note strong { font-weight: 600; }
-.sticker-note span { color: var(--quiet); }
 .sticker-peel { position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform; }
 .sticker-peel-canvas { display: block; width: 100%; height: 100%; pointer-events: none; }
 .sticker-peel-hit { position: absolute; left: 50%; top: 50%; pointer-events: auto; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
