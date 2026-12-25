@@ -1,6 +1,6 @@
 /* The matchbox in front of the Scotiabank project. The box is 240 x 390 x 84. */
-.matchbox { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: #0b1630; color: #f6ead0; }
-.matchbox::backdrop { background: #0b1630; }
+.matchbox { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: #fff; color: #4a4a4a; }
+.matchbox::backdrop { background: #fff; }
 .matchbox[open] { animation: mb-in .35s ease; }
 @keyframes mb-in { from { opacity: 0; } }
 .matchbox b, .matchbox i { display: block; font-style: normal; }
@@ -56,10 +56,10 @@
 .matchbox form.is-done { opacity: 0 !important; visibility: hidden; }
 .matchbox label { display: block; margin-bottom: 6px; font-size: .9375rem; }
 .matchbox form div { display: flex; gap: 12px; }
-.matchbox input { flex: 1; min-width: 0; height: 46px; box-sizing: border-box; padding: 0 14px; border: 1px solid rgb(246 234 208 / .45); border-radius: 8px; background: rgb(255 255 255 / .07); color: #fff; font: inherit; font-size: 1.0625rem; letter-spacing: .08em; }
+.matchbox input { flex: 1; min-width: 0; height: 46px; box-sizing: border-box; padding: 0 14px; border: 1px solid #8a8a8a; border-radius: 8px; background: #fff; color: #4a4a4a; font: inherit; font-size: 1.0625rem; letter-spacing: .08em; }
 .matchbox form button { height: 46px; padding: 0 20px; border: 0; border-radius: 8px; background: #f5d04c; color: #0b1630; font: inherit; cursor: pointer; }
-.matchbox input:focus-visible, .matchbox button:focus-visible { outline: 2px solid #f5d04c; outline-offset: 2px; }
-.matchbox form p { min-height: 1.6em; margin: 8px 0 0; font-size: .875rem; color: #f5d04c; }
+.matchbox input:focus-visible, .matchbox button:focus-visible { outline: 2px solid #123f78; outline-offset: 2px; }
+.matchbox form p { min-height: 1.6em; margin: 8px 0 0; font-size: .875rem; color: #4a4a4a; }
 .mb-close { position: absolute; top: 20px; right: 24px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: inherit; font: 400 30px/1 Georgia, serif; cursor: pointer; }
 .mb-light { position: absolute; inset: 0; pointer-events: none; background: #fff; clip-path: circle(0 at var(--x, 50%) var(--y, 50%)); }
 .mb-light.is-on { clip-path: circle(150vmax at var(--x) var(--y)); transition: clip-path .75s cubic-bezier(.6,0,.6,1); }

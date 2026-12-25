@@ -7,8 +7,7 @@
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const tidy = (text) => text.toLowerCase().replace(/[^a-z0-9]/g, '');
   const wait = (ms) => new Promise((done) => setTimeout(done, ms));
-  const store = { get: () => { try { return sessionStorage.getItem('scotiabank'); } catch { return null; } },
-    set: (v) => { try { sessionStorage.setItem('scotiabank', v); return true; } catch { return false; } } };
+  const store = { set: (v) => { try { sessionStorage.setItem('scotiabank', v); return true; } catch { return false; } } };
 
   const loadLocked = () => new Promise((done, fail) => {
     if (window.LOCKED) return done(window.LOCKED);
@@ -88,8 +87,8 @@
     bits = bits.filter((b) => (b.life -= b.fade) > 0);
     for (const b of bits) {
       b.x += b.vx; b.y += b.vy;
-      if (b.kind === 'spark') { b.vy += 0.28; pen.strokeStyle = `rgba(255, ${170 + b.life * 70}, ${b.life * 140}, ${b.life})`; pen.lineWidth = b.size; pen.beginPath(); pen.moveTo(b.x, b.y); pen.lineTo(b.x - b.vx * 1.6, b.y - b.vy * 1.6); pen.stroke(); }
-      else { b.size += 0.35; pen.fillStyle = `rgba(210, 214, 226, ${b.life * 0.13})`; pen.beginPath(); pen.arc(b.x, b.y, b.size, 0, 7); pen.fill(); }
+      if (b.kind === 'spark') { b.vy += 0.28; pen.strokeStyle = `rgba(255, ${90 + b.life * 80}, 20, ${b.life})`; pen.lineWidth = b.size; pen.beginPath(); pen.moveTo(b.x, b.y); pen.lineTo(b.x - b.vx * 1.6, b.y - b.vy * 1.6); pen.stroke(); }
+      else { b.size += 0.35; pen.fillStyle = `rgba(110, 112, 122, ${b.life * 0.13})`; pen.beginPath(); pen.arc(b.x, b.y, b.size, 0, 7); pen.fill(); }
     }
     drawing = bits.length ? requestAnimationFrame(paint) : 0;
   };
@@ -150,8 +149,6 @@
 
   const open = () => {
     if (box.open) return;
-    const known = store.get();
-    if (known) return go(known);
     try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch { /* no sound */ }
     loadLocked().catch(() => {});
     ready = busy = false;
