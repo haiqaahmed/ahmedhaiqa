@@ -25,3 +25,7 @@ Put the picture in `images/stickers` and add a line to the list in `banner.js`. 
 ## The SASC Waterloo case study
 
 The page is `work/sasc-waterloo`. Its source is in `case-study`; after editing it, run `npm install && npm run build` there.
+
+## The locked Scotiabank page
+
+Write the page in `private/scotiabank.html`, then run `node lock.mjs "the password"`. Only the scrambled copy in `work/scotiabank` is uploaded. `node lock.mjs --open "the password"` gets the original back.

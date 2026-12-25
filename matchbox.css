@@ -1,0 +1,66 @@
+/* The matchbox in front of the Scotiabank project. The box is 240 x 390 x 84. */
+.matchbox { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: #0b1630; color: #f6ead0; }
+.matchbox::backdrop { background: #0b1630; }
+.matchbox[open] { animation: mb-in .35s ease; }
+@keyframes mb-in { from { opacity: 0; } }
+.matchbox b, .matchbox i { display: block; font-style: normal; }
+.mb-view { position: absolute; inset: 0 0 auto; height: var(--h, 100%); perspective: 1300px; perspective-origin: 50% 42%; }
+.mb-stage { position: absolute; left: 50%; top: 43%; width: 0; height: 0; transform-style: preserve-3d; }
+.mb-box { position: absolute; left: -120px; top: -195px; width: 240px; height: 390px; transform-style: preserve-3d; }
+
+.face { position: absolute; backface-visibility: visible; }
+.front, .rear { inset: 0; background: #ecd9b0 url("images/matchbox.webp") center / 100% 100%; border-radius: 2px; }
+.front { transform: translateZ(42px); }
+.rear { transform: rotateY(180deg) translateZ(42px); }
+.strip { left: 78px; top: 0; width: 84px; height: 390px; background: #ecd9b0; overflow: hidden; }
+.strip::before { content: ""; position: absolute; inset: 0 10px; background: radial-gradient(circle, rgb(20 8 6 / .75) 1px, transparent 1.4px) 0 0 / 5px 5px, radial-gradient(circle, rgb(190 120 100 / .35) .8px, transparent 1.2px) 2.5px 2.5px / 5px 5px, linear-gradient(90deg, #4c2620, #63332a 50%, #4a241e); }
+.right { transform: rotateY(90deg) translateZ(120px); }
+.left { transform: rotateY(-90deg) translateZ(120px); }
+/* The scrape the match leaves behind */
+.strip u { position: absolute; left: 36px; bottom: 26px; width: 12px; height: 338px; transform-origin: 50% 100%; scale: 1 0; border-radius: 6px; background: linear-gradient(90deg, transparent, rgb(232 190 160 / .5) 35%, rgb(255 226 200 / .6) 50%, rgb(232 190 160 / .4) 70%, transparent); }
+
+.mb-tray { position: absolute; inset: 3px 5px; transform-style: preserve-3d; }
+.mb-tray b { position: absolute; }
+.mb-tray .back { inset: 0; background: linear-gradient(#d9c08c, #c9ad76); transform: translateZ(-36px); }
+.mb-tray .wall { background: linear-gradient(#e6d1a2, #cdb27c); }
+.mb-tray .l, .mb-tray .r { top: 0; width: 72px; height: 100%; left: calc(50% - 36px); }
+.mb-tray .l { transform: rotateY(-90deg) translateZ(115px); }
+.mb-tray .r { transform: rotateY(90deg) translateZ(115px); }
+.mb-tray .t, .mb-tray .u { left: 0; width: 100%; height: 72px; top: calc(50% - 36px); }
+.mb-tray .t { transform: rotateX(90deg) translateZ(192px); }
+.mb-tray .u { transform: rotateX(-90deg) translateZ(192px); }
+.mb-sticks { position: absolute; inset: 0; background: linear-gradient(rgb(60 34 12 / .35), rgb(60 34 12 / .6)); transform: translateZ(24px); }
+
+/* One match: the head is at the top */
+.mb-sticks i, .mb-match > i { position: absolute; width: 12px; height: 350px; background: linear-gradient(90deg, #b98d52, #f0d5a0 35%, #e2bf82 65%, #a87c45); border-radius: 1px; }
+.mb-sticks i { box-shadow: 2px 1px 3px rgb(40 20 5 / .45); }
+.mb-sticks i::before, .mb-match > i::before { content: ""; position: absolute; left: -3.5px; top: -4px; width: 19px; height: 29px; border-radius: 50% 50% 46% 46% / 44% 44% 56% 56%; background: radial-gradient(circle at 34% 28%, #f0776a, #bf2a22 45%, #7c120f); }
+/* Its middle is the match head, so it turns around that point */
+.mb-match { position: absolute; left: -400px; top: -400px; width: 800px; height: 800px; opacity: 0; pointer-events: none; }
+.mb-match > i { left: 394px; top: 390px; }
+.mb-match > i::after { content: ""; position: absolute; inset: -4px -3.5px auto; height: 90px; border-radius: 9px 9px 0 0; background: linear-gradient(#1b1210 30%, rgb(40 22 12 / .85) 45%, transparent); opacity: 0; transition: opacity 1.2s; }
+.is-lit > i::after { opacity: 1; }
+
+.mb-flame { position: absolute; left: 366px; top: 278px; width: 68px; height: 124px; transform-origin: 50% 100%; rotate: 20deg; scale: 0; }
+.is-lit .mb-flame { scale: 1; transition: scale .45s cubic-bezier(.2,1.9,.4,1); }
+.mb-flame::before { content: ""; position: absolute; left: 50%; top: 60%; width: 640px; height: 640px; margin: -320px; border-radius: 50%; background: radial-gradient(circle, rgb(255 184 84 / .55), rgb(255 140 40 / .2) 32%, transparent 66%); animation: mb-glow .23s infinite alternate ease-in-out; }
+.mb-flame span { position: absolute; left: 50%; bottom: 0; translate: -50% 0; transform-origin: 50% 100%; border-radius: 50% 50% 50% 50% / 72% 72% 28% 28%; clip-path: path("M34 0C40 30 68 58 68 88C68 110 53 124 34 124C15 124 0 110 0 88C0 58 28 30 34 0Z"); width: 68px; height: 124px; animation: mb-flick .37s infinite alternate ease-in-out; }
+.mb-flame span:nth-child(1) { background: linear-gradient(#ff7a1a, #ff9d2b 55%, #ffb43c); filter: blur(1.5px); }
+.mb-flame span:nth-child(2) { background: linear-gradient(#ffc13d, #ffe27a 60%, #fff0b0); scale: .66; animation-duration: .29s; animation-delay: -.1s; }
+.mb-flame span:nth-child(3) { background: linear-gradient(#fff6d8, #fff 55%, #a9c8ff); scale: .34; animation-duration: .21s; }
+@keyframes mb-flick { from { transform: scale(.95, .93) skewX(-3deg); } to { transform: scale(1.05, 1.08) skewX(3.5deg); } }
+@keyframes mb-glow { from { opacity: .82; } to { opacity: 1; } }
+
+.matchbox canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.matchbox form { position: absolute; left: 50%; top: calc(var(--h, 100vh) * .74); width: min(340px, calc(100% - 48px)); margin-left: calc(min(340px, 100% - 48px) / -2); transition: opacity .4s; }
+.matchbox form.is-done { opacity: 0 !important; visibility: hidden; }
+.matchbox label { display: block; margin-bottom: 6px; font-size: .9375rem; }
+.matchbox form div { display: flex; gap: 12px; }
+.matchbox input { flex: 1; min-width: 0; height: 46px; box-sizing: border-box; padding: 0 14px; border: 1px solid rgb(246 234 208 / .45); border-radius: 8px; background: rgb(255 255 255 / .07); color: #fff; font: inherit; font-size: 1.0625rem; letter-spacing: .08em; }
+.matchbox form button { height: 46px; padding: 0 20px; border: 0; border-radius: 8px; background: #f5d04c; color: #0b1630; font: inherit; cursor: pointer; }
+.matchbox input:focus-visible, .matchbox button:focus-visible { outline: 2px solid #f5d04c; outline-offset: 2px; }
+.matchbox form p { min-height: 1.6em; margin: 8px 0 0; font-size: .875rem; color: #f5d04c; }
+.mb-close { position: absolute; top: 20px; right: 24px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: inherit; font: 400 30px/1 Georgia, serif; cursor: pointer; }
+.mb-light { position: absolute; inset: 0; pointer-events: none; background: #fff; clip-path: circle(0 at var(--x, 50%) var(--y, 50%)); }
+.mb-light.is-on { clip-path: circle(150vmax at var(--x) var(--y)); transition: clip-path .75s cubic-bezier(.6,0,.6,1); }
+.mb-dot { position: absolute; left: 400px; top: 400px; width: 1px; height: 1px; }

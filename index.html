@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Haiqa Ahmed</title>
-  <meta name="claude:search" content="A portfolio with a big pink HAIQA title that turns into colour-changing Urdu calligraphy on hover, a short intro, and three project cards with rugs that fade in behind them on hover. The footer is a wide pink rug covered in stickers you can peel and drag. Lore is a stop-motion photo wall: scrolling down pans sideways as photos slap down over each other. A small text menu on the left (Work, Lore, Notes) plays soft tabla taps.">
+  <meta name="claude:search" content="A portfolio with a big pink HAIQA title that turns into colour-changing Urdu calligraphy on hover, a short intro, and three project cards with rugs that fade in behind them on hover. The footer is a wide pink rug covered in stickers you can peel and drag. Lore is a stop-motion photo wall: scrolling down pans sideways as photos slap down over each other. A small text menu on the left (Work, Lore, Notes) plays soft tabla taps. The Scotiabank project is locked: a matchbox opens and typing the password strikes a match.">
   <link rel="preload" href="fonts/libre-baskerville.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="matchbox.css">
 </head>
 <body>
   <div class="page">
@@ -59,7 +60,7 @@
         </article>
         <article class="project">
           <div class="panel"><video src="images/project-scotiabank.mp4" poster="images/project-scotiabank.webp" width="1120" height="630" muted loop playsinline preload="auto" aria-label="Scotiabank logo animation"></video></div>
-          <div class="project-head"><h2>Scotiabank</h2><span class="tag">4M+ users</span></div>
+          <div class="project-head"><h2><a href="work/scotiabank/index.html" data-matchbox>Scotiabank</a></h2><span class="tag">4M+ users</span></div>
           <p>Rethinking how alerts and notifications reach users.</p>
         </article>
         <article class="project">
@@ -134,6 +135,7 @@
   <script src="tabla.js"></script>
   <script src="preview.js"></script>
   <script src="project-video.js"></script>
+  <script src="matchbox.js"></script>
   <script src="banner.js"></script>
   <script src="stickers.js"></script>
 </body>
