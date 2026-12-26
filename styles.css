@@ -267,19 +267,6 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
   .projects { grid-template-columns: minmax(0, 422px); justify-content: start; padding-top: 0; }
 }
 
-/* Resume */
-#resume { max-width: 640px; padding: var(--page-top) 40px 80px 0; }
-#resume h1 { margin: 0; font-size: 2rem; font-weight: 400; line-height: 1.2; }
-#resume h2 { margin: 48px 0 0; color: var(--accent); font-size: 1.0625rem; font-weight: 400; }
-.job { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; margin-top: 20px; }
-.job h3 { margin: 0; font-size: 1.0625rem; font-weight: 700; line-height: 1.5; }
-.job h3 a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-.job h3 a:hover { color: var(--accent); }
-.job h3 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-.job p { grid-column: 1 / -1; margin: 4px 0 0; }
-.job .job-role, .job .when { color: var(--quiet); }
-.job .when { font-size: .8125rem; line-height: 1.95; }
-
 /* Lore: a stop-motion photo wall. The page scrolls down, the wall moves sideways (lore.js). */
 #lore { height: var(--length, 600vh); }
 .wall { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #fff; }
@@ -315,5 +302,4 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
   .intro { padding: 28px 32px 40px; }
   .projects { max-width: none; padding: 0 32px 64px; }
   .intro ul { max-width: none; }
-  #resume { padding: 20px 32px 64px; }
 }

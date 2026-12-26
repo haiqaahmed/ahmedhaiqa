@@ -1,6 +1,6 @@
 // A soft, hollow tabla tap for each menu click, made in the browser (no audio file).
 const TABLA_VOLUME = 0.4; // 0 is silent, 1 is loud
-const TABLA_NOTES = { '#work': 196, '#lore': 247, '#notes': 294, '#resume': 330 }; // pitch in Hz
+const TABLA_NOTES = { '#work': 196, '#lore': 247, '#notes': 294 }; // pitch in Hz
 
 function tablaTap(ctx, pitch, at) {
   const out = ctx.createGain();
@@ -58,6 +58,6 @@ async function playTabla(pitch) {
 document.querySelectorAll('.side-nav a').forEach((link) => {
   link.addEventListener('click', () => {
     // If sound isn't available, the menu still works.
-    playTabla(TABLA_NOTES[link.hash] ?? 220).catch(() => {});
+    playTabla(TABLA_NOTES[link.hash] ?? 330).catch(() => {});
   });
 });

@@ -1,4 +1,4 @@
-// Shows the section named in the address (#work, #notes, #lore, #resume) and marks its link.
+// Shows the section named in the address (#work, #notes, #lore) and marks its link.
 const links = [...document.querySelectorAll('.side-nav a')];
 const sections = [...document.querySelectorAll('main section')];
 
