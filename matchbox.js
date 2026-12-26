@@ -18,7 +18,7 @@
     document.head.append(s);
   });
 
-  const sticks = Array.from({ length: 11 }, (_, i) => i === 6 ? '' : `<i style="left:${13 + i * 18.4}px;top:${12 + (i * 7) % 5}px"></i>`).join('');
+  const sticks = Array.from({ length: 11 }, (_, i) => i === 6 ? '' : `<i style="left:${3 + i * 18.4}px;top:${2 + (i * 7) % 5}px"></i>`).join('');
   const box = document.createElement('dialog');
   box.className = 'matchbox';
   box.setAttribute('aria-label', 'Scotiabank is password protected');
@@ -30,9 +30,9 @@
       </div>
     </div></div>
     <div class="mb-view"><div class="mb-stage">
-      <div class="mb-match"><i></i><s class="mb-dot"></s><div class="mb-flame"><span></span><span></span><span></span></div></div>
+      <div class="mb-match"><i></i><s class="mb-dot"></s><div class="mb-flame"><canvas width="414" height="598"></canvas></div></div>
     </div></div>
-    <canvas></canvas>
+    <canvas class="mb-sparks"></canvas>
     <form autocomplete="off">
       <label for="mb-word">Password</label>
       <div><input id="mb-word" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go"><button>Strike</button></div>
@@ -44,7 +44,7 @@
   const $ = (s) => box.querySelector(s);
   const stages = box.querySelectorAll('.mb-stage');
   const [body, tray, match, flame, trail, form, input, status, light, canvas] =
-    ['.mb-box', '.mb-tray', '.mb-match', '.mb-flame', '.strip.right u', 'form', 'input', 'p', '.mb-light', 'canvas'].map($);
+    ['.mb-box', '.mb-tray', '.mb-match', '.mb-flame', '.strip.right u', 'form', 'input', 'p', '.mb-light', '.mb-sparks'].map($);
   const pen = canvas.getContext('2d');
 
   // Sounds: a tiny scratch for each letter and a "choop" when it lights
@@ -98,6 +98,7 @@
   const hold = (x, y, z, turn, size) => `translate3d(${x}px, ${y}px, ${z}px) rotate(${turn}deg) scale(${size})`;
   const tuck = (y) => ({ clipPath: `inset(0 0 ${400 - y}px 0)` });
   const along = (p) => hold(-168 + p * 336, -6, 124, -34 + p * 10, 0.68);
+  let putOut = () => {};
   let moves = [], ready = false, busy = false, run = 0;
 
   const play = () => {
@@ -118,10 +119,10 @@
         { offset: 0.8, transform: 'translateY(0)' }, { offset: 1, transform: 'translateY(0)' }], all),
       match.animate([
         // "tuck" hides the end of the match that is still under the label
-        { offset: 0, opacity: 0, transform: hold(4, -168, 42, 0, 1), ...tuck(-27) },
-        { offset: 0.38, opacity: 1, easing: soft, transform: hold(4, -168, 42, 0, 1), ...tuck(-27) },
-        { offset: 0.52, opacity: 1, easing: soft, transform: hold(4, -206, 42, 0, 1), ...tuck(123) },
-        { offset: 0.66, opacity: 1, easing: 'ease-in', transform: hold(4, -286, 42, 0, 1), ...tuck(203) },
+        { offset: 0, opacity: 0, transform: hold(14, -168, 42, 0, 1), ...tuck(-27) },
+        { offset: 0.38, opacity: 1, easing: soft, transform: hold(14, -168, 42, 0, 1), ...tuck(-27) },
+        { offset: 0.52, opacity: 1, easing: soft, transform: hold(14, -206, 42, 0, 1), ...tuck(123) },
+        { offset: 0.66, opacity: 1, easing: 'ease-in', transform: hold(14, -286, 42, 0, 1), ...tuck(203) },
         { offset: 0.71, opacity: 1, easing: 'ease-out', transform: hold(-14, -290, 100, -10, 0.95), ...tuck(350) },
         { offset: 0.8, opacity: 1, easing: soft, transform: hold(-60, -200, 260, -52, 0.8), ...tuck(400) },
         { offset: 0.96, opacity: 1, transform: along(0), ...tuck(400) }, { offset: 1, opacity: 1, transform: along(0), ...tuck(400) }], all),
@@ -158,18 +159,19 @@
     match.className = 'mb-match';
     match.style.cssText = '';
     light.className = 'mb-light';
-    trail.style.scale = '1 0';
+    trail.style.clipPath = 'inset(100% 0 0)';
+    putOut();
     fit();
     box.showModal();
     play();
   };
-  const close = () => { run++; moves.forEach((m) => m.cancel()); if (box.open) box.close(); link.focus({ preventScroll: true }); };
+  const close = () => { run++; putOut(); moves.forEach((m) => m.cancel()); if (box.open) box.close(); link.focus({ preventScroll: true }); };
   const go = (word) => { location.href = store.set(word) ? page : `${page}#${encodeURIComponent(word)}`; };
 
   const place = (p, ms) => {
-    match.style.transition = trail.style.transition = `transform ${ms}ms cubic-bezier(.3,.7,.3,1), scale ${ms}ms cubic-bezier(.3,.7,.3,1)`;
+    match.style.transition = trail.style.transition = `transform ${ms}ms cubic-bezier(.3,.7,.3,1), clip-path ${ms}ms cubic-bezier(.3,.7,.3,1)`;
     match.style.transform = along(p);
-    trail.style.scale = `1 ${p}`;
+    trail.style.clipPath = `inset(${100 - p * 100}% 0 0)`;
   };
 
   // Turns the scrambled page back into text; fails if the password is wrong
@@ -208,6 +210,7 @@
       place(1, 190);
       await wait(150);
       puff('spark', 34);
+      putOut = startFlame($('.mb-flame canvas'));
       match.classList.add('is-lit');
       form.classList.add('is-done');
       await wait(260);
@@ -238,6 +241,8 @@
     }
   });
 
+  // Fetch the pictures early so nothing pops in
+  link.closest('.project').addEventListener('pointerenter', () => ['match', 'match-burnt', 'match-2', 'match-3', 'match-4', 'striker', 'scrape', 'card'].forEach((name) => { new Image().src = `images/match/${name}.webp`; }), { once: true });
   link.addEventListener('click', (event) => { if (event.metaKey || event.ctrlKey || event.shiftKey) return; event.preventDefault(); open(); });
   box.addEventListener('click', (event) => { if (event.target.closest('.mb-close')) close(); else if (!event.target.closest('form')) skip(); });
   box.addEventListener('cancel', (event) => { event.preventDefault(); close(); });
