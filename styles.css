@@ -1,3 +1,6 @@
+/* Lets the logo's paper colour fade */
+@property --paper { syntax: "<color>"; inherits: true; initial-value: #fff6e0; }
+
 /* One font for everything: Libre Baskerville */
 @font-face { font-family: "Libre Baskerville"; src: url("fonts/libre-baskerville.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
 
@@ -30,7 +33,17 @@ body {
   place-self: start;
   margin-left: 40px;
 }
-.logo img { display: block; width: 40px; height: auto; }
+.logo { color: var(--accent); --paper: #fff6e0; }
+.logo svg { display: block; width: 44px; height: 44px; }
+/* On hover the ink changes colour, .9 seconds each, like the HAIQA title */
+.logo:hover, .logo:focus-visible { animation: logo-ink 3.6s infinite; }
+@keyframes logo-ink {
+  0%, 20% { color: #009c98; --paper: #fff6e0; }
+  25%, 45% { color: #ffce24; --paper: #8b293e; } /* cream is too pale to read on yellow */
+  50%, 70% { color: #568e35; --paper: #fff6e0; }
+  75%, 95% { color: #ed1675; --paper: #fff6e0; }
+  100% { color: #009c98; --paper: #fff6e0; }
+}
 .logo:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
 .side-nav {
@@ -314,7 +327,7 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
   .footer-line { max-width: 440px; margin: 24px auto 0; }
   .socials { gap: 12px; }
   .logo { position: static; display: block; width: fit-content; margin: 20px 0 0 32px; }
-  .logo img { width: 36px; }
+  .logo svg { width: 40px; height: 40px; }
   .side-nav {
     position: static;
     width: auto;
