@@ -110,13 +110,13 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
 }
 /* Pen marks that draw themselves when the page opens, and again on hover */
 .drawn { position: relative; display: inline-block; white-space: nowrap; }
-.drawn svg { position: absolute; overflow: visible; pointer-events: none; fill: none; stroke: var(--accent); stroke-width: 1.7; stroke-linecap: round; }
+.drawn svg { position: absolute; overflow: visible; pointer-events: none; fill: none; stroke: var(--pen); stroke-width: 1.7; stroke-linecap: round; }
 .drawn path { stroke-dasharray: 1 2; animation: draw .9s .5s cubic-bezier(.5, 0, .3, 1) backwards; }
 .drawn-circle svg { left: -.6em; top: -.27em; width: calc(100% + 1.4em); height: 2.13em; }
-.drawn-line { color: var(--accent); }
+.drawn-line { color: var(--pen); }
 .drawn-line svg { left: 0; top: 1.3em; width: 100%; height: auto; }
 .drawn-line path { animation-duration: .45s; animation-delay: 1.4s; }
-.drawn-line .sparkle { left: calc(100% - .2em); top: -.28em; width: .75em; fill: var(--accent); stroke: none; transform-origin: center; animation: sparkle .5s 1.8s cubic-bezier(.2, 1.6, .4, 1) backwards; }
+.drawn-line .sparkle { left: calc(100% - .2em); top: -.28em; width: .75em; fill: var(--pen); stroke: none; transform-origin: center; animation: sparkle .5s 1.8s cubic-bezier(.2, 1.6, .4, 1) backwards; }
 .drawn-line .sparkle path { animation: none; }
 .drawn-wave svg { left: 0; top: 1.42em; width: 100%; height: auto; }
 .drawn-wave path { animation-duration: .55s; animation-delay: 2.2s; }

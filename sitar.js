@@ -1,7 +1,7 @@
-// Eight rising sitar notes, one for each coloured word in the intro.
+// Nine rising sitar notes, one for each coloured word in the intro.
 const SITAR_VOLUME = 0.6; // 0 is silent, 1 is loud
 
-const sitarNotes = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => {
+const sitarNotes = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => {
   const note = new Audio(`sounds/sitar-${n}.mp3`);
   note.preload = 'auto';
   note.volume = SITAR_VOLUME;
@@ -33,7 +33,7 @@ function readySitar() {
 addEventListener('click', readySitar, true);
 addEventListener('keydown', readySitar, true);
 
-document.querySelectorAll('.intro li span, .intro li mark').forEach((word, index) => {
+document.querySelectorAll('.intro li span').forEach((word, index) => {
   word.addEventListener('pointerenter', (e) => {
     if (e.pointerType === 'mouse') playSitar(index);
   });
