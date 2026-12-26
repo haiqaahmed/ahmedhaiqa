@@ -108,7 +108,23 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
   border-radius: 50%;
   background: currentColor;
 }
-.intro mark { padding: 1px 5px; color: #1c1c1c; }
+/* Pen marks that draw themselves when the page opens, and again on hover */
+.drawn { position: relative; display: inline-block; white-space: nowrap; }
+.drawn svg { position: absolute; overflow: visible; pointer-events: none; fill: none; stroke: var(--accent); stroke-width: 1.7; stroke-linecap: round; }
+.drawn path { stroke-dasharray: 1 2; animation: draw .9s .5s cubic-bezier(.5, 0, .3, 1) backwards; }
+.drawn-circle svg { left: -.6em; top: -.27em; width: calc(100% + 1.4em); height: 2.13em; }
+.drawn-line { color: var(--accent); }
+.drawn-line svg { left: 0; top: 1.3em; width: 100%; height: auto; }
+.drawn-line path { animation-duration: .45s; animation-delay: 1.4s; }
+.drawn-line .sparkle { left: calc(100% - .2em); top: -.28em; width: .75em; fill: var(--accent); stroke: none; transform-origin: center; animation: sparkle .5s 1.8s cubic-bezier(.2, 1.6, .4, 1) backwards; }
+.drawn-line .sparkle path { animation: none; }
+.drawn:hover path { animation-name: draw-again; animation-delay: 0s; }
+.drawn:hover .sparkle { animation-name: sparkle-again; animation-delay: .35s; }
+@keyframes draw { from { stroke-dashoffset: 1.05; } }
+@keyframes draw-again { from { stroke-dashoffset: 1.05; } }
+@keyframes sparkle { from { scale: 0; rotate: -90deg; } }
+@keyframes sparkle-again { from { scale: 0; rotate: -90deg; } }
+@media (prefers-reduced-motion: reduce) { .drawn path, .drawn .sparkle { animation: none !important; } }
 .intro li + li { margin-top: 9px; }
 
 /* Cards that pop up over words with data-preview */
