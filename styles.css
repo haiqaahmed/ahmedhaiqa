@@ -118,8 +118,20 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
 .drawn-line path { animation-duration: .45s; animation-delay: 1.4s; }
 .drawn-line .sparkle { left: calc(100% - .2em); top: -.28em; width: .75em; fill: var(--accent); stroke: none; transform-origin: center; animation: sparkle .5s 1.8s cubic-bezier(.2, 1.6, .4, 1) backwards; }
 .drawn-line .sparkle path { animation: none; }
-.drawn:hover path { animation-name: draw-again; animation-delay: 0s; }
-.drawn:hover .sparkle { animation-name: sparkle-again; animation-delay: .35s; }
+.drawn-wave svg { left: 0; top: 1.42em; width: 100%; height: auto; }
+.drawn-wave path { animation-duration: .55s; animation-delay: 2.2s; }
+.drawn-box svg { left: -.35em; top: -.06em; width: calc(100% + .7em); height: 1.75em; }
+.drawn-box path { animation-duration: .7s; animation-delay: 2.75s; }
+.drawn-box { margin-right: .2em; }
+.drawn-summer { margin: 0 .35em; }
+.drawn-summer svg { left: -.5em; width: calc(100% + 1em); }
+.drawn-summer path { animation-duration: .8s; animation-delay: 3.4s; }
+/* Marks wait until they are on screen; script.js adds these two classes */
+.drawn:not(.seen) path, .drawn:not(.seen) .sparkle { animation-play-state: paused; }
+.drawn.late path { animation-delay: .2s; }
+.drawn.late .sparkle { animation-delay: .5s; }
+.drawn.seen:hover path { animation-name: draw-again; animation-delay: 0s; }
+.drawn.seen:hover .sparkle { animation-name: sparkle-again; animation-delay: .35s; }
 @keyframes draw { from { stroke-dashoffset: 1.05; } }
 @keyframes draw-again { from { stroke-dashoffset: 1.05; } }
 @keyframes sparkle { from { scale: 0; rotate: -90deg; } }
