@@ -4,42 +4,70 @@
 
 #mark { max-width: 860px; padding: var(--page-top) 40px 80px 0; }
 #mark h1 { margin: 0; font-size: 2rem; font-weight: 400; line-height: 1.25; }
-#mark h2 { margin: 72px 0 0; font-size: 1.25rem; font-weight: 400; }
 #mark .lead { max-width: 56ch; margin: 12px 0 0; }
 #mark button, #mark input { font: inherit; letter-spacing: inherit; }
 #mark button:focus-visible, #mark input:focus-visible, .inks input:focus-visible + i { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-.name-form { margin-top: 28px; }
+/* The button: a painted truck panel with charms swinging underneath */
+#mark .truck-button { container-type: inline-size; position: relative; display: block; width: min(100%, 360px); aspect-ratio: 400 / 176; margin: 24px 0 0 -12px; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; transition: transform .25s cubic-bezier(.3, 1.6, .5, 1); -webkit-tap-highlight-color: transparent; }
+.truck-button svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.truck-button span { position: absolute; z-index: 1; left: 0; right: 0; top: 36.9%; transform: translateY(-50%); font-size: 5.6cqw; line-height: 1; text-align: center; text-shadow: 0 1px 0 #a10c4d; pointer-events: none; }
+.truck-button .charm { animation: sway 2.6s calc(var(--i) * -.31s) infinite ease-in-out alternate; }
+.truck-button .spin { transition: rotate .9s cubic-bezier(.3, 1.3, .5, 1); }
+.truck-button:hover { transform: rotate(-1.5deg) scale(1.03); }
+.truck-button:hover .charm { animation-duration: .55s; }
+.truck-button:hover .spin { rotate: 180deg; }
+.truck-button:active { transform: scale(.98); }
+#mark .truck-button:focus-visible { outline-offset: 0; border-radius: 16px; }
+@keyframes sway { from { rotate: -7deg; } to { rotate: 7deg; } }
+.mark-thanks { margin: 8px 0 0; }
+.mark-thanks:empty { display: none; }
+
+/* The card: warm white handmade paper with mehndi in the corners */
+.card { --henna: #8a4526; width: min(840px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); margin: auto; padding: 0; overflow: auto; border: 0; border-radius: 28px; background: #faf5ec; color: #4a4a4a; box-shadow: 0 24px 70px rgb(60 35 20 / .32), 0 2px 8px rgb(60 35 20 / .18); overscroll-behavior: contain; }
+.card::backdrop { background: rgb(70 45 35 / .42); }
+.card[open] { animation: card-in .45s cubic-bezier(.2, .9, .3, 1.12); }
+.card[open]::backdrop { animation: fade-in .3s; }
+.card.leaving { opacity: 0; transform: scale(.96); transition: opacity .2s, transform .2s; }
+@keyframes card-in { from { opacity: 0; transform: translateY(40px) scale(.9) rotate(-2deg); } }
+@keyframes fade-in { from { opacity: 0; } }
+.paper { position: relative; padding: 64px 60px 56px; overflow: hidden; background: url("images/mark/paper.webp") 0 0 / 320px; text-align: center; }
+.mehndi { position: absolute; width: 270px; pointer-events: none; }
+.mehndi:nth-of-type(1) { left: 0; top: 0; }
+.mehndi:nth-of-type(2) { right: 0; top: 0; scale: -1 1; }
+.mehndi:nth-of-type(3) { right: 0; bottom: 0; scale: -1 -1; }
+.mehndi:nth-of-type(4) { left: 0; bottom: 0; scale: 1 -1; }
+.paper > :not(.mehndi, .card-close) { position: relative; }
+#mark .card-close { position: absolute; z-index: 2; right: 18px; top: 18px; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: #fffdf8; color: var(--henna); font-size: 1.5rem; line-height: 1; cursor: pointer; box-shadow: 0 1px 4px rgb(90 50 25 / .25); }
+#mark .card h2 { margin: 0; font-size: 1.75rem; font-weight: 400; line-height: 1.25; }
+
+.name-form { max-width: 440px; margin: 40px auto 64px; text-align: left; }
 .name-form label { display: block; margin-bottom: 6px; }
 .name-row { display: flex; flex-wrap: wrap; gap: 10px; }
-.name-row input { flex: 1 1 200px; max-width: 320px; min-width: 0; height: 46px; padding: 0 14px; border: 1px solid #8a8a8a; border-radius: 8px; background: #fff; color: inherit; font-size: 1rem !important; }
-#mark .main-button { height: 46px; padding: 0 20px; border: 0; border-radius: 8px; background: var(--accent); color: #fff; cursor: pointer; transition: background .15s; }
+.name-row input { flex: 1 1 200px; min-width: 0; height: 46px; padding: 0 14px; border: 1px solid #8a7a6a; border-radius: 10px; background: #fffdf8; color: inherit; font-size: 1rem !important; }
+#mark .main-button { height: 46px; padding: 0 20px; border: 0; border-radius: 10px; background: var(--accent); color: #fff; cursor: pointer; transition: background .15s; }
 #mark .main-button:hover:not(:disabled) { background: #c81263; }
-#mark .main-button:disabled { background: #ececec; color: #767676; cursor: default; }
+#mark .main-button:disabled { background: #ebe4d8; color: #73695d; cursor: default; }
 .mark-note { min-height: 1.6em; margin: 10px 0 0; }
 
-.studio { margin-top: 20px; }
-.sheet {
-  --ink: #ed1675;
-  position: relative;
-  aspect-ratio: 1000 / 460;
-  border: 1px solid #dfc99c;
-  outline: 1px solid #dfc99c;
-  outline-offset: -9px;
-  background: #fbf1dc;
-  cursor: none;
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
-}
+.hint { max-width: 50ch; min-height: 3.2em; margin: 10px auto 0; }
+.sheet { --ink: #ed1675; position: relative; aspect-ratio: 1000 / 460; margin-top: 4px; cursor: none; touch-action: none; user-select: none; -webkit-user-select: none; }
 .sheet canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-/* The reed pen. Its tip is at the top left of this box. */
-.qalam { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; transition: transform .35s ease-out; }
-.qalam:is(.writing), .sheet:hover .qalam { transition: none; }
-.qalam svg { position: absolute; left: -3px; bottom: -3px; width: clamp(96px, 17vw, 158px); height: auto; overflow: visible; filter: drop-shadow(5px 7px 4px rgb(80 50 20 / .28)); transition: translate .15s; translate: 4px -7px; }
-.qalam.writing svg { translate: 0 0; filter: drop-shadow(2px 3px 2px rgb(80 50 20 / .35)); }
+.start { position: absolute; width: 14px; height: 14px; margin: -7px; border-radius: 50%; background: var(--ink); animation: start-here 1.3s infinite; }
+.start[hidden] { display: none; }
+@keyframes start-here { from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ink) 55%, transparent); } to { box-shadow: 0 0 0 16px transparent; } }
+/* Finished: the pen lifts away */
+.sheet.done { cursor: default; }
+.sheet.done .qalam > div { opacity: 0; translate: 40px -50px; transition: opacity .5s .15s, translate .6s .15s; }
+/* The reed pen: a picture made in Blender, with the wet tip tinted to match the ink. Its tip is at this box's corner. */
+.qalam { position: absolute; z-index: 1; left: 0; top: 0; width: 0; height: 0; pointer-events: none; transition: transform .35s ease-out; }
+.qalam.writing, .sheet:hover .qalam { transition: none; }
+.qalam > div { --pen: clamp(150px, 26vw, 235px); position: absolute; left: calc(var(--pen) * -.033); bottom: calc(var(--pen) * -.033); width: var(--pen); height: var(--pen); translate: 4px -8px; transition: translate .15s; filter: drop-shadow(9px 12px 6px rgb(80 50 20 / .28)); }
+.qalam.writing > div { translate: 0 0; filter: drop-shadow(4px 5px 3px rgb(80 50 20 / .36)); }
+.qalam img, .qalam i { position: absolute; inset: 0; width: 100%; height: 100%; }
+.qalam i { background: var(--ink); opacity: .88; -webkit-mask: url("images/mark/pen-ink.webp") center / 100% 100%; mask: url("images/mark/pen-ink.webp") center / 100% 100%; }
 
-.tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin-top: 14px; }
+.tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin-top: 10px; text-align: left; }
 .inks { display: flex; gap: 10px; margin: 0; padding: 0; border: 0; }
 .inks legend, .out-of-sight { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .inks label { position: relative; display: block; cursor: pointer; }
@@ -53,17 +81,19 @@
 #mark .plain button:disabled { color: #949494; text-decoration: none; cursor: default; }
 #mark .hang { margin-top: 20px; }
 
-.letters-title { margin: 36px 0 0; }
-.letters { display: flex; flex-direction: row-reverse; flex-wrap: wrap; justify-content: flex-end; gap: 20px 28px; margin: 12px 0 0; padding: 0; list-style: none; }
-.letters li { max-width: 120px; }
-.letters b { display: block; height: 78px; color: var(--accent); font: 500 2.1rem/78px "Noto Nastaliq Urdu", serif; }
+.letters-title { margin: 28px auto 0; }
+.letters { display: flex; flex-direction: row-reverse; flex-wrap: wrap; justify-content: center; gap: 12px 26px; margin: 4px 0 0; padding: 0; list-style: none; }
+.letters li { max-width: 112px; }
+.letters b { display: block; height: 72px; color: var(--henna); font: 500 2rem/72px "Noto Nastaliq Urdu", serif; }
 .letters span, .letters small { display: block; font-size: .8125rem; line-height: 1.45; }
-.letters small { color: var(--quiet); }
+.letters small { color: #6d655c; }
 
-.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 28px 24px; margin: 20px 0 0; padding: 0; list-style: none; }
-.mount { padding: 9px; border: 3px solid var(--ink); background: #fbf1dc; outline: 1px solid var(--ink); outline-offset: -8px; }
-.mount canvas { display: block; width: 100%; height: auto; aspect-ratio: 1000 / 460; }
-.framed p { display: flex; justify-content: space-between; gap: 10px; margin: 8px 2px 0; overflow-wrap: anywhere; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 28px 24px; margin: 32px 0 0; padding: 0; list-style: none; }
+.mount { position: relative; overflow: hidden; padding: 12px; border-radius: 16px; background: url("images/mark/paper.webp") 0 0 / 260px; box-shadow: 0 1px 2px rgb(80 50 30 / .3), 0 5px 14px rgb(80 50 30 / .16); }
+.mount img { position: absolute; left: 0; top: 0; width: 58px; }
+.mount img + img { left: auto; top: auto; right: 0; bottom: 0; scale: -1 -1; }
+.mount canvas { position: relative; display: block; width: 100%; height: auto; aspect-ratio: 1000 / 460; }
+.framed p { display: flex; justify-content: space-between; gap: 10px; margin: 9px 4px 0; overflow-wrap: anywhere; }
 .framed small { color: var(--quiet); font-size: .75rem; line-height: 2; }
 .framed.new { animation: hang .7s cubic-bezier(.2, .9, .3, 1.2); transform-origin: 50% 0; }
 @keyframes hang { from { opacity: 0; transform: translateY(-24px) rotate(-3deg); } }
@@ -71,8 +101,13 @@
 @media (max-width: 760px) {
   #mark { padding: 20px 32px 64px; }
   #mark h1 { font-size: 1.625rem; }
-  #mark h2 { margin-top: 56px; }
   .side-nav { flex-wrap: wrap; row-gap: 0; }
-  .sheet { margin: 0 -16px; }
+  .card { width: calc(100vw - 20px); max-height: calc(100dvh - 20px); border-radius: 22px; }
+  .paper { padding: 84px 20px 88px; }
+  .mehndi { width: 146px; }
+  .hint { max-width: 272px; min-height: 6.4em; }
+  #mark .card h2 { font-size: 1.5rem; }
+  .name-form { margin: 24px auto 40px; }
+  .sheet { margin: 4px -10px 0; }
 }
-@media (prefers-reduced-motion: reduce) { .qalam, .qalam svg, .framed.new { transition: none; animation: none; } }
+@media (prefers-reduced-motion: reduce) { .qalam, .qalam > div, .framed.new, .card[open], .truck-button *, .start { transition: none !important; animation: none !important; } }

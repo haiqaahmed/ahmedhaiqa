@@ -1,12 +1,14 @@
 // "Leave your mark": type a name, see it in Urdu, trace it with a reed pen, hang it in the gallery.
+// The ink only shows inside the letters, so any tracing comes out neat.
 (() => {
   const root = document.getElementById('mark');
   const $ = (s) => root.querySelector(s);
   const form = $('form'), field = $('#mark-name'), studio = $('.studio'), sheet = $('.sheet');
   const guide = $('.guide'), ink = $('.ink'), qalam = $('.qalam'), wall = $('.gallery');
+  const card = $('.card'), hint = $('.hint'), startDot = $('.start');
   const undo = $('.undo'), clear = $('.clear'), watch = $('.watch'), other = $('.other'), hang = $('.hang');
   const W = 1000, H = 460;            // the sheet's own units; it is scaled to fit the screen
-  const NIB = 1.16;                   // the angle of the pen's edge, in radians
+  const CELL = 5;                     // size of the squares used to work out how much is traced
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const FONT = '"Noto Nastaliq Urdu"';
 
@@ -14,23 +16,26 @@
   const EXAMPLES = [['Noor', 'نور', '#009c98'], ['Emma', 'ایما', '#8b293e'], ['Bilal', 'بلال', '#16465f']];
 
   let name = '', urdu = '', spellings = [], size = 200, colour = '#ed1675', strokes = [], live = null, demo = 0;
+  let path = [], letters = null, traced = null, inkCells = 0, done = false;
 
-  /* The pen: a flat edge held at an angle, so lines swell and thin like real calligraphy */
-  function drawStroke(ctx, points, nib, upTo = Infinity) {
-    const dx = Math.cos(NIB) * nib / 2, dy = Math.sin(NIB) * nib / 2;
-    ctx.lineJoin = 'round';
-    ctx.lineWidth = Math.max(1.5, nib * 0.12);
-    if (points.length === 2) { // a tap makes the diamond dot, the nuqta
-      const [x, y] = points, s = nib * 0.62;
-      ctx.beginPath(); ctx.moveTo(x, y - s); ctx.lineTo(x + s * 0.86, y); ctx.lineTo(x, y + s); ctx.lineTo(x - s * 0.86, y); ctx.closePath(); ctx.fill();
-      return;
-    }
-    for (let i = 2; i < points.length && i < upTo; i += 2) {
-      const [ax, ay, bx, by] = points.slice(i - 2, i + 2);
-      ctx.beginPath();
-      ctx.moveTo(ax - dx, ay - dy); ctx.lineTo(bx - dx, by - dy); ctx.lineTo(bx + dx, by + dy); ctx.lineTo(ax + dx, ay + dy);
-      ctx.closePath(); ctx.fill(); ctx.stroke();
-    }
+  /* Ink: a wide brush that follows the hand, kept inside the letters */
+  const brush = () => size * 0.13;
+  function sweep(ctx, points, width, upTo = Infinity) {
+    ctx.lineCap = ctx.lineJoin = 'round';
+    ctx.lineWidth = width * 2;
+    ctx.beginPath();
+    ctx.moveTo(points[0], points[1]);
+    ctx.lineTo(points[0] + 0.1, points[1]);
+    for (let i = 2; i < points.length && i < upTo; i += 2) ctx.lineTo(points[i], points[i + 1]);
+    ctx.stroke();
+  }
+  function inked(ctx, text, fill, draw) {
+    ctx.clearRect(0, 0, W, H);
+    ctx.strokeStyle = '#000';
+    draw();
+    ctx.globalCompositeOperation = 'source-in';
+    write(ctx, text, fill);
+    ctx.globalCompositeOperation = 'source-over';
   }
 
   function setUp(canvas, width, height) {
@@ -57,50 +62,101 @@
     return px;
   }
 
-  const nib = () => size * 0.088;
-
-  function paint() {
-    const ctx = setUp(ink, W, H);
-    ctx.fillStyle = ctx.strokeStyle = colour;
-    strokes.forEach((s) => drawStroke(ctx, s, nib()));
-    if (live) drawStroke(ctx, live, nib());
+  let inkCtx = null;
+  function paint(resize) {
+    if (resize || !inkCtx) inkCtx = setUp(ink, W, H);
+    if (done) { inkCtx.clearRect(0, 0, W, H); write(inkCtx, urdu, colour); }
+    else inked(inkCtx, urdu, colour, () => { strokes.forEach((s) => sweep(inkCtx, s, brush())); if (live) sweep(inkCtx, live, brush()); });
+    sheet.classList.toggle('done', done);
     undo.disabled = clear.disabled = hang.disabled = !strokes.length;
+    startDot.hidden = !!(strokes.length || live || demo);
   }
 
-  function paintGuide() { size = write(setUp(guide, W, H), urdu, '#dccaa6'); }
-
-  function movePen(x, y, lean = 0) {
-    const k = sheet.clientWidth / W;
-    qalam.style.transform = `translate(${x * k}px, ${y * k}px) rotate(${lean}deg)`;
-  }
-  const restPen = () => { qalam.classList.remove('writing'); movePen(W - 150, H - 80, 14); };
-
-  /* The pen writes the name once, right to left, to show how it goes */
-  function show() {
-    stopShow();
-    if (still.matches) return;
+  function paintGuide() {
+    size = write(setUp(guide, W, H), urdu, '#e2d3bc');
+    // Read the letters back, to know where the ink goes and the way the pen should travel
     const probe = document.createElement('canvas');
     probe.width = W; probe.height = H;
     const p = probe.getContext('2d', { willReadFrequently: true });
     write(p, urdu, '#000');
     const data = p.getImageData(0, 0, W, H).data;
-    // For each column, the height of the ink nearest to where the pen already is
-    const path = [];
+    const on = (x, y) => data[(y * W + x) * 4 + 3] > 90;
+    const cols = W / CELL, rows = H / CELL;
+    letters = new Uint8Array(cols * rows);
+    inkCells = 0;
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) if (on(c * CELL + 2, r * CELL + 2)) { letters[r * cols + c] = 1; inkCells++; }
+    path = [];
     let y = null;
     for (let x = W - 1; x >= 0; x -= 3) {
       const runs = [];
       for (let r = 0, from = -1; r <= H; r++) {
-        const on = r < H && data[(r * W + x) * 4 + 3] > 90;
-        if (on && from < 0) from = r;
-        if (!on && from >= 0) { if (r - from > 3) runs.push((from + r) / 2); from = -1; }
+        const ink = r < H && on(x, r);
+        if (ink && from < 0) from = r;
+        if (!ink && from >= 0) { if (r - from > 3) runs.push((from + r) / 2); from = -1; }
       }
       if (!runs.length) continue;
       const near = y === null ? runs[0] : runs.reduce((a, b) => (Math.abs(b - y) < Math.abs(a - y) ? b : a));
       y = y === null ? near : y + (near - y) * 0.3;
       path.push([x, y]);
     }
+    const [sx, sy] = path[Math.min(4, path.length - 1)] || [W / 2, H / 2];
+    startDot.style.left = `${sx / W * 100}%`;
+    startDot.style.top = `${sy / H * 100}%`;
+  }
+
+  // Pulls the pen gently onto the nearest letter
+  function nearest(x, y) {
+    const cols = W / CELL, rows = H / CELL, cx = Math.floor(x / CELL), cy = Math.floor(y / CELL), reach = 14;
+    let best = null, least = reach * reach;
+    for (let r = Math.max(0, cy - reach); r <= Math.min(rows - 1, cy + reach); r++) {
+      for (let c = Math.max(0, cx - reach); c <= Math.min(cols - 1, cx + reach); c++) {
+        const d = (r - cy) ** 2 + (c - cx) ** 2;
+        if (d < least && letters[r * cols + c]) { least = d; best = [c * CELL + 2, r * CELL + 2]; }
+      }
+    }
+    return best ? [x + (best[0] - x) * 0.8, y + (best[1] - y) * 0.8] : [x, y];
+  }
+
+  // How much of the name has ink on it, from 0 to 1
+  function progress() {
+    const cols = W / CELL, rows = H / CELL, reach = Math.ceil(brush() / CELL), limit = (brush() / CELL) ** 2;
+    traced = new Uint8Array(cols * rows);
+    let count = 0;
+    strokes.forEach((s) => {
+      for (let i = 0; i < s.length; i += 2) {
+        const cx = s[i] / CELL, cy = s[i + 1] / CELL;
+        for (let r = Math.max(0, Math.floor(cy - reach)); r < Math.min(rows, cy + reach + 1); r++) {
+          for (let c = Math.max(0, Math.floor(cx - reach)); c < Math.min(cols, cx + reach + 1); c++) {
+            const k = r * cols + c;
+            if (letters[k] && !traced[k] && (r - cy) ** 2 + (c - cx) ** 2 <= limit) { traced[k] = 1; count++; }
+          }
+        }
+      }
+    });
+    return count / inkCells;
+  }
+
+  const HINT = 'Start at the dot on the right and follow the letters. The ink stays inside them, so it doesn’t have to be neat.';
+  function finish() {
+    done = true;
+    paint();
+    if (!still.matches) ink.animate([{ filter: 'brightness(1.5)', transform: 'scale(1.015)' }, { filter: 'none', transform: 'none' }], { duration: 500, easing: 'ease-out' });
+    hint.textContent = `Beautiful! That’s ${name} in Urdu.`;
+  }
+
+  function movePen(x, y, lean = 0) {
+    const k = sheet.clientWidth / W;
+    qalam.style.transform = `translate(${x * k}px, ${y * k}px) rotate(${lean}deg)`;
+  }
+  const restPen = () => { qalam.classList.remove('writing'); const [x, y] = path[Math.min(4, path.length - 1)] || [W * 0.8, H / 2]; movePen(x + 34, y - 26, 6); };
+
+  /* The pen writes the name once, right to left, to show how it goes */
+  function show() {
+    stopShow();
+    if (still.matches) return;
     if (!path.length) return;
-    const ctx = setUp(ink, W, H);
+    startDot.hidden = true;
+    const ctx = inkCtx;
     const ms = 1500 + path.length * 7, start = performance.now();
     qalam.classList.add('writing');
     const step = (now) => {
@@ -112,7 +168,7 @@
       ctx.restore();
       movePen(x, py, Math.sin(now / 90) * 3);
       if (t < 1) demo = requestAnimationFrame(step);
-      else demo = setTimeout(() => { ink.animate([{ opacity: 1 }, { opacity: 0 }], 500).onfinish = () => { if (demo) { demo = 0; paint(); restPen(); } }; }, 700);
+      else demo = setTimeout(() => { ink.animate([{ opacity: 1 }, { opacity: 0 }], 500).onfinish = () => { if (demo) { demo = 0; restPen(); paint(); } }; }, 700);
     };
     demo = requestAnimationFrame(step);
   }
@@ -128,9 +184,10 @@
   sheet.addEventListener('pointerdown', (e) => {
     if (e.button || live) return;
     e.preventDefault();
+    if (done) return;
     stopShow();
     sheet.setPointerCapture(e.pointerId);
-    live = at(e).map(Math.round);
+    live = nearest(...at(e)).map(Math.round);
     live.id = e.pointerId;
     qalam.classList.add('writing');
     movePen(live[0], live[1], lean);
@@ -138,29 +195,27 @@
   });
   sheet.addEventListener('pointermove', (e) => {
     if (demo) return;
-    const [x, y] = at(e);
+    let [x, y] = at(e);
+    if (live && e.pointerId === live.id) [x, y] = nearest(x, y);
     lean += (Math.max(-16, Math.min(16, e.movementX * 1.4)) - lean) * 0.2;
     movePen(x, y, lean);
     if (!live || e.pointerId !== live.id) return;
-    const ctx = ink.getContext('2d');
-    ctx.fillStyle = ctx.strokeStyle = colour;
     const list = e.getCoalescedEvents?.();
+    let moved = false;
     (list?.length ? list : [e]).forEach((step) => {
-      const p = at(step), n = live.length;
-      const lx = live[n - 2], ly = live[n - 1];
-      if (Math.hypot(p[0] - lx, p[1] - ly) < 5) return;
-      // Follow the hand a little loosely, which smooths out wobbles
-      const nx = Math.round(lx + (p[0] - lx) * 0.65), ny = Math.round(ly + (p[1] - ly) * 0.65);
-      live.push(nx, ny);
-      drawStroke(ctx, [lx, ly, nx, ny], nib());
+      const p = nearest(...at(step)), n = live.length;
+      if (Math.hypot(p[0] - live[n - 2], p[1] - live[n - 1]) < 7) return;
+      live.push(Math.round(p[0]), Math.round(p[1]));
+      moved = true;
     });
+    if (moved && !live.waiting) { live.waiting = true; requestAnimationFrame(() => { if (live) { live.waiting = false; paint(); } }); }
   });
   const lift = (e) => {
     if (!live || e.pointerId !== live.id) return;
     strokes.push([...live]);
     live = null;
     qalam.classList.remove('writing');
-    paint();
+    if (progress() > 0.88) finish(); else paint();
   };
   sheet.addEventListener('pointerup', lift);
   sheet.addEventListener('pointercancel', lift);
@@ -169,8 +224,10 @@
   /* Buttons */
   async function begin(text) {
     urdu = text;
-    strokes = [];
+    strokes = []; done = false;
+    hint.textContent = HINT;
     await document.fonts.load(`500 200px ${FONT}`, urdu).catch(() => {});
+    form.hidden = true;
     studio.hidden = false;
     $('.studio-name').textContent = name;
     other.hidden = spellings.length < 2;
@@ -180,7 +237,7 @@
       li.children[0].textContent = letter; li.children[1].textContent = called; li.children[2].textContent = sound;
       return li;
     }));
-    paintGuide(); paint(); restPen(); show();
+    paintGuide(); paint(true); restPen(); show();
   }
   form.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -189,12 +246,21 @@
     $('.mark-note').textContent = spellings.length ? '' : 'Type your name in letters to see it in Urdu.';
     if (!spellings.length) return field.focus();
     field.blur(); // puts the phone keyboard away
-    begin(spellings[0]).then(() => studio.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'nearest' }));
+    begin(spellings[0]);
   });
   other.addEventListener('click', () => begin(spellings[(spellings.indexOf(urdu) + 1) % spellings.length]));
-  watch.addEventListener('click', show);
-  undo.addEventListener('click', () => { stopShow(); strokes.pop(); paint(); });
-  clear.addEventListener('click', () => { stopShow(); strokes = []; paint(); });
+  watch.addEventListener('click', () => { if (done) { strokes = []; done = false; hint.textContent = HINT; } show(); });
+  undo.addEventListener('click', () => { stopShow(); done = false; hint.textContent = HINT; strokes.pop(); paint(); });
+  clear.addEventListener('click', () => { stopShow(); done = false; hint.textContent = HINT; strokes = []; paint(); restPen(); });
+  const askName = () => { stopShow(); studio.hidden = true; form.hidden = false; };
+  $('.rename').addEventListener('click', () => { askName(); field.focus(); field.select(); });
+
+  /* The card */
+  $('.truck-button').addEventListener('click', () => { $('.mark-thanks').textContent = ''; card.showModal(); if (!form.hidden) field.focus(); });
+  const shut = () => { card.classList.add('leaving'); setTimeout(() => { card.classList.remove('leaving'); card.close(); }, still.matches ? 0 : 200); };
+  $('.card-close').addEventListener('click', shut);
+  card.addEventListener('cancel', (e) => { e.preventDefault(); shut(); });
+  card.addEventListener('close', stopShow);
   root.querySelectorAll('.inks input').forEach((i) => i.addEventListener('change', () => { colour = i.value; sheet.style.setProperty('--ink', colour); if (!demo) paint(); }));
 
   /* The gallery */
@@ -208,7 +274,7 @@
     const li = document.createElement('li');
     li.className = 'framed';
     li.style.setProperty('--ink', mark.colour);
-    li.innerHTML = '<div class="mount"><canvas role="img"></canvas></div><p><span></span></p>';
+    li.innerHTML = '<div class="mount"><img src="images/mark/mehndi-small.svg" alt=""><img src="images/mark/mehndi-small.svg" alt=""><canvas role="img"></canvas></div><p><span></span></p>';
     const canvas = li.querySelector('canvas');
     canvas.setAttribute('aria-label', `${mark.name} in Urdu: ${mark.urdu}`);
     li.querySelector('span').textContent = mark.name;
@@ -216,10 +282,10 @@
     let playing = 0;
     const draw = (portion = 1) => {
       const ctx = setUp(canvas, W, H);
-      ctx.fillStyle = ctx.strokeStyle = mark.colour;
+      if (portion >= 1) { write(ctx, mark.urdu, mark.colour); return; }
       if (mark.example) { ctx.beginPath(); ctx.rect(W * (1 - portion), 0, W, H); ctx.clip(); write(ctx, mark.urdu, mark.colour); return; }
       let left = mark.strokes.reduce((n, s) => n + s.length, 0) * portion;
-      mark.strokes.forEach((s) => { if (left > 0) drawStroke(ctx, s, mark.nib, left); left -= s.length; });
+      inked(ctx, mark.urdu, mark.colour, () => mark.strokes.forEach((s) => { if (left > 0) sweep(ctx, s, mark.brush || 26, left); left -= s.length; }));
     };
     // It writes itself again when you point at it
     li.replay = () => {
@@ -243,18 +309,20 @@
 
   hang.addEventListener('click', async () => {
     hang.disabled = true;
-    const mark = { name, urdu, colour, nib: Math.round(nib() * 10) / 10, strokes };
+    const mark = { name, urdu, colour, brush: Math.round(brush()), strokes };
+    stopShow();
+    card.close();
+    askName();
     await store.add(mark);
     const li = frame(mark);
     wall.prepend(li);
     li.draw(0);
     $('.gallery-empty').hidden = true;
-    studio.hidden = true;
     form.reset();
-    $('.mark-note').textContent = `Shukriya, ${name}! That’s “thank you” in Urdu.`;
+    $('.mark-thanks').textContent = `Shukriya, ${name}! That’s “thank you” in Urdu.`;
     li.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'center' });
     if (still.matches) li.draw(); else { li.classList.add('new'); setTimeout(li.replay, 700); }
-    strokes = [];
+    strokes = []; done = false;
   });
 
   /* Draw when the section is opened, and again when its size changes */
@@ -265,6 +333,6 @@
     const first = !width;
     width = now;
     if (first) fill(); else [...wall.children].forEach((li) => li.draw());
-    if (!studio.hidden) { stopShow(); paintGuide(); paint(); restPen(); }
+    if (!studio.hidden) { stopShow(); paintGuide(); paint(true); restPen(); }
   }).observe(root);
 })();
