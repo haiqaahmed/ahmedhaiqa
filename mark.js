@@ -274,7 +274,7 @@
     const li = document.createElement('li');
     li.className = 'framed';
     li.style.setProperty('--ink', mark.colour);
-    li.innerHTML = '<div class="mount"><img src="images/mark/mehndi-small.svg" alt=""><img src="images/mark/mehndi-small.svg" alt=""><canvas role="img"></canvas></div><p><span></span></p>';
+    li.innerHTML = '<div class="mount"><img src="images/mark/mehndi-small.webp" alt=""><img src="images/mark/mehndi-small.webp" alt=""><canvas role="img"></canvas></div><p><span></span></p>';
     const canvas = li.querySelector('canvas');
     canvas.setAttribute('aria-label', `${mark.name} in Urdu: ${mark.urdu}`);
     li.querySelector('span').textContent = mark.name;
