@@ -1,0 +1,78 @@
+/* Leave your mark: trace your name in Urdu, then see it in the gallery */
+/* Noto Nastaliq Urdu, SIL Open Font License */
+@font-face { font-family: "Noto Nastaliq Urdu"; src: url("fonts/noto-nastaliq-urdu.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+
+#mark { max-width: 860px; padding: var(--page-top) 40px 80px 0; }
+#mark h1 { margin: 0; font-size: 2rem; font-weight: 400; line-height: 1.25; }
+#mark h2 { margin: 72px 0 0; font-size: 1.25rem; font-weight: 400; }
+#mark .lead { max-width: 56ch; margin: 12px 0 0; }
+#mark button, #mark input { font: inherit; letter-spacing: inherit; }
+#mark button:focus-visible, #mark input:focus-visible, .inks input:focus-visible + i { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.name-form { margin-top: 28px; }
+.name-form label { display: block; margin-bottom: 6px; }
+.name-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.name-row input { flex: 1 1 200px; max-width: 320px; min-width: 0; height: 46px; padding: 0 14px; border: 1px solid #8a8a8a; border-radius: 8px; background: #fff; color: inherit; font-size: 1rem !important; }
+#mark .main-button { height: 46px; padding: 0 20px; border: 0; border-radius: 8px; background: var(--accent); color: #fff; cursor: pointer; transition: background .15s; }
+#mark .main-button:hover:not(:disabled) { background: #c81263; }
+#mark .main-button:disabled { background: #ececec; color: #767676; cursor: default; }
+.mark-note { min-height: 1.6em; margin: 10px 0 0; }
+
+.studio { margin-top: 20px; }
+.sheet {
+  --ink: #ed1675;
+  position: relative;
+  aspect-ratio: 1000 / 460;
+  border: 1px solid #dfc99c;
+  outline: 1px solid #dfc99c;
+  outline-offset: -9px;
+  background: #fbf1dc;
+  cursor: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.sheet canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* The reed pen. Its tip is at the top left of this box. */
+.qalam { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; transition: transform .35s ease-out; }
+.qalam:is(.writing), .sheet:hover .qalam { transition: none; }
+.qalam svg { position: absolute; left: -3px; bottom: -3px; width: clamp(96px, 17vw, 158px); height: auto; overflow: visible; filter: drop-shadow(5px 7px 4px rgb(80 50 20 / .28)); transition: translate .15s; translate: 4px -7px; }
+.qalam.writing svg { translate: 0 0; filter: drop-shadow(2px 3px 2px rgb(80 50 20 / .35)); }
+
+.tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin-top: 14px; }
+.inks { display: flex; gap: 10px; margin: 0; padding: 0; border: 0; }
+.inks legend, .out-of-sight { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.inks label { position: relative; display: block; cursor: pointer; }
+.inks input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.inks i { display: block; width: 28px; height: 28px; border-radius: 50%; background: var(--c); transition: scale .15s; }
+.inks input:checked + i { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--c); }
+.inks label:hover i { scale: 1.08; }
+.plain { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+#mark .plain button { padding: 6px 0; border: 0; background: none; color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; cursor: pointer; }
+#mark .plain button:hover:not(:disabled) { color: var(--accent); }
+#mark .plain button:disabled { color: #949494; text-decoration: none; cursor: default; }
+#mark .hang { margin-top: 20px; }
+
+.letters-title { margin: 36px 0 0; }
+.letters { display: flex; flex-direction: row-reverse; flex-wrap: wrap; justify-content: flex-end; gap: 20px 28px; margin: 12px 0 0; padding: 0; list-style: none; }
+.letters li { max-width: 120px; }
+.letters b { display: block; height: 78px; color: var(--accent); font: 500 2.1rem/78px "Noto Nastaliq Urdu", serif; }
+.letters span, .letters small { display: block; font-size: .8125rem; line-height: 1.45; }
+.letters small { color: var(--quiet); }
+
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 28px 24px; margin: 20px 0 0; padding: 0; list-style: none; }
+.mount { padding: 9px; border: 3px solid var(--ink); background: #fbf1dc; outline: 1px solid var(--ink); outline-offset: -8px; }
+.mount canvas { display: block; width: 100%; height: auto; aspect-ratio: 1000 / 460; }
+.framed p { display: flex; justify-content: space-between; gap: 10px; margin: 8px 2px 0; overflow-wrap: anywhere; }
+.framed small { color: var(--quiet); font-size: .75rem; line-height: 2; }
+.framed.new { animation: hang .7s cubic-bezier(.2, .9, .3, 1.2); transform-origin: 50% 0; }
+@keyframes hang { from { opacity: 0; transform: translateY(-24px) rotate(-3deg); } }
+
+@media (max-width: 760px) {
+  #mark { padding: 20px 32px 64px; }
+  #mark h1 { font-size: 1.625rem; }
+  #mark h2 { margin-top: 56px; }
+  .side-nav { flex-wrap: wrap; row-gap: 0; }
+  .sheet { margin: 0 -16px; }
+}
+@media (prefers-reduced-motion: reduce) { .qalam, .qalam svg, .framed.new { transition: none; animation: none; } }

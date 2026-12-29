@@ -11,6 +11,7 @@
   <link rel="preload" href="fonts/libre-baskerville.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="matchbox.css">
+  <link rel="stylesheet" href="mark.css">
 </head>
 <body>
   <div class="page">
@@ -21,6 +22,7 @@
     <a href="#work" aria-current="page">Work</a>
     <a href="#lore">Lore</a>
     <a href="#notes">Notes</a>
+    <a href="#mark">Leave your mark</a>
     <a href="https://drive.google.com/file/d/1PJy9Esu0C2A8MvzdpBzrXFrswZb2LRII/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
   </nav>
 
@@ -76,6 +78,54 @@
       </div>
     </section>
     <section id="notes" aria-label="Notes" hidden></section>
+    <section id="mark" aria-label="Leave your mark" hidden>
+      <h1>Leave your mark</h1>
+      <p class="lead">Type your name to see it in Urdu calligraphy. Then pick up the reed pen, called a qalam, and trace over it.</p>
+      <form class="name-form">
+        <label for="mark-name">Your name</label>
+        <div class="name-row">
+          <input id="mark-name" type="text" maxlength="20" autocomplete="off" spellcheck="false">
+          <button class="main-button" type="submit">See it in Urdu</button>
+        </div>
+        <p class="mark-note" role="status"></p>
+      </form>
+      <div class="studio" hidden>
+        <div class="sheet" role="img" aria-label="Your name in Urdu, to trace over">
+          <canvas class="guide"></canvas>
+          <canvas class="ink"></canvas>
+          <div class="qalam" aria-hidden="true"><svg viewBox="0 0 160 160">
+            <defs><linearGradient id="reed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2b877"/><stop offset=".45" stop-color="#b9823f"/><stop offset="1" stop-color="#6d4319"/></linearGradient></defs>
+            <g transform="translate(3 157) rotate(-47)">
+              <path d="M0 -3.5L30 -8H206Q210 -8 210 0Q210 8 206 8H40Q26 7 16 4.5L0 3Z" fill="url(#reed)"/>
+              <path d="M12 -5.3L36 -8.2Q46 -3 38 3Q26 5 14 2Z" fill="#f0d5a3"/>
+              <path d="M0 -3.5L21 -6.7L18 4.8L0 3Z" fill="var(--ink)"/>
+              <path d="M2 -.2H30" stroke="#5b3714" stroke-width=".9"/>
+              <path d="M92 -8.2Q95 0 92 8.2M168 -8.2Q171 0 168 8.2" fill="none" stroke="#5b3714" stroke-width="2" opacity=".6"/>
+            </g></svg></div>
+        </div>
+        <div class="tools">
+          <fieldset class="inks"><legend>Ink colour</legend>
+            <label title="Hot pink"><input type="radio" name="ink" value="#ed1675" aria-label="Hot pink" checked><i style="--c: #ed1675"></i></label>
+            <label title="Burgundy"><input type="radio" name="ink" value="#8b293e" aria-label="Burgundy"><i style="--c: #8b293e"></i></label>
+            <label title="Midnight blue"><input type="radio" name="ink" value="#16465f" aria-label="Midnight blue"><i style="--c: #16465f"></i></label>
+            <label title="Turquoise"><input type="radio" name="ink" value="#009c98" aria-label="Turquoise"><i style="--c: #009c98"></i></label>
+            <label title="Olive green"><input type="radio" name="ink" value="#568e35" aria-label="Olive green"><i style="--c: #568e35"></i></label>
+          </fieldset>
+          <div class="plain">
+            <button type="button" class="watch">Watch the pen again</button>
+            <button type="button" class="other">Try another spelling</button>
+            <button type="button" class="undo">Undo</button>
+            <button type="button" class="clear">Start over</button>
+          </div>
+        </div>
+        <button type="button" class="main-button hang">Hang it in the gallery</button>
+        <p class="letters-title">Urdu is read from right to left, and the letters join up and change shape. These are the ones in <span class="studio-name"></span>:</p>
+        <ul class="letters"></ul>
+      </div>
+      <h2>Visitors’ gallery</h2>
+      <p class="gallery-empty" hidden>No names yet. Yours can be the first.</p>
+      <ul class="gallery"></ul>
+    </section>
     <section id="lore" aria-label="Lore" hidden>
       <!-- lore.js fills this wall. Add your photos in the list at the top of that file. -->
       <div class="wall">
@@ -138,6 +188,8 @@
   <script src="name.js"></script>
   <script src="lore.js"></script>
   <script src="tabla.js"></script>
+  <script src="urdu.js"></script>
+  <script src="mark.js"></script>
   <script src="preview.js"></script>
   <script src="project-video.js"></script>
   <script src="flame.js"></script>
