@@ -1,34 +1,32 @@
-// Hovering over HAIQA, or clicking it, swaps it for the Urdu calligraphy.
-// The colours then change one after another.
+// Hovering over HAIQA, or clicking it, flips each letter over to its Urdu partner.
+// Then the colours move along the letters. The flip itself is in styles.css.
 (() => {
   const button = document.querySelector('.name button');
-  const colours = [...button.querySelectorAll('img')];
+  const letters = [...button.querySelectorAll('.urdu path')];
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const COLOURS = ['#ed1675', '#ff6a1f', '#009c98', '#7b4de0', '#568e35', '#00a5cc', '#ffc400', '#d4283c'];
   const SPEED = 900; // milliseconds each colour stays
 
   let hovering = false;
   let pinned = false; // a click keeps it going until the next click
   let timer = 0;
-  let index = -1;
+  let step = 0;
 
-  function next() {
-    index = (index + 1) % colours.length;
-    colours.forEach((img, i) => img.classList.toggle('show', i === index));
+  function paint() {
+    letters.forEach((letter, i) => { letter.style.fill = COLOURS[(step + i) % COLOURS.length]; });
+    step++;
   }
 
   function update() {
     const play = hovering || pinned;
     button.setAttribute('aria-pressed', String(pinned));
+    button.classList.toggle('playing', play);
     if (play && !timer) {
-      button.classList.add('playing');
-      next();
-      timer = setInterval(next, calm.matches ? 1800 : SPEED);
+      paint();
+      timer = setInterval(paint, calm.matches ? 1800 : SPEED);
     } else if (!play && timer) {
       clearInterval(timer);
       timer = 0;
-      index = -1;
-      colours.forEach((img) => img.classList.remove('show'));
-      button.classList.remove('playing');
     }
   }
 
