@@ -1,8 +1,8 @@
-// Hovering over HAIQA, or clicking it, flips each letter over to its Urdu partner.
-// Then the colours move along the letters. The flip itself is in styles.css.
+// Hovering over HAIQA, or clicking it, writes each letter's Urdu partner in its place.
+// Then the colours move along the letters. The writing itself is in styles.css.
 (() => {
   const button = document.querySelector('.name button');
-  const letters = [...button.querySelectorAll('.urdu path')];
+  const letters = [...button.querySelectorAll('.letter')];
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const COLOURS = ['#ed1675', '#ff6a1f', '#009c98', '#7b4de0', '#568e35', '#00a5cc', '#ffc400', '#d4283c'];
   const SPEED = 900; // milliseconds each colour stays
