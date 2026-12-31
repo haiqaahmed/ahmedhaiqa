@@ -309,7 +309,30 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
 #lore { height: var(--length, 600vh); }
 .wall { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #fff; }
 .wall-track { position: absolute; top: 0; left: 50%; height: 100%; }
-.scrap { position: absolute; display: grid; place-items: center; object-fit: cover; font-size: 1.05em; box-shadow: 0 .4em 1.1em rgb(0 0 0 / .22), 0 1px 2px rgb(0 0 0 / .2); }
+.wall { overflow: clip; }
+.scrap { position: absolute; display: block; margin: 0; padding: 0; border: 0; background: none; color: inherit; font-family: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.scrap .float, .scrap .shot { display: block; width: 100%; height: 100%; }
+.scrap .float { position: relative; }
+.scrap .shot { object-fit: cover; box-shadow: 0 .3em .8em rgb(0 0 0 / .22), 0 1px 2px rgb(0 0 0 / .2); transition: filter .25s, box-shadow .4s; }
+.scrap:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+/* Clicked: the photo floats above the others, and its stickers pop on. font-size is a 20th of the photo's width. */
+.scrap.up, .scrap.down { z-index: 5; transition: transform .4s cubic-bezier(.4, 0, .3, 1); }
+.scrap.up { z-index: 6; transition: transform .6s cubic-bezier(.2, .9, .25, 1.12); }
+.scrap.up .float { animation: lore-float 4.5s .5s infinite ease-in-out; }
+.scrap.up .shot { box-shadow: 0 2.2em 3.6em rgb(0 0 0 / .38), 0 .3em .8em rgb(0 0 0 / .2); }
+.has-up .scrap:not(.up) .shot { filter: brightness(.62) saturate(.8); }
+@keyframes lore-float { 0%, 100% { transform: translateY(0) rotate(0); } 25% { transform: translateY(-.55em) rotate(.7deg); } 75% { transform: translateY(.35em) rotate(-.6deg); } }
+.sticker { position: absolute; scale: 0; rotate: var(--r); filter: drop-shadow(0 .08em .14em rgb(0 0 0 / .4)); transition: scale .15s ease-in; pointer-events: none; }
+.scrap.up .sticker { scale: 1; transition: scale .42s var(--wait) cubic-bezier(.3, 1.9, .5, 1); }
+.sticker-1 { --r: 13deg; --wait: .62s; right: -1.6em; top: -1.3em; width: 5.8em; }
+.sticker-2 { --r: -14deg; --wait: .76s; left: -1.5em; bottom: 6em; width: 4.6em; }
+.plate { --r: -3deg; --wait: .42s; left: 50%; bottom: -1em; width: 17.4em; margin-left: -8.7em; aspect-ratio: 1263 / 534; display: grid; place-items: center; background: center / 100% 100% no-repeat; font-size: 1em; line-height: 1.3; letter-spacing: -.01em; text-align: center; }
+.plate > span { max-width: 10.6em; font-size: 1.12em; overflow-wrap: anywhere; }
+.plate-truck { background-image: url("images/lore/stickers/plate-truck.webp"); color: #fff; }
+.plate-sharbat { background-image: url("images/lore/stickers/plate-sharbat.webp"); color: #c40f5e; }
+.plate-matchbox { background-image: url("images/lore/stickers/plate-matchbox.webp"); color: #fff6e0; }
+.plate-ajrak { background-image: url("images/lore/stickers/plate-ajrak.webp"); color: #8b293e; }
+@media (prefers-reduced-motion: reduce) { .scrap, .scrap .float, .sticker { transition: none !important; animation: none !important; } }
 /* Reduced motion: everything is already on the wall, and you slide along it yourself */
 #lore.still { height: auto; }
 #lore.still .wall { position: relative; overflow-x: auto; }
