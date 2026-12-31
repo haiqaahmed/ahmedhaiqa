@@ -8,24 +8,60 @@
   <link rel="icon" href="../../favicon.ico" sizes="32x32">
   <link rel="icon" href="../../favicon.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <!-- Same layout as the SASC Waterloo case study -->
+  <link rel="stylesheet" href="../sasc-waterloo/case.css">
   <style>
-    @font-face { font-family: "Libre Baskerville"; src: url("../../fonts/libre-baskerville.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
-    body { margin: 0; padding: 40px; background: #fff; color: #4a4a4a; font: 400 1.0625rem/1.6 "Libre Baskerville", Baskerville, Georgia, serif; letter-spacing: -.01em; }
-    a { color: inherit; text-decoration: none; }
-    a:hover { color: #e91d78; }
-    main { max-width: 640px; margin: 18vh auto 0; animation: in .8s ease both; }
-    h1 { margin: 0; font-size: clamp(2.25rem, 6vw, 3.25rem); font-weight: 400; line-height: 1.2; }
-    .soon { color: #737373; }
-    @keyframes in { from { opacity: 0; } }
-    @media (prefers-reduced-motion: reduce) { main { animation: none; } }
+    .hero-visual { width: min(100%, 1000px); margin: 72px 0 96px; border: 1px solid #e4e4e4; border-radius: 8px; overflow: hidden; }
+    .hero-visual video { display: block; width: 100%; height: auto; }
+    .sasc-hero .sasc-challenge-grid { max-width: 1000px; margin-top: 88px; }
+    .sasc-hero { padding-top: 0; }
+    .options .sasc-flow-step { font-size: 14px; }
+    .bells { display: flex; justify-content: center; flex-wrap: wrap; }
+    .bells .sasc-flow-icon { width: 58px; height: 44px; margin: 0 -5px; }
+    .gap, .wide { margin-top: 48px; }
+    .wide .sasc-shot-placeholder { aspect-ratio: 16 / 8; }
+    @media (max-width: 980px) { .hero-visual { margin: 40px 0 56px; } }
   </style>
 </head>
 <body>
-  <a href="../../index.html">← Back to projects</a>
-  <main id="page"></main>
+  <div id="page"></div>
   <!-- The page itself is scrambled in locked.js. See lock.mjs. -->
   <script src="locked.js"></script>
   <script>
+    // Menu, video and counting numbers, once the page is unlocked
+    function start() {
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const nav = document.querySelector('.sasc-nav'), links = [...nav.children];
+      document.querySelector('.sasc-back').addEventListener('click', () => { location.href = '../../index.html'; });
+      links.forEach((link) => link.addEventListener('click', () => document.getElementById(link.dataset.to).scrollIntoView({ behavior: calm ? 'auto' : 'smooth' })));
+      let active;
+      const follow = () => {
+        const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+        const now = end ? links.at(-1) : links.filter((l) => document.getElementById(l.dataset.to).getBoundingClientRect().top <= innerHeight * 0.32).at(-1) || links[0];
+        if (now === active) return;
+        active = now;
+        links.forEach((l) => { l.classList.toggle('is-active', l === now); if (l === now) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
+        const n = nav.getBoundingClientRect(), b = now.getBoundingClientRect();
+        if (b.left < n.left || b.right > n.right) nav.scrollTo({ left: nav.scrollLeft + b.left - n.left - 8, behavior: calm ? 'auto' : 'smooth' });
+      };
+      addEventListener('scroll', follow, { passive: true });
+      addEventListener('resize', follow);
+      follow();
+      if (calm) return;
+      document.querySelector('.hero-visual video').play().catch(() => {});
+      const count = new IntersectionObserver((seen) => seen.forEach(({ isIntersecting, target }) => {
+        if (!isIntersecting) return;
+        count.unobserve(target);
+        const text = target.textContent, from = performance.now();
+        const step = (now) => {
+          const t = Math.min(1, Math.max(0, now - from) / 1800), e = 1 - (1 - t) ** 3;
+          target.textContent = t < 1 ? text.replace(/\d+/g, (n) => Math.round(1 + (n - 1) * e)) : text;
+          if (t < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }), { threshold: 0.45 });
+      document.querySelectorAll('.sasc-metric-value').forEach((el) => count.observe(el));
+    }
     (async () => {
       let word = decodeURIComponent(location.hash.slice(1));
       if (word) history.replaceState(null, '', location.pathname);
@@ -37,6 +73,7 @@
         const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(word), 'PBKDF2', false, ['deriveKey']);
         const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: bytes(l.salt), iterations: l.rounds }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
         document.getElementById('page').innerHTML = new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(l.iv) }, key, bytes(l.data)));
+        start();
       } catch {
         try { sessionStorage.removeItem('scotiabank'); } catch { /* private mode */ }
         location.replace('../../index.html?scotiabank');
