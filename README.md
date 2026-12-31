@@ -16,7 +16,7 @@ Everything is in the list at the top of `lore.js`, one line for each photo.
 - **Captions:** replace `Your caption here` with your own words, up to about 45 letters. `''` means no caption.
 - **Stickers:** `plate` is the caption's sticker and `stickers` are the two little ones. The choices are listed at the top of the file.
 - **Photos:** put the file in `images/lore`, then change `photo`, `alt` (a short description) and `shape` (width divided by height).
-- **Sound:** `LORE_VOLUME` turns the tabla up or down. `0` is silent.
+- **Sound:** `LORE_VOLUME` turns the drum and paper sounds up or down (`0` is silent). The sitar notes use `SITAR_VOLUME` in `sitar.js`.
 
 ## Add stickers to the footer rug
 
