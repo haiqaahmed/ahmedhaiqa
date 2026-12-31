@@ -1,5 +1,5 @@
 // Lore: scrolling down pans sideways along a wall while photos slap down in stop motion,
-// each one to a tabla beat, with rustling paper and cassette hiss.
+// each one to a tabla beat, with cassette hiss.
 // Click a photo: a film camera clicks, and it floats up with its stickers.
 //
 // TO WRITE YOUR CAPTIONS: change caption below. Short ones look best, up to about 45 letters.
@@ -32,7 +32,6 @@ const LORE = [
 const LORE_FPS = 12; // lower is choppier
 const LORE_VOLUME = 0.55; // 0 is silent, 1 is loud
 // How loud each layer is within that
-const LORE_PAPER = 0.5; // rustling as the photos slide past
 const LORE_CAMERA = 0.8; // the shutter when a photo is clicked, and the film winding on after
 const LORE_TAPE = 0.05; // cassette hiss; it fades out when nothing is moving
 
@@ -41,28 +40,9 @@ const loreSound = (() => {
   let ctx = null;
   let out = null;
   let noise = null;
-  let papers = [];
   let tape = null;
   let quiet = 0;
-  let lastRustle = 0;
   // Browsers only allow sound after a click, and opening Lore from the menu is one.
-  // Rustling paper is lots of tiny crackles, bunched together in waves
-  function rustleOf(seconds) {
-    const n = Math.ceil(ctx.sampleRate * seconds);
-    const b = ctx.createBuffer(1, n, ctx.sampleRate);
-    const d = b.getChannelData(0);
-    const crinkles = Math.round(seconds * 260);
-    for (let c = 0; c < crinkles; c++) {
-      const t = Math.random();
-      const swell = Math.sin(Math.PI * t) ** 1.4 * (0.45 + 0.55 * Math.abs(Math.sin(t * 9 + seconds * 20)));
-      const start = Math.floor(t * n);
-      const len = Math.floor(ctx.sampleRate * (0.0012 + Math.random() ** 3 * 0.012));
-      const level = Math.random() ** 2.2 * swell;
-      for (let i = 0; i < len && start + i < n; i++) d[start + i] += (Math.random() * 2 - 1) * level * (1 - i / len) ** 2;
-    }
-    for (let i = 0; i < n; i++) d[i] += (Math.random() * 2 - 1) * 0.03 * Math.sin((Math.PI * i) / n) ** 2;
-    return b;
-  }
   const wake = () => {
     if (ctx && ctx.state === 'running') return;
     if (ctx) ctx.close().catch(() => {});
@@ -78,7 +58,6 @@ const loreSound = (() => {
       noise = ctx.createBuffer(1, ctx.sampleRate * 0.1, ctx.sampleRate);
       const data = noise.getChannelData(0);
       for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
-      papers = [0.42, 0.55, 0.36].map(rustleOf);
       tape = null;
       ctx.resume().catch(() => {});
     } catch { ctx = null; }
@@ -175,31 +154,10 @@ const loreSound = (() => {
   const stopTape = (speed = 0.9) => { clearTimeout(quiet); fadeTape(0.0001, speed); };
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopTape(0.05); });
 
-  function rustle(level) {
-    const now = ctx.currentTime;
-    if (now - lastRustle < 0.3) return;
-    lastRustle = now;
-    const s = ctx.createBufferSource();
-    const f = ctx.createBiquadFilter();
-    const g = ctx.createGain();
-    s.buffer = papers[Math.floor(Math.random() * papers.length)];
-    s.playbackRate.value = 0.8 + Math.random() * 0.45;
-    f.type = 'bandpass';
-    f.frequency.value = 2600 + Math.random() * 1200;
-    f.Q.value = 0.5;
-    g.gain.value = level * LORE_PAPER * 2;
-    s.connect(f).connect(g).connect(out);
-    s.start(now + 0.005);
-  }
   const ready = () => ctx && ctx.state === 'running' && LORE_VOLUME > 0;
   return {
     land(i, wait) { if (ready()) strokes[KEHERWA[((i % 8) + 8) % 8]](ctx.currentTime + 0.01 + wait); },
-    // The wall is moving: tape up, paper rustling. The tape stops a few seconds after things settle.
-    moving(speed) {
-      if (!ready()) return;
-      this.roll(3500);
-      rustle(Math.min(1, 0.55 + speed * 0.12));
-    },
+    // Run the tape; it stops a few seconds after things settle
     roll(ms) {
       if (!ready() || !LORE_TAPE) return;
       if (!tape) startTape();
@@ -333,7 +291,7 @@ const loreSound = (() => {
     const before = frame;
     frame += Math.sign(gap) * Math.max(1, Math.round(Math.abs(gap) * 0.3));
     draw();
-    loreSound.moving(Math.abs(frame - before));
+    loreSound.roll(3500);
     // Each photo that has just hit the wall is the next beat; peeling one off is a soft tap.
     const hits = scraps.map((s, i) => i).filter((i) => scraps[i].frame > 0 && before < scraps[i].frame + 1 && frame >= scraps[i].frame + 1);
     hits.slice(-3).forEach((i, n) => loreSound.land(i - START, n * 0.075));
