@@ -1,5 +1,5 @@
 // One warm rubab pluck when you click the logo.
-const RUBAB_VOLUME = 0.6; // 0 is silent, 1 is loud
+const RUBAB_VOLUME = 0.45; // 0 is silent, 1 is loud
 
 (() => {
   const pluck = new Audio('sounds/rubab.mp3');
