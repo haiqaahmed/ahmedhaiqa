@@ -9,14 +9,14 @@ In this folder, run one of these, then open http://localhost:8000
     python3 -m http.server 8000
     npx serve -l 8000
 
-## Add photos to Lore
+## Lore captions and photos
 
-1. Put your photos in `images/lore`.
-2. In `lore.js`, find the matching line in the list at the top and add the file and a short description, for example:
+Everything is in the list at the top of `lore.js`, one line for each photo.
 
-       { kind: 'wide', x: 8, y: 0.52, tilt: 2, image: 'images/lore/beach.jpg', alt: 'Friends at the beach' },
-
-Lines without an `image` show a coloured placeholder.
+- **Captions:** replace `Your caption here` with your own words, up to about 45 letters. `''` means no caption.
+- **Stickers:** `plate` is the caption's sticker and `stickers` are the two little ones. The choices are listed at the top of the file.
+- **Photos:** put the file in `images/lore`, then change `photo`, `alt` (a short description) and `shape` (width divided by height).
+- **Sound:** `LORE_VOLUME` turns the tabla up or down. `0` is silent.
 
 ## Add stickers to the footer rug
 
