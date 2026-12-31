@@ -1,5 +1,5 @@
 // Lore: scrolling down pans sideways along a wall while photos slap down in stop motion,
-// each one to a tabla beat. Click a photo and it floats up with its stickers.
+// each one plucking the next sitar note over a soft drum. Click a photo and it floats up with its stickers.
 //
 // TO WRITE YOUR CAPTIONS: change caption below. Short ones look best, up to about 45 letters.
 // Leave it as '' for no caption sticker.
@@ -84,20 +84,20 @@ const loreSound = (() => {
     s.start(at, Math.random() * 0.03);
     s.stop(at + fade + 0.01);
   }
-  // The strokes a tabla player calls out: na and tin on the small drum, ge on the big one, dha is both
-  const strokes = {
-    na(at) { [[1, 0.3, 0.26], [2.01, 0.3, 0.3], [3.02, 0.16, 0.2], [4.05, 0.06, 0.12]].forEach(([m, l, f]) => tone(311 * m * 1.03, 311 * m, l, f, at, 0.02)); slap(2600, 0.5, 0.03, at); },
-    tin(at) { [[1, 0.42, 0.55], [2.01, 0.16, 0.4], [3.02, 0.05, 0.2]].forEach(([m, l, f]) => tone(311 * m * 1.05, 311 * m, l, f, at, 0.03)); slap(1500, 0.22, 0.03, at); },
-    ge(at) { tone(82, 124, 0.85, 0.5, at, 0.16); tone(164, 240, 0.16, 0.24, at, 0.14); slap(420, 0.5, 0.045, at); },
-    ke(at) { slap(700, 0.75, 0.05, at); slap(1900, 0.25, 0.03, at); },
-    dha(at) { strokes.na(at); strokes.ge(at); },
-    dhin(at) { strokes.tin(at); strokes.ge(at); },
-  };
-  const KEHERWA = ['dha', 'ge', 'na', 'tin', 'na', 'ke', 'dhin', 'na']; // a folk beat of eight
+  // A photo slapping onto paper, and two warm drum strokes: ge is the deep one, tin rings a little
+  const paper = (at) => { slap(3200, 0.34, 0.035, at); slap(900, 0.42, 0.06, at + 0.006); };
+  const ge = (at) => { tone(78, 112, 0.6, 0.5, at, 0.16); tone(156, 220, 0.09, 0.22, at, 0.14); };
+  const tin = (at) => { tone(204, 196, 0.24, 0.42, at, 0.03); tone(394, 392, 0.07, 0.26, at, 0.02); };
   const ready = () => ctx && ctx.state === 'running' && LORE_VOLUME > 0;
   return {
-    land(i, wait) { if (ready()) strokes[KEHERWA[((i % 8) + 8) % 8]](ctx.currentTime + 0.01 + wait); },
-    tap() { if (ready()) strokes.ke(ctx.currentTime + 0.01); },
+    land(i, wait) {
+      if (!ready()) return;
+      const at = ctx.currentTime + 0.01 + wait;
+      paper(at);
+      (i % 3 ? tin : ge)(at);
+      setTimeout(() => playSitar(i), wait * 1000 + 30); // from sitar.js: nine rising notes
+    },
+    tap() { if (ready()) paper(ctx.currentTime + 0.01); },
     // Glass bangles
     jingle() {
       if (!ready()) return;
@@ -219,9 +219,9 @@ const loreSound = (() => {
     const before = frame;
     frame += Math.sign(gap) * Math.max(1, Math.round(Math.abs(gap) * 0.3));
     draw();
-    // Each photo that has just hit the wall is the next beat; peeling one off is a soft tap.
+    // Each photo that has just hit the wall plays the next note; peeling one off is a rustle.
     const hits = scraps.map((s, i) => i).filter((i) => scraps[i].frame > 0 && before < scraps[i].frame + 1 && frame >= scraps[i].frame + 1);
-    hits.slice(-3).forEach((i, n) => loreSound.land(i - START, n * 0.075));
+    hits.slice(-3).forEach((i, n) => loreSound.land(i - START, n * 0.11));
     if (scraps.some((s) => s.frame > 0 && before >= s.frame && frame < s.frame)) loreSound.tap();
     setTimeout(play, 1000 / LORE_FPS);
   }
