@@ -1,0 +1,5 @@
+/* Only what this site adds around the case study. */
+body { margin: 0; background: #fff; }
+.pond-cs .pond-back { margin-bottom: 32px; color: #77716c; font-size: 15px; text-decoration: none; }
+.pond-cs .pond-back:hover { color: var(--deep); text-decoration: underline; }
+@media (max-width: 900px) { .pond-cs .pond-back { margin-bottom: 12px; } }

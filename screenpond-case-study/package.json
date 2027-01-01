@@ -1,0 +1,18 @@
+{
+  "name": "screenpond-case-study",
+  "private": true,
+  "description": "Builds ../work/screenpond/case.js and case.css. Only needed after editing the files in this folder: npm install && npm run build",
+  "scripts": {
+    "build": "esbuild main.tsx --bundle --minify --target=safari16 --jsx=automatic --define:process.env.NODE_ENV='\"production\"' --external:media/* --loader:.woff2=file --asset-names=fonts/[name] --legal-comments=eof --outfile=../work/screenpond/case.js"
+  },
+  "dependencies": {
+    "@fontsource/cormorant-garamond": "^6.0.2",
+    "@fontsource/ibm-plex-mono": "^6.0.2",
+    "@fontsource/instrument-sans": "^6.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

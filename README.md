@@ -26,6 +26,8 @@ Put the picture in `images/stickers` and add a line to the list in `banner.js`. 
 
 The page is `work/sasc-waterloo`. Its source is in `case-study`; after editing it, run `npm install && npm run build` there.
 
+The Screenpond page is `work/screenpond`, and its videos and images are in `work/screenpond/media`. Its source is in `screenpond-case-study` (the words are in `src/screenpond/sections`, one file per section); after editing it, run `npm install && npm run build` there.
+
 ## The locked Scotiabank page
 
 Write the page in `private/scotiabank.html`, then run `node lock.mjs "the password"`. Only the scrambled copy in `work/scotiabank` is uploaded. `node lock.mjs --open "the password"` gets the original back.

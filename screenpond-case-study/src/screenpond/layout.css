@@ -1,0 +1,63 @@
+/*
+ * The page frame around the case study: a section menu on the left and
+ * the story on the right. Everything is scoped under .pond-cs so it can't
+ * affect the rest of your site.
+ *
+ * --pond-sticky-top: how far below the top of the window the menu sticks.
+ * Raise it if your site has a fixed header (for example 96px).
+ */
+.pond-cs {
+  --pond-sticky-top: 56px;
+  padding-bottom: 80px;
+}
+
+.pond-cs .case-study-hero-layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  column-gap: 56px;
+  align-items: start;
+  max-width: 1540px;
+  margin: 0 auto;
+  padding: 64px 64px 0;
+}
+
+.pond-cs .case-study-rail {
+  min-width: 0;
+  align-self: stretch;
+}
+
+.pond-cs .case-study-rail__sticky {
+  position: sticky;
+  top: var(--pond-sticky-top);
+  width: 100%;
+  height: fit-content;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.pond-cs .case-study-main {
+  width: 100%;
+  min-width: 0;
+}
+
+/* The menu already has its own top gap in ScreenPond.css; none needed here. */
+.pond-cs .case-study-rail__sticky > .pond-side:first-child {
+  margin-top: 0;
+}
+
+@media (max-width: 1200px) {
+  .pond-cs .case-study-hero-layout {
+    column-gap: 48px;
+    padding-inline: 48px;
+  }
+}
+
+/* Phones and tablets: the menu becomes a sticky row of links (see ScreenPond.css). */
+@media (max-width: 900px) {
+  .pond-cs .case-study-hero-layout {
+    grid-template-columns: 1fr;
+    column-gap: 0;
+    padding: 24px 20px 0;
+  }
+}
