@@ -94,19 +94,21 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
 }
 .name button:focus-visible { outline: 2px solid var(--accent); outline-offset: 8px; }
 .name svg { display: block; width: 100%; height: 100%; fill: var(--accent); }
-/* The Urdu name, printed over the letters like a second layer of ink */
-.name img {
+/* The Urdu name, printed over the letters like a second layer of ink.
+   The colours are in name.js. */
+.name span {
   position: absolute;
   left: -6.5%;
   top: -6.3%;
   width: 114.8%;
-  height: auto;
+  aspect-ratio: 1440 / 748;
   opacity: 0;
-  mix-blend-mode: multiply;
   pointer-events: none;
 }
-.name .over svg { fill: #FF5FA8; }
-.name .over img { opacity: 1; }
+.name .urdu-ink { background: var(--urdu); -webkit-mask: url(images/haiqa-urdu.webp) 0 0 / 100% 100%; mask: url(images/haiqa-urdu.webp) 0 0 / 100% 100%; }
+.name .cross-ink { background: var(--cross); -webkit-mask: url(images/haiqa-cross.webp) 0 0 / 100% 100%; mask: url(images/haiqa-cross.webp) 0 0 / 100% 100%; }
+.name .over svg { fill: var(--haiqa); }
+.name .over span { opacity: 1; }
 
 .intro { padding: 28px 40px 80px 0; font-size: 1.0625rem; }
 .intro p { margin: 0; }
