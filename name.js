@@ -1,35 +1,13 @@
-// Hovering over HAIQA, or clicking it, swaps it for the Urdu calligraphy.
-// The colours then change one after another.
+// Hovering over HAIQA prints the Urdu name over it in see-through ink.
+// On a phone, tapping turns it on and off.
 (() => {
   const button = document.querySelector('.name button');
-  const colours = [...button.querySelectorAll('img')];
-  const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const SPEED = 900; // milliseconds each colour stays
-
   let hovering = false;
-  let pinned = false; // a click keeps it going until the next click
-  let timer = 0;
-  let index = -1;
-
-  function next() {
-    index = (index + 1) % colours.length;
-    colours.forEach((img, i) => img.classList.toggle('show', i === index));
-  }
+  let pinned = false; // a click keeps it on until the next click
 
   function update() {
-    const play = hovering || pinned;
     button.setAttribute('aria-pressed', String(pinned));
-    if (play && !timer) {
-      button.classList.add('playing');
-      next();
-      timer = setInterval(next, calm.matches ? 1800 : SPEED);
-    } else if (!play && timer) {
-      clearInterval(timer);
-      timer = 0;
-      index = -1;
-      colours.forEach((img) => img.classList.remove('show'));
-      button.classList.remove('playing');
-    }
+    button.classList.toggle('over', hovering || pinned);
   }
 
   button.addEventListener('pointerenter', (e) => {
