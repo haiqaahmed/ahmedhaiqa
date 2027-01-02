@@ -62,3 +62,5 @@
 .mb-light { position: absolute; inset: 0; pointer-events: none; background: #fff; clip-path: circle(0 at var(--x, 50%) var(--y, 50%)); }
 .mb-light.is-on { clip-path: circle(150vmax at var(--x) var(--y)); transition: clip-path .4s cubic-bezier(.6,0,.6,1); }
 .mb-dot { position: absolute; left: 400px; top: 400px; width: 1px; height: 1px; }
+/* The stickers on the home page rest while the matchbox is open, so it stays quick */
+body:has(.matchbox[open]) .rug-stickers { display: none; }
