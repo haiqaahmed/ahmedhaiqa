@@ -35,6 +35,9 @@
     @media (max-width: 760px) { .al-pair { grid-template-columns: 1fr; } }
     /* Reduced motion: each drawing rests where the alerts land */
     @media (prefers-reduced-motion: reduce) { .al-bit { animation: none; transform: translate(var(--x), var(--y)); } }
+    /* Empty frames, waiting for the real screens */
+    .al-shell { display: grid; place-items: center; box-sizing: border-box; aspect-ratio: 16 / 10; margin: 30px 0; padding: 20px; border: 1.5px dashed #b9b3ac; border-radius: 14px; background: var(--panel); color: #6f6963; font-family: var(--ui); font-size: 15px; text-align: center; }
+    .al-shell:last-child { margin-bottom: 0; }
     .pond-cs #learned { min-height: 72vh; } /* room for the last parts to reach the top */
     .pond-cs .pond-facts strong { white-space: nowrap; }
   </style>
