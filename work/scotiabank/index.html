@@ -23,13 +23,11 @@
     .al-clip { position: relative; margin: 30px 0; }
     .al-clip:last-child { margin-bottom: 0; }
     .al-pair .al-clip { margin: 0; }
-    .al-clip video { display: block; width: 100%; height: auto; border: 1px solid #0000001a; border-radius: 12px; background: #edecf0; box-sizing: border-box; }
+    .al-pair.al-stack { grid-template-columns: 1fr; gap: 40px; }
+    .pond-cs .al-before { display: block; width: 100%; height: auto; margin: 0; border: 1px solid #0000001a; border-radius: 12px; box-sizing: border-box; }
+    .al-clip video { display: block; pointer-events: none; width: 100%; height: auto; border: 1px solid #0000001a; border-radius: 12px; background: #edecf0; box-sizing: border-box; }
     .al-opening { margin: 0 0 42px; }
     .al-opening video { border: 0; border-radius: 18px; }
-    .al-clip button { position: absolute; right: 12px; bottom: 12px; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: #262322b8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath d='M13 12h3.500v12H13zM19.500 12H23v12h-3.500z' fill='%23fff'/%3E%3C/svg%3E") center / 100%; opacity: 0; transition: opacity .15s; cursor: pointer; }
-    .al-clip button.is-off { opacity: 1; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath d='M14.500 11.500v13l10-6.500z' fill='%23fff'/%3E%3C/svg%3E"); }
-    .al-clip:hover button, .al-clip button:focus-visible { opacity: 1; }
-    .al-clip button:focus-visible { outline: 3px solid #fff; box-shadow: 0 0 0 6px #262322; }
     /* Photo board at the end: a steel fridge door */
     @font-face { font-family: Gaegu; font-weight: 700; font-display: swap; src: url("fonts/gaegu-latin-700-normal.woff2") format("woff2"); }
     .al-fridge { position: relative; aspect-ratio: 736 / 800; margin-top: 44px; border-radius: 16px; background: url("steel.webp") 50% / 100% 100% #b3b6b8; box-shadow: inset 0 0 0 1px #00000024, inset 1px 2px 2px #ffffff8c, inset -2px -3px 5px #0000003d, 0 18px 36px -22px #00000085; }
@@ -117,17 +115,11 @@
       }), { threshold: 0.45 });
       count.observe(document.querySelector('.pond-facts'));
     }
-    // Recordings are fetched and unscrambled just before you reach them, and play while you can see them
+    // Recordings are fetched and unscrambled just before you reach them, and always play while you can see them
     function clips(key) {
-      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
       document.querySelectorAll('[data-clip]').forEach((video) => {
-        const button = video.nextElementSibling;
-        let off = calm, seen = false;
-        const go = () => {
-          button?.classList.toggle('is-off', off);
-          button?.setAttribute('aria-label', off ? 'Play video' : 'Pause video');
-          if (!off && seen && video.src) video.play().catch(() => {}); else video.pause();
-        };
+        let seen = false;
+        const go = () => { if (seen && video.src) video.play().catch(() => {}); else video.pause(); };
         const near = new IntersectionObserver(async ([e]) => {
           if (!e.isIntersecting) return;
           near.disconnect();
@@ -136,13 +128,11 @@
             const clip = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, key, b.slice(12));
             video.src = URL.createObjectURL(new Blob([clip], { type: 'video/mp4' }));
             go();
-          } catch { if (button) button.hidden = true; /* the still picture stays */ }
+          } catch { /* the still picture stays */ }
         }, { rootMargin: '900px 0px' });
         near.observe(video);
-        new IntersectionObserver(([e]) => { seen = e.isIntersecting; go(); }, { threshold: 0.35 }).observe(video);
-        // The opening video has the browser's own controls: if you pause it, it stays paused
-        if (button) button.addEventListener('click', () => { off = !off; go(); });
-        else ['play', 'pause'].forEach((what) => video.addEventListener(what, () => { if (seen) off = video.paused; }));
+        new IntersectionObserver(([e]) => { seen = e.isIntersecting; go(); }, { threshold: 0.2 }).observe(video);
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) go(); });
       });
     }
     (async () => {
