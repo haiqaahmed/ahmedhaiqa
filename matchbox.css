@@ -1,7 +1,7 @@
 /* The matchbox in front of the Scotiabank project. The box is 240 x 390 x 84. */
 .matchbox { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: #fff; color: #4a4a4a; }
 .matchbox::backdrop { background: #fff; }
-.matchbox[open] { animation: mb-in .35s ease; }
+.matchbox[open] { animation: mb-in .2s ease; }
 @keyframes mb-in { from { opacity: 0; } }
 .matchbox b, .matchbox i { display: block; font-style: normal; }
 .mb-view { position: absolute; inset: 0 0 auto; height: var(--h, 100%); perspective: 1300px; perspective-origin: 50% 42%; }
@@ -40,8 +40,8 @@
 .mb-match > i::before, .mb-match > i::after { content: ""; position: absolute; inset: 0; background: url("images/match/match.webp") center / 100% 100%; }
 .mb-match > i::after { background-image: url("images/match/match-burnt.webp"); opacity: 0; }
 /* It blackens as it burns */
-.is-lit > i::before { opacity: 0; transition: opacity .9s .9s; }
-.is-lit > i::after { opacity: 1; transition: opacity 1.1s .25s; }
+.is-lit > i::before { opacity: 0; transition: opacity .4s .3s; }
+.is-lit > i::after { opacity: 1; transition: opacity .5s .1s; }
 
 .mb-flame { position: absolute; left: 310px; top: 174px; width: 180px; height: 260px; transform-origin: 50% 226px; rotate: 19deg; opacity: 0; }
 .is-lit .mb-flame { opacity: 1; }
@@ -60,5 +60,5 @@
 .matchbox form p { min-height: 1.6em; margin: 8px 0 0; font-size: .875rem; color: #4a4a4a; }
 .mb-close { position: absolute; top: 20px; right: 24px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: inherit; font: 400 30px/1 Georgia, serif; cursor: pointer; }
 .mb-light { position: absolute; inset: 0; pointer-events: none; background: #fff; clip-path: circle(0 at var(--x, 50%) var(--y, 50%)); }
-.mb-light.is-on { clip-path: circle(150vmax at var(--x) var(--y)); transition: clip-path .75s cubic-bezier(.6,0,.6,1); }
+.mb-light.is-on { clip-path: circle(150vmax at var(--x) var(--y)); transition: clip-path .4s cubic-bezier(.6,0,.6,1); }
 .mb-dot { position: absolute; left: 400px; top: 400px; width: 1px; height: 1px; }
