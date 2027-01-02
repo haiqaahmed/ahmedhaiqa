@@ -25,16 +25,30 @@
     .al-card b { color: var(--ink); font-size: 15px; font-weight: 500; }
     .al-card small, .al-balance small { color: #6f6963; font-size: 13px; }
     .al-card em { position: absolute; right: -14px; top: -13px; padding: 4px 11px; border-radius: 99px; background: #c51632; color: #fff; font-size: 13px; font-style: normal; font-weight: 600; line-height: 1.4; }
-    .al-same .al-card { animation: al-in-1 8s infinite both; }
-    .al-same .al-card:nth-child(2) { animation-name: al-in-2; }
-    .al-same .al-card:nth-child(3) { animation-name: al-in-3; }
-    .al-same .al-card:nth-child(4) { animation-name: al-in-4; }
-    .al-same em { animation: al-tag 8s infinite both; }
-    @keyframes al-in-1 { 0%, 3% { opacity: 0; transform: translateY(-16px); } 7%, 52% { opacity: 1; transform: none; } 57%, 94% { opacity: .38; transform: none; } 98%, 100% { opacity: 0; transform: none; } }
-    @keyframes al-in-2 { 0%, 13% { opacity: 0; transform: translateY(-16px); } 17%, 52% { opacity: 1; transform: none; } 57%, 94% { opacity: .38; transform: none; } 98%, 100% { opacity: 0; transform: none; } }
-    @keyframes al-in-3 { 0%, 23% { opacity: 0; transform: translateY(-16px); border-color: var(--line); } 27%, 52% { opacity: 1; transform: none; border-color: var(--line); } 57%, 94% { opacity: 1; transform: scale(1.04); border-color: #c51632; } 98%, 100% { opacity: 0; transform: scale(1.04); border-color: #c51632; } }
-    @keyframes al-in-4 { 0%, 33% { opacity: 0; transform: translateY(-16px); } 37%, 52% { opacity: 1; transform: none; } 57%, 94% { opacity: .38; transform: none; } 98%, 100% { opacity: 0; transform: none; } }
-    @keyframes al-tag { 0%, 56% { opacity: 0; transform: scale(.4); } 61% { opacity: 1; transform: scale(1.12); } 64%, 100% { opacity: 1; transform: none; } }
+    .al-ways svg { display: block; overflow: visible; font-family: var(--ui); }
+    .al-ways path { fill: none; stroke: #cbc6c0; stroke-width: 1.5; }
+    .al-ways .al-gap { stroke-dasharray: 4 6; }
+    .al-ways text { fill: var(--ink); font-size: 15px; font-weight: 500; text-anchor: middle; }
+    .al-from rect { fill: #262322; }
+    .al-ways .al-from text { fill: #fff; }
+    .al-door rect { fill: #fff; stroke: var(--line); stroke-width: 1.5; }
+    .al-t3 rect { fill: none; stroke: #b9b3ac; stroke-dasharray: 4 5; }
+    .al-ways .al-t3 text { fill: #6f6963; }
+    .al-none rect { fill: #c51632; }
+    .al-ways .al-none text { fill: #fff; font-size: 13px; font-weight: 600; }
+    .al-none { transform-box: fill-box; transform-origin: 50% 50%; animation: al-tag 8s infinite both; }
+    .al-dot { fill: #c51632; }
+    .al-d1 { animation: al-go-1 8s infinite both; }
+    .al-d2 { animation: al-go-2 8s infinite both; }
+    .al-d3 { animation: al-go-3 8s infinite both; }
+    .al-t1 rect { animation: al-got-1 8s infinite both; }
+    .al-t2 rect { animation: al-got-2 8s infinite both; }
+    @keyframes al-go-1 { 0%, 5% { opacity: 1; transform: none; } 15% { opacity: 1; transform: translate(-92px, 116px); } 16%, 100% { opacity: 0; transform: translate(-92px, 116px); } }
+    @keyframes al-go-2 { 0%, 22% { opacity: 1; transform: none; } 32% { opacity: 1; transform: translate(0, 116px); } 33%, 100% { opacity: 0; transform: translate(0, 116px); } }
+    @keyframes al-go-3 { 0%, 41% { opacity: 1; transform: none; } 50% { opacity: 1; transform: translate(52px, 65.6px); } 56%, 100% { opacity: 0; transform: translate(52px, 65.6px); } }
+    @keyframes al-got-1 { 0%, 14% { stroke: var(--line); fill: #fff; } 17%, 93% { stroke: #c51632; fill: #fff; } 98%, 100% { stroke: var(--line); fill: #fff; } }
+    @keyframes al-got-2 { 0%, 31% { stroke: var(--line); fill: #fff; } 34%, 93% { stroke: #c51632; fill: #fff; } 98%, 100% { stroke: var(--line); fill: #fff; } }
+    @keyframes al-tag { 0%, 54% { opacity: 0; transform: scale(.4); } 59% { opacity: 1; transform: scale(1.12); } 62%, 93% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; transform: none; } }
     @keyframes al-tag-2 { 0%, 67% { opacity: 0; transform: scale(.4); } 72% { opacity: 1; transform: scale(1.12); } 75%, 100% { opacity: 1; transform: none; } }
     .al-balance { display: flex; align-items: baseline; justify-content: space-between; padding: 0 4px 12px; }
     .al-balance span { display: grid; justify-items: end; }
@@ -56,8 +70,8 @@
     /* Reduced motion: each drawing rests on its last moment */
     @media (prefers-reduced-motion: reduce) {
       .al-stage *, .al-stage *::after { animation: none !important; }
-      .al-same .al-card:not(.al-urgent) { opacity: .38; }
-      .al-same .al-urgent { border-color: #c51632; }
+      .al-dot { display: none; }
+      .al-t1 rect, .al-t2 rect { stroke: #c51632; }
       .al-balance b:first-child { opacity: 0; }
       .al-late .al-ask i { background: #262322; }
       .al-late .al-ask i::after { transform: translateX(16px); }
