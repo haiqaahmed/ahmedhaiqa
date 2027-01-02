@@ -274,8 +274,12 @@ main { min-height: 100vh; margin-left: var(--nav-width); }
 }
 .rug-stickers { position: absolute; z-index: 1; inset: 0; }
 /* On the home page it lies under the intro */
-.rug-spot .rug { margin: 36px 0 56px; aspect-ratio: 1.513; }
-.rug-spot .rug::before { background-image: url("images/rug-home.webp"); }
+.about { display: flex; flex-direction: column; }
+/* It grows to end level with the last project, whose text stops 56px above the end of the row */
+.rug-spot { flex: 1 0 auto; display: grid; padding: 36px 0 60px; container-type: inline-size; }
+.rug-spot .rug { aspect-ratio: auto; min-height: 66cqw; container-type: size; }
+.rug-spot .rug::before { background-image: url("images/rug-square.webp"); }
+@container (aspect-ratio > 1.27) { .rug-spot .rug::before { background-image: url("images/rug-home.webp"); } }
 /* Under the rug: the name in the middle, icons ending at the rug's right edge */
 .footer-line { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin-top: 28px; padding: 0 2px; }
 .footer-line p { grid-column: 2; margin: 0; color: #949494; }
