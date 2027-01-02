@@ -102,7 +102,7 @@
   let moves = [], ready = false, busy = false, run = 0;
 
   const play = () => {
-    const time = 5400, all = { duration: time, fill: 'both' };
+    const time = 1500, all = { duration: time, fill: 'both' };
     const soft = 'cubic-bezier(.45,.05,.25,1)', land = 'cubic-bezier(.16,.8,.3,1)';
     moves = [
       body.animate([
@@ -126,18 +126,20 @@
         { offset: 0.71, opacity: 1, easing: 'ease-out', transform: hold(-14, -290, 100, -10, 0.95), ...tuck(350) },
         { offset: 0.8, opacity: 1, easing: soft, transform: hold(-60, -200, 260, -52, 0.8), ...tuck(400) },
         { offset: 0.96, opacity: 1, transform: along(0), ...tuck(400) }, { offset: 1, opacity: 1, transform: along(0), ...tuck(400) }], all),
-      form.animate([{ offset: 0, opacity: 0, translate: '0 14px' }, { offset: 0.88, opacity: 0, translate: '0 14px' }, { offset: 1, opacity: 1, translate: '0 0' }], all),
+      // Step back while the box opens, so it never covers the password field
+      ...[...box.querySelectorAll('.mb-view')].map((view) => view.animate([
+        { offset: 0, transform: 'none' }, { offset: 0.33, easing: soft, transform: 'none' }, { offset: 0.5, transform: 'translateY(-24px) scale(.68)' },
+        { offset: 0.76, easing: soft, transform: 'translateY(-24px) scale(.68)' }, { offset: 0.94, transform: 'none' }, { offset: 1, transform: 'none' }], { duration: time })),
+      form.animate([{ offset: 0, opacity: 0, translate: '0 14px' }, { offset: 0.2, opacity: 1, translate: '0 0' }, { offset: 1, opacity: 1, translate: '0 0' }], all),
     ];
     if (calm) skip();
     const mine = ++run;
     Promise.all(moves.map((m) => m.finished)).then(() => {
       if (mine !== run) return;
-      match.style.transform = along(0);
+      match.style.transform = along(reach());
       match.style.opacity = 1;
       moves[2].cancel();
       ready = true;
-      form.inert = false;
-      input.focus({ preventScroll: true });
     }).catch(() => {});
   };
   const skip = () => { if (!ready) moves.forEach((m) => m.finish()); };
@@ -153,8 +155,8 @@
     try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch { /* no sound */ }
     loadLocked().catch(() => {});
     ready = busy = false;
-    form.inert = true;
     form.reset();
+    typed = 0;
     status.textContent = '';
     match.className = 'mb-match';
     match.style.cssText = '';
@@ -164,6 +166,7 @@
     fit();
     box.showModal();
     play();
+    input.focus({ preventScroll: true }); // ready to type straight away
   };
   const close = () => { run++; putOut(); moves.forEach((m) => m.cancel()); if (box.open) box.close(); link.focus({ preventScroll: true }); };
   const go = (word) => { location.href = store.set(word) ? page : `${page}#${encodeURIComponent(word)}`; };
@@ -184,11 +187,13 @@
   };
 
   let typed = 0;
+  const reach = () => Math.min(0.86, input.value.length / 12);
   input.addEventListener('input', () => {
     if (busy) return;
     const n = input.value.length;
     status.textContent = '';
-    place(Math.min(0.86, n / 12), 170);
+    skip(); // typing ends the opening
+    place(reach(), 170);
     if (n > typed) { scratch(); setTimeout(() => puff('spark', 3), 60); }
     typed = n;
   });
@@ -207,35 +212,35 @@
     if (right) {
       input.blur();
       choop();
-      place(1, 190);
-      await wait(150);
+      place(1, 130);
+      await wait(100);
       puff('spark', 34);
       putOut = startFlame($('.mb-flame canvas'));
       match.classList.add('is-lit');
       form.classList.add('is-done');
-      await wait(260);
-      match.style.transition = 'transform 900ms cubic-bezier(.3,0,.2,1)';
+      await wait(100);
+      match.style.transition = 'transform 450ms cubic-bezier(.3,0,.2,1)';
       match.style.transform = hold(40, -30, 300, -14, 0.8);
-      await wait(calm ? 300 : 1250);
+      await wait(calm ? 100 : 450);
       if (mine !== run) return;
       const [x, y] = head();
       light.style.setProperty('--x', `${x}px`);
       light.style.setProperty('--y', `${y}px`);
       light.classList.add('is-on');
-      await wait(calm ? 100 : 750);
+      await wait(calm ? 100 : 400);
       if (mine === run) go(word);
     } else {
       noise(0.2, 3000, 4400, 0.2);
-      place(1, 200);
-      await wait(200);
+      place(1, 150);
+      await wait(150);
       puff('smoke', 14);
-      await wait(520);
+      await wait(250);
       if (mine !== run) return;
       input.value = '';
       typed = 0;
-      place(0, 520);
+      place(0, 250);
       status.textContent = 'It didn’t light. Try again.';
-      await wait(520);
+      await wait(250);
       busy = false;
       input.focus({ preventScroll: true });
     }
