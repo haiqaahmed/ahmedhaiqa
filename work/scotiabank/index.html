@@ -38,28 +38,38 @@
     /* Empty frames, waiting for the real screens */
     .al-shell { display: grid; place-items: center; box-sizing: border-box; aspect-ratio: 16 / 10; margin: 30px 0; padding: 20px; border: 1.5px dashed #b9b3ac; border-radius: 14px; background: var(--panel); color: #6f6963; font-family: var(--ui); font-size: 15px; text-align: center; }
     .al-shell:last-child { margin-bottom: 0; }
-    /* Photo board at the end */
-    .pond-cs .pond-mood { --lace: none; aspect-ratio: 736 / 598; margin-top: 44px; }
-    .pond-cs .pond-mood-pin { --pin: #c51632; rotate: var(--turn); }
-    .pond-cs .pond-mood-pin img { width: 100%; }
-    .pond-cs .pond-mood-pin figcaption { font-size: 12px; line-height: 1.3; }
-    .pond-cs .pond-mood-pin:is(:hover, :focus, :focus-visible) { scale: 1.6; }
-    .al-pin-whiteboard { --turn: -2.4deg; left: 4%; top: 5%; width: 22%; transform-origin: 0 0; }
-    .al-pin-wall { --turn: 1.6deg; left: 31%; top: 8%; width: 35%; transform-origin: 50% 0; }
-    .al-pin-snacks { --turn: 2.6deg; left: 72%; top: 4%; width: 23%; transform-origin: 100% 0; }
-    .al-pin-skyline { --turn: 2deg; left: 3.5%; top: 56%; width: 35%; transform-origin: 0 100%; }
-    .al-pin-booth { --turn: -3deg; left: 43.5%; top: 50%; width: 22%; transform-origin: 50% 100%; }
-    .al-pin-night { --turn: -1.5deg; left: 69%; top: 58%; width: 28%; transform-origin: 100% 100%; }
+    /* Photo board at the end: a steel fridge door */
+    @font-face { font-family: Gaegu; font-weight: 700; font-display: swap; src: url("fonts/gaegu-latin-700-normal.woff2") format("woff2"); }
+    .al-fridge { position: relative; aspect-ratio: 736 / 800; margin-top: 44px; border-radius: 16px; background: url("steel.webp") 50% / 100% 100% #b3b6b8; box-shadow: inset 0 0 0 1px #0000002e, inset 0 2px 1px #ffffffb0, inset 0 -3px 6px #00000038, 0 16px 34px -20px #00000080; }
+    .pond-cs .al-engraving { position: absolute; left: 50%; top: 1.5%; width: 62%; height: auto; margin: 0; translate: -50% 0; }
+    .al-photo { position: absolute; z-index: 1; margin: 0; rotate: var(--turn); cursor: pointer; transition: scale .18s ease; }
+    .al-photo:is(:hover, :focus, :focus-visible) { z-index: 5; scale: 1.5; outline: none; }
+    .al-photo:focus-visible > img:first-child { outline: 3px solid #262322; outline-offset: 3px; }
+    .pond-cs .al-photo > img:first-child { display: block; width: 100%; height: auto; margin: 0; border-radius: 2px; box-shadow: 0 1px 2px #0000004d, 2px 7px 12px -3px #00000073; }
+    .pond-cs .al-magnet { position: absolute; left: calc(50% - 27px); top: -27px; width: 54px; height: 54px; margin: 0; filter: drop-shadow(1px 4px 3px #00000066); }
+    .al-photo figcaption { position: absolute; box-sizing: border-box; right: -12px; bottom: -48px; width: 112px; min-height: 66px; padding: 9px 9px 8px; display: grid; place-items: center; background: linear-gradient(175deg, #0000000f, transparent 22%) var(--note); color: #33302c; font: 700 15px/1.05 Gaegu, cursive; text-align: center; text-wrap: balance; rotate: var(--tilt); box-shadow: 0 1px 1px #0000002b, 2px 8px 9px -5px #00000080; }
+    .al-on-whiteboard { --turn: -3deg; --tilt: 6deg; --note: #ffec85; left: 5%; top: 28%; width: 21%; }
+    .al-on-wall { --turn: 1.6deg; --tilt: -5deg; --note: #ffc6d9; left: 32.5%; top: 30.5%; width: 34%; }
+    .al-on-snacks { --turn: 3deg; --tilt: -6deg; --note: #bfe3f7; left: 73%; top: 27%; width: 21%; }
+    .al-on-skyline { --turn: 2deg; --tilt: -4deg; --note: #cfe8a9; left: 4.5%; top: 67%; width: 32%; }
+    .al-on-booth { --turn: -3.5deg; --tilt: 7deg; --note: #ffec85; left: 42.5%; top: 63%; width: 21%; }
+    .al-on-night { --turn: -2deg; --tilt: 5deg; --note: #ffc6d9; left: 68%; top: 68%; width: 28%; }
+    .al-on-whiteboard, .al-on-skyline { transform-origin: 0 50%; }
+    .al-on-snacks, .al-on-night { transform-origin: 100% 50%; }
     @media (max-width: 760px) {
-      .pond-cs .pond-mood { aspect-ratio: 342 / 712; }
-      .pond-cs .pond-mood-pin figcaption { font-size: 11px; line-height: 1.3; }
-      .al-pin-whiteboard { left: 5%; top: 3%; width: 41%; }
-      .al-pin-wall { left: 51%; top: 5%; width: 45%; }
-      .al-pin-skyline { left: 3%; top: 39%; width: 45%; }
-      .al-pin-booth { left: 54%; top: 31%; width: 41%; }
-      .al-pin-snacks { left: 5%; top: 63%; width: 41%; transform-origin: 0 100%; }
-      .al-pin-night { left: 51%; top: 69%; width: 45%; }
+      .al-fridge { aspect-ratio: 342 / 890; }
+      .pond-cs .al-engraving { width: 86%; top: 1.5%; }
+      .pond-cs .al-magnet { left: calc(50% - 22px); top: -22px; width: 44px; height: 44px; }
+      .al-photo figcaption { right: -4px; bottom: -54px; width: 104px; min-height: 60px; }
+      .al-photo { transform-origin: 0 50%; }
+      .al-on-whiteboard { left: 6%; top: 21%; width: 38%; }
+      .al-on-wall { left: 51%; top: 23%; width: 44%; transform-origin: 100% 50%; }
+      .al-on-booth { left: 55%; top: 46%; width: 38%; transform-origin: 100% 50%; }
+      .al-on-skyline { left: 5%; top: 50.5%; width: 43%; }
+      .al-on-snacks { left: 6%; top: 71.5%; width: 38%; transform-origin: 0 50%; }
+      .al-on-night { left: 51%; top: 77%; width: 44%; transform-origin: 100% 50%; }
     }
+    @media (prefers-reduced-motion: reduce) { .al-photo { transition: none; } }
     .pond-cs #learned { min-height: 72vh; } /* room for the last parts to reach the top */
     .pond-cs .pond-facts strong { white-space: nowrap; }
   </style>
