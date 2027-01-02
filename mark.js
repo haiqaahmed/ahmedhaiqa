@@ -1,10 +1,11 @@
-// "Leave your mark": type a name, see it in Urdu, trace it with a reed pen, hang it in the gallery.
+// "Leave your mark": a wall of names that carries on in every direction. The button in the middle
+// opens a card where you type a name, see it in Urdu, trace it with a reed pen, and hang it on the wall.
 // The ink only shows inside the letters, so any tracing comes out neat.
 (() => {
   const root = document.getElementById('mark');
   const $ = (s) => root.querySelector(s);
   const form = $('form'), field = $('#mark-name'), studio = $('.studio'), sheet = $('.sheet');
-  const guide = $('.guide'), ink = $('.ink'), qalam = $('.qalam'), wall = $('.gallery');
+  const guide = $('.guide'), ink = $('.ink'), qalam = $('.qalam'), wall = $('.names'), lead = $('.lead');
   const card = $('.card'), hint = $('.hint'), startDot = $('.start');
   const undo = $('.undo'), clear = $('.clear'), watch = $('.watch'), other = $('.other'), hang = $('.hang');
   const W = 1000, H = 460;            // the sheet's own units; it is scaled to fit the screen
@@ -13,7 +14,8 @@
   const FONT = '"Noto Nastaliq Urdu"';
 
   // Only for trying it out: remove once real visitors have signed.
-  const EXAMPLES = [['Noor', 'نور', '#009c98'], ['Emma', 'ایما', '#8b293e'], ['Bilal', 'بلال', '#16465f']];
+  const EXAMPLES = 'Noor Emma Sarah Haiqa Bilal Zara Daniel Ayesha Priya Omar Grace Mina Maya Ibrahim Sofia Zain Olivia Fatima Ryan Mahnoor Lucas Hira Chloe Yusuf'.split(' ');
+  const COLOURS = ['#009c98', '#8b293e', '#16465f', '#ed1675', '#568e35', '#b96d7d'];
 
   let name = '', urdu = '', spellings = [], size = 200, colour = '#ed1675', strokes = [], live = null, demo = 0;
   let path = [], letters = null, traced = null, inkCells = 0, done = false;
@@ -73,7 +75,7 @@
   }
 
   function paintGuide() {
-    size = write(setUp(guide, W, H), urdu, '#e2d3bc');
+    size = write(setUp(guide, W, H), urdu, '#e0ddd5');
     // Read the letters back, to know where the ink goes and the way the pen should travel
     const probe = document.createElement('canvas');
     probe.width = W; probe.height = H;
@@ -229,14 +231,7 @@
     await document.fonts.load(`500 200px ${FONT}`, urdu).catch(() => {});
     form.hidden = true;
     studio.hidden = false;
-    $('.studio-name').textContent = name;
     other.hidden = spellings.length < 2;
-    $('.letters').replaceChildren(...urduLetters(urdu).map(([letter, called, sound]) => {
-      const li = document.createElement('li');
-      li.innerHTML = '<b lang="ur"></b><span></span><small></small>';
-      li.children[0].textContent = letter; li.children[1].textContent = called; li.children[2].textContent = sound;
-      return li;
-    }));
     paintGuide(); paint(true); restPen(); show();
   }
   form.addEventListener('submit', (e) => {
@@ -256,7 +251,7 @@
   $('.rename').addEventListener('click', () => { askName(); field.focus(); field.select(); });
 
   /* The card */
-  $('.truck-button').addEventListener('click', () => { $('.mark-thanks').textContent = ''; card.showModal(); if (!form.hidden) field.focus(); });
+  $('.sign').addEventListener('click', () => { halt(); $('.next-number').textContent = number(marks.length); card.showModal(); if (!form.hidden) field.focus(); });
   const shut = () => { card.classList.add('leaving'); setTimeout(() => { card.classList.remove('leaving'); card.close(); }, still.matches ? 0 : 200); };
   $('.card-close').addEventListener('click', shut);
   card.addEventListener('cancel', (e) => { e.preventDefault(); shut(); });
@@ -270,41 +265,184 @@
     async add(mark) { const list = await this.all(); try { localStorage.setItem('marks', JSON.stringify([mark, ...list].slice(0, 60))); } catch { /* private window */ } },
   };
 
-  function frame(mark) {
-    const li = document.createElement('li');
-    li.className = 'framed';
-    li.style.setProperty('--ink', mark.colour);
-    li.innerHTML = '<div class="mount"><img src="images/mark/mehndi-small.webp" alt=""><img src="images/mark/mehndi-small.webp" alt=""><canvas role="img"></canvas></div><p><span></span></p>';
-    const canvas = li.querySelector('canvas');
-    canvas.setAttribute('aria-label', `${mark.name} in Urdu: ${mark.urdu}`);
-    li.querySelector('span').textContent = mark.name;
-    if (mark.example) li.querySelector('p').insertAdjacentHTML('beforeend', '<small>Example</small>');
+  const number = (i) => `No. ${String(i + 1).padStart(3, '0')}`;
+  const mod = (a, n) => ((a % n) + n) % n;
+  let marks = [];                     // oldest first, which is also their number
+  let step = 1;                       // how far along the list each row starts, so copies of a name stay apart
+  let cardW = 320, cardH = 168, gap = 16;
+  let x = 0, y = 0, vx = 0, vy = 0, frameId = 0;
+  const tiles = new Map();            // only the cards in view exist
+
+  // Every name repeats once the list runs out. This finds the spacing that keeps its copies furthest apart.
+  function spread() {
+    const n = marks.length;
+    let best = -1;
+    for (let k = 1; k < Math.max(2, n); k++) {
+      let near = Infinity;
+      for (let r = 0; r <= 6; r++) for (let c = -7; c <= 7; c++) {
+        if ((r || c > 0) && mod(c + r * k, n) === 0) near = Math.min(near, Math.hypot(c * cardW, r * cardH));
+      }
+      if (near > best) { best = near; step = k; }
+    }
+  }
+
+  function paintMark(canvas, mark, portion = 1) {
+    const ctx = setUp(canvas, W, H);
+    if (portion >= 1) { write(ctx, mark.urdu, mark.colour); return; }
+    if (mark.example) { ctx.beginPath(); ctx.rect(W * (1 - portion), 0, W, H); ctx.clip(); write(ctx, mark.urdu, mark.colour); return; }
+    let left = mark.strokes.reduce((n, s) => n + s.length, 0) * portion;
+    inked(ctx, mark.urdu, mark.colour, () => mark.strokes.forEach((s) => { if (left > 0) sweep(ctx, s, mark.brush || 26, left); left -= s.length; }));
+  }
+
+  function makeTile(c, r) {
+    const i = mod(c + r * step, marks.length), mark = marks[i];
+    const tile = document.createElement('div');
+    tile.className = 'tile';
+    tile.setAttribute('aria-hidden', 'true'); // the same names are in a plain list for screen readers
+    tile.innerHTML = '<p class="number"></p><canvas></canvas><p class="english"><span></span></p>';
+    tile.firstChild.textContent = number(i);
+    tile.querySelector('span').textContent = mark.name;
+    if (mark.example) tile.lastChild.insertAdjacentHTML('beforeend', '<small>Example</small>');
+    wall.append(tile);
+    const canvas = tile.querySelector('canvas');
+    // Each name is drawn once and copied onto its other cards
+    if (!mark.picture) { mark.picture = document.createElement('canvas'); paintMark(canvas, mark); mark.picture.width = canvas.width; mark.picture.height = canvas.height; mark.picture.getContext('2d').drawImage(canvas, 0, 0); }
+    else { canvas.width = mark.picture.width; canvas.height = mark.picture.height; canvas.getContext('2d').drawImage(mark.picture, 0, 0); }
     let playing = 0;
-    const draw = (portion = 1) => {
-      const ctx = setUp(canvas, W, H);
-      if (portion >= 1) { write(ctx, mark.urdu, mark.colour); return; }
-      if (mark.example) { ctx.beginPath(); ctx.rect(W * (1 - portion), 0, W, H); ctx.clip(); write(ctx, mark.urdu, mark.colour); return; }
-      let left = mark.strokes.reduce((n, s) => n + s.length, 0) * portion;
-      inked(ctx, mark.urdu, mark.colour, () => mark.strokes.forEach((s) => { if (left > 0) sweep(ctx, s, mark.brush || 26, left); left -= s.length; }));
-    };
-    // It writes itself again when you point at it
-    li.replay = () => {
+    // The name writes itself again when you point at it
+    tile.replay = () => {
       if (still.matches || playing) return;
       const start = performance.now();
-      const step = (now) => { const t = Math.max(0, Math.min(1, (now - start) / 1600)); draw(t); playing = t < 1 ? requestAnimationFrame(step) : 0; };
-      playing = requestAnimationFrame(step);
+      const next = (now) => { const t = Math.max(0, Math.min(1, (now - start) / 1400)); paintMark(canvas, mark, t); playing = t < 1 && tile.isConnected ? requestAnimationFrame(next) : 0; };
+      playing = requestAnimationFrame(next);
     };
-    li.addEventListener('pointerenter', () => li.replay());
-    li.draw = draw;
-    return li;
+    tile.blank = () => paintMark(canvas, mark, 0);
+    tile.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && !drag && !vx && !vy) tile.replay(); });
+    return tile;
+  }
+
+  function place() {
+    if (!marks.length) return;
+    const cw = cardW + gap, ch = cardH + gap;
+    const c0 = Math.floor(-x / cw) - 1, c1 = Math.ceil((wall.clientWidth - x) / cw);
+    const r0 = Math.floor(-y / ch) - 1, r1 = Math.ceil((wall.clientHeight - y) / ch);
+    const seen = new Set();
+    for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) {
+      const key = `${c},${r}`;
+      seen.add(key);
+      if (!tiles.has(key)) tiles.set(key, makeTile(c, r));
+      tiles.get(key).style.transform = `translate3d(${Math.round(c * cw + x)}px, ${Math.round(r * ch + y)}px, 0)`;
+    }
+    tiles.forEach((tile, key) => { if (!seen.has(key)) { tile.remove(); tiles.delete(key); } });
+  }
+
+  /* Moving around the wall */
+  let drag = null;
+  function halt() { cancelAnimationFrame(frameId); frameId = 0; vx = vy = 0; }
+  function glide() {
+    const fast = Math.min(1, 2.5 / Math.hypot(vx, vy)); // a hard flick still lands a few cards away
+    vx *= fast; vy *= fast;
+    let last = performance.now();
+    const next = (now) => {
+      const dt = Math.min(40, now - last); last = now;
+      x += vx * dt; y += vy * dt;
+      const slow = Math.exp(-dt / 320);
+      vx *= slow; vy *= slow;
+      place();
+      if (Math.hypot(vx, vy) > 0.02) frameId = requestAnimationFrame(next); else halt();
+    };
+    frameId = requestAnimationFrame(next);
+  }
+  function travel(tx, ty, then) {
+    halt();
+    if (still.matches) { x = tx; y = ty; place(); then(); return; }
+    const fx = x, fy = y, start = performance.now();
+    const next = (now) => {
+      const t = Math.max(0, Math.min(1, (now - start) / 900)), e = 1 - (1 - t) ** 3;
+      x = fx + (tx - fx) * e; y = fy + (ty - fy) * e;
+      place();
+      if (t < 1) frameId = requestAnimationFrame(next); else { halt(); then(); }
+    };
+    frameId = requestAnimationFrame(next);
+  }
+  const named = () => wall.querySelector('.named');
+  wall.addEventListener('pointerdown', (e) => {
+    if (e.button || drag) return;
+    halt();
+    drag = { id: e.pointerId, px: e.clientX, py: e.clientY, moved: false, at: performance.now(), tile: e.target.closest('.tile') };
+  });
+  addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.px, dy = e.clientY - drag.py;
+    if (!drag.moved) {
+      if (Math.hypot(dx, dy) < 5) return;
+      drag.moved = true;
+      wall.classList.add('dragging');
+      wall.setPointerCapture(e.pointerId);
+      named()?.classList.remove('named');
+    }
+    const now = performance.now(), dt = Math.max(1, now - drag.at);
+    x += dx; y += dy;
+    vx = vx * 0.6 + (dx / dt) * 0.4; vy = vy * 0.6 + (dy / dt) * 0.4;
+    Object.assign(drag, { px: e.clientX, py: e.clientY, at: now });
+    place();
+  });
+  const release = (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const { moved, at, tile } = drag;
+    drag = null;
+    wall.classList.remove('dragging');
+    if (moved) { if (performance.now() - at > 80 || still.matches) halt(); else glide(); return; }
+    halt();
+    // A tap shows the English name, for screens you can't hover on
+    if (e.type === 'pointerup' && e.pointerType !== 'mouse' && tile) {
+      const on = tile.classList.contains('named');
+      named()?.classList.remove('named');
+      if (!on) { tile.classList.add('named'); tile.replay(); }
+    }
+  };
+  addEventListener('pointerup', release);
+  addEventListener('pointercancel', release);
+  root.addEventListener('wheel', (e) => {
+    if (e.ctrlKey || card.open) return; // pinching still zooms the page
+    e.preventDefault();
+    halt();
+    const unit = e.deltaMode === 1 ? 24 : 1;
+    const [dx, dy] = e.shiftKey && !e.deltaX ? [e.deltaY, 0] : [e.deltaX, e.deltaY];
+    x -= dx * unit; y -= dy * unit;
+    place();
+  }, { passive: false });
+  wall.addEventListener('keydown', (e) => {
+    const way = { ArrowLeft: [1, 0], ArrowRight: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
+    if (!way) return;
+    e.preventDefault();
+    halt();
+    x += way[0] * (cardW + gap) / 2; y += way[1] * (cardH + gap) / 2;
+    place();
+  });
+
+  function rebuild() {
+    tiles.forEach((tile) => tile.remove());
+    tiles.clear();
+    spread();
+    $('.name-list').replaceChildren(...marks.map((m) => { const li = document.createElement('li'); li.textContent = m.name; return li; }));
+    place();
+  }
+  function measure() {
+    const small = innerWidth <= 760;
+    [cardW, cardH, gap] = small ? [212, 124, 10] : [320, 168, 16];
+    root.style.setProperty('--w', `${cardW}px`);
+    root.style.setProperty('--h', `${cardH}px`);
+    root.style.setProperty('--tall', `${Math.max(420, innerHeight - (small ? root.getBoundingClientRect().top + scrollY : 0))}px`);
   }
 
   async function fill() {
-    const marks = [...await store.all(), ...EXAMPLES.map(([n, u, c]) => ({ name: n, urdu: u, colour: c, example: true }))];
     await document.fonts.load(`500 200px ${FONT}`, 'نور').catch(() => {});
-    wall.replaceChildren(...marks.map(frame));
-    [...wall.children].forEach((li) => li.draw());
-    $('.gallery-empty').hidden = marks.length > 0;
+    const signed = (await store.all()).reverse();
+    marks = [...EXAMPLES.map((n, i) => ({ name: n, urdu: spellInUrdu(n)[0], colour: COLOURS[i % COLOURS.length], example: true })), ...signed];
+    // Start with a gap between cards behind the middle, so cards show on every side
+    x = wall.clientWidth / 2 + gap / 2 - 2 * (cardW + gap); y = wall.clientHeight / 2 - cardH / 2 - 2 * (cardH + gap);
+    rebuild();
   }
 
   hang.addEventListener('click', async () => {
@@ -314,25 +452,37 @@
     card.close();
     askName();
     await store.add(mark);
-    const li = frame(mark);
-    wall.prepend(li);
-    li.draw(0);
-    $('.gallery-empty').hidden = true;
+    marks.push(mark);
+    rebuild();
     form.reset();
-    $('.mark-thanks').textContent = `Shukriya, ${name}! That’s “thank you” in Urdu.`;
-    li.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'center' });
-    if (still.matches) li.draw(); else { li.classList.add('new'); setTimeout(li.replay, 700); }
+    lead.textContent = `Shukriya, ${name}! That’s “thank you” in Urdu.`;
     strokes = []; done = false;
+    // Bring the new card to just above the middle, then let it write itself
+    const cw = cardW + gap, ch = cardH + gap, middle = $('.middle');
+    const wantX = (wall.clientWidth - cardW) / 2, wantY = Math.max(12, middle.offsetTop - middle.offsetHeight / 2 - cardH - gap - 12);
+    let best = null;
+    const mc = Math.round((wantX - x) / cw), mr = Math.round((wantY - y) / ch);
+    for (let r = mr - 8; r <= mr + 8; r++) for (let c = mc - 8; c <= mc + 8; c++) {
+      if (mod(c + r * step, marks.length) !== marks.length - 1) continue;
+      const far = Math.hypot((c - mc) * cw, (r - mr) * ch);
+      if (!best || far < best.far) best = { c, r, far };
+    }
+    if (!best) return;
+    const find = () => tiles.get(`${best.c},${best.r}`);
+    travel(wantX - best.c * cw, wantY - best.r * ch, () => { named()?.classList.remove('named'); find()?.classList.add('named'); find()?.replay(); });
   });
 
-  /* Draw when the section is opened, and again when its size changes */
+  /* Draw when the section is opened, and again when the window changes size */
   let width = 0;
-  new ResizeObserver(() => {
+  function resized() {
+    if (!root.clientWidth) return;
+    measure();
     const now = root.clientWidth;
-    if (!now || now === width) return;
-    const first = !width;
+    if (!width) fill();
+    else if (now !== width) { marks.forEach((m) => { m.picture = null; }); rebuild(); if (!studio.hidden) { stopShow(); paintGuide(); paint(true); restPen(); } }
+    else place();
     width = now;
-    if (first) fill(); else [...wall.children].forEach((li) => li.draw());
-    if (!studio.hidden) { stopShow(); paintGuide(); paint(true); restPen(); }
-  }).observe(root);
+  }
+  new ResizeObserver(resized).observe(root);
+  addEventListener('resize', resized);
 })();

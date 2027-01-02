@@ -2,54 +2,53 @@
 /* Noto Nastaliq Urdu, SIL Open Font License */
 @font-face { font-family: "Noto Nastaliq Urdu"; src: url("fonts/noto-nastaliq-urdu.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 
-#mark { max-width: 860px; padding: var(--page-top) 40px 80px 0; }
-#mark h1 { margin: 0; font-size: 2rem; font-weight: 400; line-height: 1.25; }
-#mark .lead { max-width: 56ch; margin: 12px 0 0; }
+/* The wall fills the page beside the menu, so the footer is left off here. */
+body:has(#mark:not([hidden])) .footer { display: none; }
+main:has(#mark:not([hidden])) { min-height: 0; }
+#mark { --card: #faf9f5; --edge: #e1dfd9; position: relative; height: var(--tall, 100vh); overflow: clip; }
+.names { position: absolute; inset: 0; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.names:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.names.dragging { cursor: grabbing; }
+.tile { position: absolute; left: 0; top: 0; width: var(--w); height: var(--h); border: 1px solid var(--edge); background: var(--card); transition: border-color .15s; }
+.tile canvas { position: absolute; left: 20%; top: 50%; width: 60%; aspect-ratio: 1000 / 460; translate: 0 -50%; }
+.tile p { position: absolute; left: 14px; right: 14px; margin: 0; font-size: .8125rem; line-height: 1.4; color: #6b6b6b; }
+.tile .number { top: 11px; }
+/* The name in English, when you point at a card or tap it */
+.tile .english { bottom: 11px; display: flex; justify-content: space-between; gap: 10px; color: #4a4a4a; font-size: .9375rem; opacity: 0; transition: opacity .15s; }
+.tile .english span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tile .english small { color: #6b6b6b; font-size: .75rem; line-height: 1.75; }
+.tile.named .english { opacity: 1; }
+.tile.named { border-color: #a9a69e; }
+@media (hover: hover) { .names:not(.dragging) .tile:hover { border-color: #a9a69e; } .names:not(.dragging) .tile:hover .english { opacity: 1; } }
+
+/* In the middle of the wall, always in reach */
+.middle { position: absolute; left: 50%; top: 50%; box-sizing: border-box; width: min(360px, calc(100% - 48px)); padding: 28px 28px 30px; translate: -50% -50%; border: 1px solid var(--edge); background: #fff; box-shadow: 0 0 0 16px #fff; text-align: center; }
+.middle h1 { margin: 0; font-size: 1.5rem; font-weight: 400; line-height: 1.3; }
+.middle .lead { margin: 8px 0 20px; }
+
 #mark button, #mark input { font: inherit; letter-spacing: inherit; }
 #mark button:focus-visible, #mark input:focus-visible, .inks input:focus-visible + i { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-/* The button: a painted truck panel with charms swinging underneath */
-#mark .truck-button { container-type: inline-size; position: relative; display: block; width: min(100%, 360px); aspect-ratio: 400 / 176; margin: 24px 0 0 -12px; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; transition: transform .25s cubic-bezier(.3, 1.6, .5, 1); -webkit-tap-highlight-color: transparent; }
-.truck-button svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.truck-button span { position: absolute; z-index: 1; left: 0; right: 0; top: 36.9%; transform: translateY(-50%); font-size: 5.6cqw; line-height: 1; text-align: center; text-shadow: 0 1px 0 #a10c4d; pointer-events: none; }
-.truck-button .charm { animation: sway 2.6s calc(var(--i) * -.31s) infinite ease-in-out alternate; }
-.truck-button .spin { transition: rotate .9s cubic-bezier(.3, 1.3, .5, 1); }
-.truck-button:hover { transform: rotate(-1.5deg) scale(1.03); }
-.truck-button:hover .charm { animation-duration: .55s; }
-.truck-button:hover .spin { rotate: 180deg; }
-/* Nothing behind the card needs to move */
-#mark:has(.card[open]) .charm { animation-play-state: paused; }
-.truck-button:active { transform: scale(.98); }
-#mark .truck-button:focus-visible { outline-offset: 0; border-radius: 16px; }
-@keyframes sway { from { rotate: -7deg; } to { rotate: 7deg; } }
-.mark-thanks { margin: 8px 0 0; }
-.mark-thanks:empty { display: none; }
-
-/* The card: warm white handmade paper with mehndi in the corners */
-.card { --henna: #8a4526; width: min(840px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); margin: auto; padding: 0; overflow: auto; border: 0; border-radius: 28px; background: #faf5ec; color: #4a4a4a; box-shadow: 0 24px 70px rgb(60 35 20 / .32), 0 2px 8px rgb(60 35 20 / .18); overscroll-behavior: contain; }
-.card::backdrop { background: rgb(70 45 35 / .42); }
-.card[open] { animation: card-in .45s cubic-bezier(.2, .9, .3, 1.12); }
-.card[open]::backdrop { animation: fade-in .3s; }
+/* The pop-up: one of the wall's cards, made bigger */
+.card { box-sizing: border-box; width: min(760px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); margin: auto; padding: 0; overflow: auto; border: 1px solid var(--edge); background: var(--card); color: #4a4a4a; overscroll-behavior: contain; }
+.card::backdrop { background: rgb(255 255 255 / .86); }
+.card[open] { animation: fade-in .2s; }
+.card[open]::backdrop { animation: fade-in .2s; }
 .card.leaving { opacity: 0; transition: opacity .2s; }
-@keyframes card-in { from { opacity: 0; transform: translateY(40px) scale(.9) rotate(-2deg); } }
 @keyframes fade-in { from { opacity: 0; } }
-.paper { position: relative; padding: 64px 60px 56px; overflow: hidden; background: url("images/mark/paper.webp") 0 0 / 320px; text-align: center; }
-.mehndi { position: absolute; width: 270px; pointer-events: none; }
-.mehndi:nth-of-type(1) { left: 0; top: 0; }
-.mehndi:nth-of-type(2) { right: 0; top: 0; scale: -1 1; }
-.mehndi:nth-of-type(3) { right: 0; bottom: 0; scale: -1 -1; }
-.mehndi:nth-of-type(4) { left: 0; bottom: 0; scale: 1 -1; }
-.paper > :not(.mehndi, .card-close) { position: relative; }
-#mark .card-close { position: absolute; z-index: 2; right: 18px; top: 18px; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: #fffdf8; color: var(--henna); font-size: 1.5rem; line-height: 1; cursor: pointer; box-shadow: 0 1px 4px rgb(90 50 25 / .25); }
-#mark .card h2 { margin: 0; font-size: 1.75rem; font-weight: 400; line-height: 1.25; }
+.paper { position: relative; padding: 60px 48px 44px; text-align: center; }
+.next-number { position: absolute; left: 24px; top: 20px; margin: 0; color: #6b6b6b; font-size: .875rem; }
+#mark .card-close { position: absolute; z-index: 2; right: 12px; top: 10px; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: #6b6b6b; font-size: 1.5rem; line-height: 1; cursor: pointer; }
+#mark .card-close:hover { color: var(--accent); }
+#mark .card h2 { margin: 0; font-size: 1.5rem; font-weight: 400; line-height: 1.3; }
 
-.name-form { max-width: 440px; margin: 40px auto 64px; text-align: left; }
+.name-form { max-width: 440px; margin: 32px auto 28px; text-align: left; }
 .name-form label { display: block; margin-bottom: 6px; }
 .name-row { display: flex; flex-wrap: wrap; gap: 10px; }
-.name-row input { flex: 1 1 200px; min-width: 0; height: 46px; padding: 0 14px; border: 1px solid #8a7a6a; border-radius: 10px; background: #fffdf8; color: inherit; font-size: 1rem !important; }
-#mark .main-button { height: 46px; padding: 0 20px; border: 0; border-radius: 10px; background: var(--accent); color: #fff; cursor: pointer; transition: background .15s; }
+.name-row input { flex: 1 1 200px; min-width: 0; height: 46px; padding: 0 14px; border: 1px solid #8f8c85; border-radius: 0; background: #fff; color: inherit; font-size: 1rem !important; }
+#mark .main-button { height: 46px; padding: 0 20px; border: 0; border-radius: 0; background: var(--accent); color: #fff; cursor: pointer; transition: background .15s; }
 #mark .main-button:hover:not(:disabled) { background: #c81263; }
-#mark .main-button:disabled { background: #ebe4d8; color: #73695d; cursor: default; }
+#mark .main-button:disabled { background: #eceae4; color: #6b6b6b; cursor: default; }
 .mark-note { min-height: 1.6em; margin: 10px 0 0; }
 
 .hint { max-width: 50ch; min-height: 3.2em; margin: 10px auto 0; }
@@ -83,33 +82,18 @@
 #mark .plain button:disabled { color: #949494; text-decoration: none; cursor: default; }
 #mark .hang { margin-top: 20px; }
 
-.letters-title { margin: 28px auto 0; }
-.letters { display: flex; flex-direction: row-reverse; flex-wrap: wrap; justify-content: center; gap: 12px 26px; margin: 4px 0 0; padding: 0; list-style: none; }
-.letters li { max-width: 112px; }
-.letters b { display: block; height: 72px; color: var(--henna); font: 500 2rem/72px "Noto Nastaliq Urdu", serif; }
-.letters span, .letters small { display: block; font-size: .8125rem; line-height: 1.45; }
-.letters small { color: #6d655c; }
-
-.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 28px 24px; margin: 32px 0 0; padding: 0; list-style: none; }
-.mount { position: relative; overflow: hidden; padding: 12px; border-radius: 16px; background: url("images/mark/paper.webp") 0 0 / 260px; box-shadow: 0 1px 2px rgb(80 50 30 / .3), 0 5px 14px rgb(80 50 30 / .16); }
-.mount img { position: absolute; left: 0; top: 0; width: 58px; }
-.mount img + img { left: auto; top: auto; right: 0; bottom: 0; scale: -1 -1; }
-.mount canvas { position: relative; display: block; width: 100%; height: auto; aspect-ratio: 1000 / 460; }
-.framed p { display: flex; justify-content: space-between; gap: 10px; margin: 9px 4px 0; overflow-wrap: anywhere; }
-.framed small { color: var(--quiet); font-size: .75rem; line-height: 2; }
-.framed.new { animation: hang .7s cubic-bezier(.2, .9, .3, 1.2); transform-origin: 50% 0; }
-@keyframes hang { from { opacity: 0; transform: translateY(-24px) rotate(-3deg); } }
-
 @media (max-width: 760px) {
-  #mark { padding: 20px 32px 64px; }
-  #mark h1 { font-size: 1.625rem; }
   .side-nav { flex-wrap: wrap; row-gap: 0; }
-  .card { width: calc(100vw - 20px); max-height: calc(100dvh - 20px); border-radius: 22px; }
-  .paper { padding: 84px 20px 88px; }
-  .mehndi { width: 146px; }
-  .hint { max-width: 272px; min-height: 6.4em; }
-  #mark .card h2 { font-size: 1.5rem; }
-  .name-form { margin: 24px auto 40px; }
+  .middle { width: min(280px, calc(100% - 64px)); padding: 20px 20px 22px; box-shadow: 0 0 0 10px #fff; }
+  .middle h1 { font-size: 1.25rem; }
+  .middle .lead { margin: 6px 0 16px; font-size: .875rem; }
+  .tile p { left: 10px; right: 10px; font-size: .75rem; }
+  .tile .number { top: 8px; }
+  .tile .english { bottom: 8px; font-size: .875rem; }
+  .card { width: calc(100vw - 20px); max-height: calc(100dvh - 20px); }
+  .paper { padding: 60px 20px 28px; }
+  .next-number { left: 20px; }
+  .hint { min-height: 4.8em; }
   .sheet { margin: 4px -10px 0; }
 }
-@media (prefers-reduced-motion: reduce) { .qalam, .qalam > div, .framed.new, .card[open], .truck-button *, .start { transition: none !important; animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .qalam, .qalam > div, .card[open], .tile *, .start { transition: none !important; animation: none !important; } }
