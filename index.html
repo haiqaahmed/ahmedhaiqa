@@ -7,7 +7,7 @@
   <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="icon" href="favicon.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <meta name="claude:search" content="A portfolio with a big pink HAIQA title that gets Urdu calligraphy printed over it on hover, both changing colour, a short intro, and three project cards with rugs that fade in behind them on hover. The footer is a wide pink rug covered in stickers you can peel and drag. Lore is a stop-motion photo wall: scrolling down pans sideways as photos slap down over each other. A small text menu on the left (Work, Lore, Notes, Resume) plays soft tabla taps. The Scotiabank project is locked: a matchbox opens and typing the password strikes a match.">
+  <meta name="claude:search" content="A portfolio with a big pink HAIQA title that gets Urdu calligraphy printed over it on hover, both changing colour, a short intro, and three project cards with rugs that fade in behind them on hover. Under the intro lies a pink rug covered in stickers you can peel and drag. Lore is a stop-motion photo wall: scrolling down pans sideways as photos slap down over each other. A small text menu on the left (Work, Lore, Notes, Resume) plays soft tabla taps. The Scotiabank project is locked: a matchbox opens and typing the password strikes a match.">
   <link rel="preload" href="fonts/libre-baskerville.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="matchbox.css">
@@ -48,6 +48,7 @@
           <li>seeking <span class="drawn drawn-circle drawn-summer" style="--pen: #FF6A1F">summer 2027<svg viewBox="0 0 122 32" aria-hidden="true"><path pathLength="1" d="M8 6.6C22 2.6 40 1.4 60 1.6C94 1.8 121 8.4 120.6 17C120.2 26.2 90 30.8 58 30.4C25 30 1.4 24 1.6 15.4C1.8 8.6 14 3.8 33 2.8"/></svg></span> internship opportunities.</li>
         </ul>
       </div>
+      <div class="rug-spot"></div> <!-- the sticker rug lies here on the home page (banner.js) -->
       </div>
 
       <!-- Placeholders: put your picture in the images folder and change src and alt. -->
@@ -79,7 +80,7 @@
   </main>
   </div>
 
-  <!-- The footer on every page: a long rug for stickers you can peel and drag. Add them in banner.js. -->
+  <!-- The footer on every page, with a long rug for stickers you can peel and drag. On the home page the rug moves up under the intro. Add stickers in banner.js. -->
   <footer class="footer"><div class="rug"><div class="rug-stickers"></div></div>
     <div class="footer-line">
       <p>@haiqa 2027</p>
