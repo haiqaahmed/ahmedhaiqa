@@ -19,63 +19,22 @@
     .al-pair figcaption { margin-top: 14px; color: var(--soft); font-size: 15px; line-height: 1.5; }
     .al-pair figcaption strong { color: var(--ink); font-weight: 600; }
     .al-stage { display: grid; place-items: center; height: 316px; border-radius: 14px; background: var(--panel); font-family: var(--ui); }
-    .al-stage > div { width: min(264px, calc(100% - 48px)); }
-    .al-card { position: relative; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 52px; margin-top: 10px; padding: 0 16px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; }
-    .al-card:first-child { margin-top: 0; }
-    .al-card b { color: var(--ink); font-size: 15px; font-weight: 500; }
-    .al-card small, .al-balance small { color: #6f6963; font-size: 13px; }
-    .al-card em { position: absolute; right: -14px; top: -13px; padding: 4px 11px; border-radius: 99px; background: #c51632; color: #fff; font-size: 13px; font-style: normal; font-weight: 600; line-height: 1.4; }
-    .al-ways svg { display: block; overflow: visible; font-family: var(--ui); }
-    .al-ways path { fill: none; stroke: #cbc6c0; stroke-width: 1.5; }
-    .al-ways .al-gap { stroke-dasharray: 4 6; }
-    .al-ways text { fill: var(--ink); font-size: 15px; font-weight: 500; text-anchor: middle; }
-    .al-from rect { fill: #262322; }
-    .al-ways .al-from text { fill: #fff; }
+    .al-sort svg { display: block; overflow: visible; font-family: var(--ui); }
+    .al-sort text { fill: var(--ink); font-size: 15px; font-weight: 500; text-anchor: middle; }
+    .al-from rect { fill: #fff; stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 4 5; }
     .al-door rect { fill: #fff; stroke: var(--line); stroke-width: 1.5; }
-    .al-t3 rect { fill: none; stroke: #b9b3ac; stroke-dasharray: 4 5; }
-    .al-ways .al-t3 text { fill: #6f6963; }
-    .al-none rect { fill: #c51632; }
-    .al-ways .al-none text { fill: #fff; font-size: 13px; font-weight: 600; }
-    .al-none { transform-box: fill-box; transform-origin: 50% 50%; animation: al-tag 8s infinite both; }
-    .al-dot { fill: #c51632; }
-    .al-d1 { animation: al-go-1 8s infinite both; }
-    .al-d2 { animation: al-go-2 8s infinite both; }
-    .al-d3 { animation: al-go-3 8s infinite both; }
-    .al-t1 rect { animation: al-got-1 8s infinite both; }
-    .al-t2 rect { animation: al-got-2 8s infinite both; }
-    @keyframes al-go-1 { 0%, 5% { opacity: 1; transform: none; } 15% { opacity: 1; transform: translate(-92px, 116px); } 16%, 100% { opacity: 0; transform: translate(-92px, 116px); } }
-    @keyframes al-go-2 { 0%, 22% { opacity: 1; transform: none; } 32% { opacity: 1; transform: translate(0, 116px); } 33%, 100% { opacity: 0; transform: translate(0, 116px); } }
-    @keyframes al-go-3 { 0%, 41% { opacity: 1; transform: none; } 50% { opacity: 1; transform: translate(52px, 65.6px); } 56%, 100% { opacity: 0; transform: translate(52px, 65.6px); } }
-    @keyframes al-got-1 { 0%, 14% { stroke: var(--line); fill: #fff; } 17%, 93% { stroke: #c51632; fill: #fff; } 98%, 100% { stroke: var(--line); fill: #fff; } }
-    @keyframes al-got-2 { 0%, 31% { stroke: var(--line); fill: #fff; } 34%, 93% { stroke: #c51632; fill: #fff; } 98%, 100% { stroke: var(--line); fill: #fff; } }
-    @keyframes al-tag { 0%, 54% { opacity: 0; transform: scale(.4); } 59% { opacity: 1; transform: scale(1.12); } 62%, 93% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; transform: none; } }
-    @keyframes al-tag-2 { 0%, 67% { opacity: 0; transform: scale(.4); } 72% { opacity: 1; transform: scale(1.12); } 75%, 100% { opacity: 1; transform: none; } }
-    .al-balance { display: flex; align-items: baseline; justify-content: space-between; padding: 0 4px 12px; }
-    .al-balance span { display: grid; justify-items: end; }
-    .al-balance b { grid-area: 1 / 1; color: var(--ink); font-size: 30px; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; }
-    .al-balance b:first-child { animation: al-before 8s infinite both; }
-    .al-balance b:last-child { color: #c51632; animation: al-after 8s infinite both; }
-    .al-late .al-out { animation: al-out 8s infinite both; }
-    .al-late .al-ask { margin-top: 26px; animation: al-ask 8s infinite both; }
-    .al-late .al-ask i { position: relative; flex: none; width: 38px; height: 22px; border-radius: 99px; background: #cbc6c0; animation: al-track 8s infinite both; }
-    .al-late .al-ask i::after { content: ""; position: absolute; left: 3px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; animation: al-knob 8s infinite both; }
-    .al-late em { top: -18px; animation: al-tag-2 8s infinite both; }
-    @keyframes al-before { 0%, 17% { opacity: 1; transform: none; } 21%, 97% { opacity: 0; transform: translateY(10px); } 98% { opacity: 0; transform: none; } 100% { opacity: 1; } }
-    @keyframes al-after { 0%, 17% { opacity: 0; transform: translateY(-10px); } 21%, 94% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; transform: none; } }
-    @keyframes al-out { 0%, 12% { opacity: 0; transform: translateY(-16px); } 17%, 94% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; transform: none; } }
-    @keyframes al-ask { 0%, 40% { opacity: 0; transform: translateY(18px); } 45%, 94% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; transform: none; } }
-    @keyframes al-track { 0%, 58% { background: #cbc6c0; } 62%, 100% { background: #262322; } }
-    @keyframes al-knob { 0%, 58% { transform: none; } 62%, 100% { transform: translateX(16px); } }
+    .al-bit, .al-key circle { fill: #c51632; }
+    .al-sort .al-work { fill: #262322; }
+    .al-sort .al-key text { font-size: 13px; text-anchor: start; }
+    .al-bit { animation: al-together 8s infinite both; }
+    .al-one .al-bit { animation-name: al-both; }
+    .al-each .al-bit { animation-name: al-apart; animation-delay: calc(var(--i) * .28s); }
+    @keyframes al-together { 0%, 14% { transform: none; } 28%, 90% { transform: translate(var(--x), var(--y)); } 98%, 100% { transform: none; } }
+    @keyframes al-both { 0%, 10% { transform: none; } 22%, 46% { transform: translate(var(--x), var(--y)); } 58%, 90% { transform: translate(var(--x2), var(--y)); } 98%, 100% { transform: none; } }
+    @keyframes al-apart { 0%, 8% { transform: none; } 17%, 66% { transform: translate(var(--x), var(--y)); } 74%, 100% { transform: none; } }
     @media (max-width: 760px) { .al-pair { grid-template-columns: 1fr; } }
-    /* Reduced motion: each drawing rests on its last moment */
-    @media (prefers-reduced-motion: reduce) {
-      .al-stage *, .al-stage *::after { animation: none !important; }
-      .al-dot { display: none; }
-      .al-t1 rect, .al-t2 rect { stroke: #c51632; }
-      .al-balance b:first-child { opacity: 0; }
-      .al-late .al-ask i { background: #262322; }
-      .al-late .al-ask i::after { transform: translateX(16px); }
-    }
+    /* Reduced motion: each drawing rests where the alerts land */
+    @media (prefers-reduced-motion: reduce) { .al-bit { animation: none; transform: translate(var(--x), var(--y)); } }
     .pond-cs #learned { min-height: 72vh; } /* room for the last parts to reach the top */
     .pond-cs .pond-facts strong { white-space: nowrap; }
   </style>
