@@ -266,23 +266,38 @@
   };
 
   const number = (i) => `No. ${String(i + 1).padStart(3, '0')}`;
-  const mod = (a, n) => ((a % n) + n) % n;
   let marks = [];                     // oldest first, which is also their number
-  let step = 1;                       // how far along the list each row starts, so copies of a name stay apart
-  let cardW = 320, cardH = 168, gap = 16;
+  let cardW = 280, cardH = 148, gap = 20; // gap: the least space between two cards
+  const FULL = 0.5;                   // how crowded the wall is; much above .52 and the cards won't fit
+  let spots = [], blockW = 1, blockH = 1;
   let x = 0, y = 0, vx = 0, vy = 0, frameId = 0;
   const tiles = new Map();            // only the cards in view exist
 
-  // Every name repeats once the list runs out. This finds the spacing that keeps its copies furthest apart.
-  function spread() {
-    const n = marks.length;
-    let best = -1;
-    for (let k = 1; k < Math.max(2, n); k++) {
-      let near = Infinity;
-      for (let r = 0; r <= 6; r++) for (let c = -7; c <= 7; c++) {
-        if ((r || c > 0) && mod(c + r * k, n) === 0) near = Math.min(near, Math.hypot(c * cardW, r * cardH));
+  // Scatters every name once over a block of wall, at random, with no two cards touching.
+  // The block's edges match up, so it repeats in every direction and the wall never ends.
+  function scatter() {
+    const n = marks.length, count = n * Math.ceil(20 / n), w = cardW + gap, h = cardH + gap;
+    let seed = 7 + n * 13;
+    const random = () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    for (let area = count * w * h / FULL; ; area *= 1.04) {
+      blockW = Math.round(Math.max(w * 2, Math.sqrt(area * 1.35))); blockH = Math.round(area / blockW);
+      const apart = (a, b, size) => { const d = Math.abs(a - b); return Math.min(d, size - d); };
+      spots = [];
+      for (let i = 0; i < count; i++) {
+        let found = null;
+        for (let t = 0; t < 1500 && !found; t++) {
+          const sx = random() * blockW, sy = random() * blockH;
+          const clear = spots.every((s) => {
+            const dx = apart(s.x, sx, blockW), dy = apart(s.y, sy, blockH);
+            if (dx < w && dy < h) return false;
+            return s.i !== i % n || t > 700 || Math.hypot(dx, dy) > w * 1.6; // copies of a name keep their distance
+          });
+          if (clear) found = { x: sx, y: sy, i: i % n };
+        }
+        if (!found) break;
+        spots.push(found);
       }
-      if (near > best) { best = near; step = k; }
+      if (spots.length === count) return;
     }
   }
 
@@ -294,8 +309,8 @@
     inked(ctx, mark.urdu, mark.colour, () => mark.strokes.forEach((s) => { if (left > 0) sweep(ctx, s, mark.brush || 26, left); left -= s.length; }));
   }
 
-  function makeTile(c, r) {
-    const i = mod(c + r * step, marks.length), mark = marks[i];
+  function makeTile(i) {
+    const mark = marks[i];
     const tile = document.createElement('div');
     tile.className = 'tile';
     tile.setAttribute('aria-hidden', 'true'); // the same names are in a plain list for screen readers
@@ -323,15 +338,18 @@
 
   function place() {
     if (!marks.length) return;
-    const cw = cardW + gap, ch = cardH + gap;
-    const c0 = Math.floor(-x / cw) - 1, c1 = Math.ceil((wall.clientWidth - x) / cw);
-    const r0 = Math.floor(-y / ch) - 1, r1 = Math.ceil((wall.clientHeight - y) / ch);
-    const seen = new Set();
-    for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) {
-      const key = `${c},${r}`;
-      seen.add(key);
-      if (!tiles.has(key)) tiles.set(key, makeTile(c, r));
-      tiles.get(key).style.transform = `translate3d(${Math.round(c * cw + x)}px, ${Math.round(r * ch + y)}px, 0)`;
+    const seen = new Set(), width = wall.clientWidth, height = wall.clientHeight;
+    for (let by = Math.floor((-cardH - y) / blockH) - 1; by * blockH + y < height; by++) {
+      for (let bx = Math.floor((-cardW - x) / blockW) - 1; bx * blockW + x < width; bx++) {
+        spots.forEach((s, k) => {
+          const left = s.x + bx * blockW + x, top = s.y + by * blockH + y;
+          if (left < -cardW - 40 || top < -cardH - 40 || left > width + 40 || top > height + 40) return;
+          const key = `${k},${bx},${by}`;
+          seen.add(key);
+          if (!tiles.has(key)) tiles.set(key, makeTile(s.i));
+          tiles.get(key).style.transform = `translate3d(${Math.round(left)}px, ${Math.round(top)}px, 0)`;
+        });
+      }
     }
     tiles.forEach((tile, key) => { if (!seen.has(key)) { tile.remove(); tiles.delete(key); } });
   }
@@ -417,20 +435,20 @@
     if (!way) return;
     e.preventDefault();
     halt();
-    x += way[0] * (cardW + gap) / 2; y += way[1] * (cardH + gap) / 2;
+    x += way[0] * cardW / 2; y += way[1] * cardH;
     place();
   });
 
   function rebuild() {
     tiles.forEach((tile) => tile.remove());
     tiles.clear();
-    spread();
+    scatter();
     $('.name-list').replaceChildren(...marks.map((m) => { const li = document.createElement('li'); li.textContent = m.name; return li; }));
     place();
   }
   function measure() {
     const small = innerWidth <= 760;
-    [cardW, cardH, gap] = small ? [212, 124, 10] : [320, 168, 16];
+    [cardW, cardH, gap] = small ? [184, 108, 14] : [280, 148, 20];
     root.style.setProperty('--w', `${cardW}px`);
     root.style.setProperty('--h', `${cardH}px`);
     root.style.setProperty('--tall', `${Math.max(420, innerHeight - (small ? root.getBoundingClientRect().top + scrollY : 0))}px`);
@@ -440,8 +458,7 @@
     await document.fonts.load(`500 200px ${FONT}`, 'نور').catch(() => {});
     const signed = (await store.all()).reverse();
     marks = [...EXAMPLES.map((n, i) => ({ name: n, urdu: spellInUrdu(n)[0], colour: COLOURS[i % COLOURS.length], example: true })), ...signed];
-    // Start with a gap between cards behind the middle, so cards show on every side
-    x = wall.clientWidth / 2 + gap / 2 - 2 * (cardW + gap); y = wall.clientHeight / 2 - cardH / 2 - 2 * (cardH + gap);
+    x = y = 0;
     rebuild();
   }
 
@@ -458,18 +475,18 @@
     lead.textContent = `Shukriya, ${name}! That’s “thank you” in Urdu.`;
     strokes = []; done = false;
     // Bring the new card to just above the middle, then let it write itself
-    const cw = cardW + gap, ch = cardH + gap, middle = $('.middle');
-    const wantX = (wall.clientWidth - cardW) / 2, wantY = Math.max(12, middle.offsetTop - middle.offsetHeight / 2 - cardH - gap - 12);
+    const middle = $('.middle');
+    const wantX = (wall.clientWidth - cardW) / 2, wantY = Math.max(12, middle.offsetTop - middle.offsetHeight / 2 - cardH - 30);
     let best = null;
-    const mc = Math.round((wantX - x) / cw), mr = Math.round((wantY - y) / ch);
-    for (let r = mr - 8; r <= mr + 8; r++) for (let c = mc - 8; c <= mc + 8; c++) {
-      if (mod(c + r * step, marks.length) !== marks.length - 1) continue;
-      const far = Math.hypot((c - mc) * cw, (r - mr) * ch);
-      if (!best || far < best.far) best = { c, r, far };
-    }
+    spots.forEach((s, k) => {
+      if (s.i !== marks.length - 1) return;
+      const bx = Math.round((wantX - x - s.x) / blockW), by = Math.round((wantY - y - s.y) / blockH);
+      const sx = s.x + bx * blockW, sy = s.y + by * blockH, far = Math.hypot(sx + x - wantX, sy + y - wantY);
+      if (!best || far < best.far) best = { key: `${k},${bx},${by}`, sx, sy, far };
+    });
     if (!best) return;
-    const find = () => tiles.get(`${best.c},${best.r}`);
-    travel(wantX - best.c * cw, wantY - best.r * ch, () => { named()?.classList.remove('named'); find()?.classList.add('named'); find()?.replay(); });
+    const find = () => tiles.get(best.key);
+    travel(wantX - best.sx, wantY - best.sy, () => { named()?.classList.remove('named'); find()?.classList.add('named'); find()?.replay(); });
   });
 
   /* Draw when the section is opened, and again when the window changes size */
