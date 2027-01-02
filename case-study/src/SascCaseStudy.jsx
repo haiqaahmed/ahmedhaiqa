@@ -1185,7 +1185,7 @@ export function SascCaseStudy({ onBack }) {
           </div>
           <StudyFigure
             src="address-search.webp"
-            alt="SACS Waterloo interface with address search and a map of Waterloo and Kitchener"
+            alt="SASC Waterloo interface with address search and a map of Waterloo and Kitchener"
             caption="Address search places the call on the regional map before any recommendation is made."
           />
         </StudySection>

@@ -29,7 +29,7 @@
     .al-opening { margin: 0 0 42px; }
     .al-opening video { border: 0; border-radius: 18px; }
     /* Photo board at the end: a steel fridge door */
-    @font-face { font-family: "Over the Rainbow"; font-display: swap; src: url("fonts/over-the-rainbow-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: Caveat; font-weight: 600; font-display: swap; src: url("fonts/caveat-latin-600-normal.woff2") format("woff2"); }
     .al-fridge { position: relative; aspect-ratio: 736 / 800; margin-top: 44px; border-radius: 16px; background: url("steel.webp") 50% / 100% 100% #b3b6b8; box-shadow: inset 0 0 0 1px #00000024, inset 1px 2px 2px #ffffff8c, inset -2px -3px 5px #0000003d, 0 18px 36px -22px #00000085; }
     .pond-cs .al-engraving { position: absolute; left: 50%; top: 1.5%; width: 62%; height: auto; margin: 0; translate: -50% 0; }
     .al-photo { position: absolute; z-index: 1; margin: 0; rotate: var(--turn); cursor: pointer; transition: scale .18s ease; }
@@ -37,7 +37,7 @@
     .al-photo:focus-visible > img:first-child { outline: 3px solid #262322; outline-offset: 3px; }
     .pond-cs .al-photo > img:first-child { display: block; width: 100%; height: auto; margin: 0; border-radius: 2px; box-shadow: 0 1px 2px #0000004d, 2px 7px 12px -3px #00000073; }
     .pond-cs .al-magnet { position: absolute; left: calc(50% - 27px); top: -27px; width: 54px; height: 54px; margin: 0; filter: drop-shadow(1px 4px 3px #00000066); }
-    .al-photo figcaption { position: absolute; box-sizing: border-box; right: -12px; bottom: -48px; width: 112px; min-height: 66px; padding: 9px 9px 8px; display: grid; place-items: center; background: linear-gradient(175deg, #0000000f, transparent 22%) var(--note); color: #33302c; font: 400 15.5px/1.12 "Over the Rainbow", cursive; -webkit-text-stroke: .25px currentColor; text-align: center; text-wrap: balance; rotate: var(--tilt); box-shadow: 0 1px 1px #0000002b, 2px 8px 9px -5px #00000080; }
+    .al-photo figcaption { position: absolute; box-sizing: border-box; right: -12px; bottom: -48px; width: 112px; min-height: 66px; padding: 9px 9px 8px; display: grid; place-items: center; background: linear-gradient(175deg, #0000000f, transparent 22%) var(--note); color: #33302c; font: 600 18px/1 Caveat, cursive; text-align: center; text-wrap: balance; rotate: var(--tilt); box-shadow: 0 1px 1px #0000002b, 2px 8px 9px -5px #00000080; }
     .al-on-whiteboard { --turn: -3deg; --tilt: 6deg; --note: #ffec85; left: 5%; top: 28%; width: 21%; }
     .al-on-wall { --turn: 1.6deg; --tilt: -5deg; --note: #ffc6d9; left: 32.5%; top: 30.5%; width: 34%; }
     .al-on-snacks { --turn: 3deg; --tilt: -6deg; --note: #bfe3f7; left: 73%; top: 27%; width: 21%; }

@@ -182,7 +182,7 @@ export function SascProductDemo({ embedded = false }) {
                 <path d="M12 17.4s-4.8-2.9-4.8-6c0-1.6 1.2-2.8 2.7-2.8.9 0 1.7.4 2.1 1.2.4-.8 1.2-1.2 2.1-1.2 1.5 0 2.7 1.2 2.7 2.8 0 3.1-4.8 6-4.8 6Z" fill="currentColor" />
               </svg>
             </span>
-            <strong>SACS Waterloo</strong>
+            <strong>SASC Waterloo</strong>
           </div>
 
           <div className="sasc-demo-search">
