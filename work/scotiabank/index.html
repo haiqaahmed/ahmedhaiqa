@@ -31,7 +31,7 @@
       let active;
       const follow = () => {
         const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
-        const now = scrollY < 40 ? links[0] : end ? links.at(-1) : links.filter((a) => place(a).getBoundingClientRect().top < innerHeight * 0.4).at(-1) || links[0];
+        const now = scrollY < 40 ? links[0] : end ? links.at(-1) : links.filter((a) => place(a).getBoundingClientRect().top < innerHeight * 0.25).at(-1) || links[0];
         if (now === active) return;
         active = now;
         let main = links.indexOf(now);
